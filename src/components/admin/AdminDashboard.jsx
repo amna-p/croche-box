@@ -220,7 +220,7 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState("categories");
   const [items, setItems] = useState([]);
   const [categoriesList, setCategoriesList] = useState([]);
-  const [fileSha, setFileSha] = useState("");
+  const [pendingFiles, setPendingFiles] = useState({});
   const [loadingData, setLoadingData] = useState(false);
   const [saving, setSaving] = useState(false);
   const [uploadingDraft, setUploadingDraft] = useState(false);
@@ -315,8 +315,13 @@ export default function AdminDashboard() {
         } else if (loadedCategories) {
           setCategoriesList(loadedCategories);
         }
-        setFileSha(data.sha);
         setHasUnsavedChanges(false);
+        setPendingFiles((prev) => {
+          Object.values(prev).forEach((entry) => {
+            if (entry?.previewUrl) URL.revokeObjectURL(entry.previewUrl);
+          });
+          return {};
+        });
         setEditorMode(null);
         setEditingIndex(null);
         setDraftItem(null);
@@ -418,11 +423,19 @@ export default function AdminDashboard() {
     setToken(null);
     setUser(null);
     setItems([]);
-    setFileSha("");
+    setPendingFiles((prev) => {
+      Object.values(prev).forEach((entry) => {
+        if (entry?.previewUrl) URL.revokeObjectURL(entry.previewUrl);
+      });
+      return {};
+    });
     setEditorMode(null);
     setDraftItem(null);
     setStatusMessage({ type: "", text: "" });
   };
+
+  const resolvePreviewSrc = (imgPath) =>
+    pendingFiles[imgPath]?.previewUrl || imgPath;
 
   // Sync native <dialog> modal open/close with editorMode
   useEffect(() => {
@@ -512,64 +525,50 @@ export default function AdminDashboard() {
 
   const handleImageUpload = async (fileList) => {
     const files = Array.from(fileList || []);
-    if (files.length === 0 || !token) return;
+    if (files.length === 0) return;
     setUploadingDraft(true);
     setStatusMessage({ type: "", text: "" });
     try {
-      const uploadedPaths = [];
+      const stagedPaths = [];
+      const newPending = {};
       let lastSizeKb = 0;
+
       for (const rawFile of files) {
         const file = await compressImageToLimit(rawFile, MAX_IMAGE_BYTES);
         lastSizeKb = Math.round(file.size / 1024);
-        const safeName = `${Date.now()}-${file.name
+        const safeName = `${Date.now()}-${Math.random()
+          .toString(36)
+          .slice(2, 6)}-${file.name
           .toLowerCase()
           .replace(/[^a-z0-9.-]+/g, "-")}`;
-        const repoPath = `public/images/${safeName}`;
-        const base64Content = await fileToBase64(file);
+        const publicPath = `/images/${safeName}`;
+        const base64 = await fileToBase64(file);
+        const previewUrl = URL.createObjectURL(file);
 
-        const res = await fetch(
-          `https://api.github.com/repos/${REPO}/contents/${repoPath}`,
-          {
-            method: "PUT",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              Accept: "application/vnd.github+json",
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              message: `Upload ${safeName} via Croché Admin`,
-              content: base64Content,
-              branch: BRANCH,
-            }),
-          }
-        );
-
-        if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
-          throw new Error(errData.message || `Failed to upload ${file.name}.`);
-        }
-
-        uploadedPaths.push(`/images/${safeName}`);
+        newPending[publicPath] = { base64, previewUrl };
+        stagedPaths.push(publicPath);
       }
+
+      setPendingFiles((prev) => ({ ...prev, ...newPending }));
 
       if (activeTab === "catalog") {
         setDraftItem((prev) => {
           const existing = Array.isArray(prev.images) ? prev.images : [];
-          const next = [...existing, ...uploadedPaths];
+          const next = [...existing, ...stagedPaths];
           return { ...prev, images: next, image: next[0] || "" };
         });
       } else {
-        handleDraftChange("image", uploadedPaths[0]);
+        handleDraftChange("image", stagedPaths[0]);
       }
 
       setStatusMessage({
         type: "success",
-        text: `Uploaded ${uploadedPaths.length} image${uploadedPaths.length > 1 ? "s" : ""} (${uploadedPaths.length === 1 ? `${lastSizeKb} KB` : "compressed under 150 KB"}) to public/images/. Save the item and click Publish Changes to update the storefront.`,
+        text: `Staged ${stagedPaths.length} image${stagedPaths.length > 1 ? "s" : ""} (${stagedPaths.length === 1 ? `${lastSizeKb} KB` : "each ≤ 150 KB"}). Save the item and click Publish Changes to commit everything together.`,
       });
     } catch (err) {
       setStatusMessage({
         type: "error",
-        text: err instanceof Error ? err.message : "Image upload failed.",
+        text: err instanceof Error ? err.message : "Image processing failed.",
       });
     } finally {
       setUploadingDraft(false);
@@ -582,39 +581,157 @@ export default function AdminDashboard() {
     setStatusMessage({ type: "", text: "" });
 
     try {
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      };
+
+      // Collect only staged images that are actually referenced in items
+      const referencedPaths = new Set();
+      items.forEach((item) => {
+        if (item.image) referencedPaths.add(item.image);
+        if (Array.isArray(item.images)) {
+          item.images.forEach((p) => referencedPaths.add(p));
+        }
+      });
+      const filesToCommit = Object.entries(pendingFiles).filter(([path]) =>
+        referencedPaths.has(path)
+      );
+
+      // 1. Get current branch HEAD commit SHA
+      const refRes = await fetch(
+        `https://api.github.com/repos/${REPO}/git/ref/heads/${BRANCH}`,
+        { headers, cache: "no-store" }
+      );
+      if (!refRes.ok) throw new Error("Could not read branch reference.");
+      const refData = await refRes.json();
+      const latestCommitSha = refData.object.sha;
+
+      // 2. Get base tree SHA from HEAD commit
+      const commitRes = await fetch(
+        `https://api.github.com/repos/${REPO}/git/commits/${latestCommitSha}`,
+        { headers, cache: "no-store" }
+      );
+      if (!commitRes.ok) throw new Error("Could not read latest commit.");
+      const commitData = await commitRes.json();
+      const baseTreeSha = commitData.tree.sha;
+
+      // 3. Create blobs for staged images + updated JSON
       const formattedJson = JSON.stringify({ items }, null, 2) + "\n";
-      const res = await fetch(
-        `https://api.github.com/repos/${REPO}/contents/${currentTab.path}`,
+      const blobRequests = [
+        ...filesToCommit.map(async ([publicPath, entry]) => {
+          const blobRes = await fetch(
+            `https://api.github.com/repos/${REPO}/git/blobs`,
+            {
+              method: "POST",
+              headers,
+              body: JSON.stringify({
+                content: entry.base64,
+                encoding: "base64",
+              }),
+            }
+          );
+          if (!blobRes.ok) {
+            throw new Error(`Failed to upload ${publicPath}`);
+          }
+          const blobData = await blobRes.json();
+          return {
+            path: `public${publicPath}`,
+            mode: "100644",
+            type: "blob",
+            sha: blobData.sha,
+          };
+        }),
+        (async () => {
+          const blobRes = await fetch(
+            `https://api.github.com/repos/${REPO}/git/blobs`,
+            {
+              method: "POST",
+              headers,
+              body: JSON.stringify({
+                content: encodeBase64Utf8(formattedJson),
+                encoding: "base64",
+              }),
+            }
+          );
+          if (!blobRes.ok) {
+            throw new Error(`Failed to stage ${currentTab.path}`);
+          }
+          const blobData = await blobRes.json();
+          return {
+            path: currentTab.path,
+            mode: "100644",
+            type: "blob",
+            sha: blobData.sha,
+          };
+        })(),
+      ];
+
+      const treeEntries = await Promise.all(blobRequests);
+
+      // 4. Create new tree
+      const treeRes = await fetch(
+        `https://api.github.com/repos/${REPO}/git/trees`,
         {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: "application/vnd.github+json",
-            "Content-Type": "application/json",
-          },
+          method: "POST",
+          headers,
           body: JSON.stringify({
-            message: `Update ${currentTab.label} via Croché Admin`,
-            content: encodeBase64Utf8(formattedJson),
-            sha: fileSha,
-            branch: BRANCH,
+            base_tree: baseTreeSha,
+            tree: treeEntries,
           }),
         }
       );
+      if (!treeRes.ok) throw new Error("Failed to create Git tree.");
+      const treeData = await treeRes.json();
 
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
+      // 5. Create single commit
+      const newCommitRes = await fetch(
+        `https://api.github.com/repos/${REPO}/git/commits`,
+        {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            message: `Update ${currentTab.label} via Croché Admin`,
+            tree: treeData.sha,
+            parents: [latestCommitSha],
+          }),
+        }
+      );
+      if (!newCommitRes.ok) throw new Error("Failed to create commit.");
+      const newCommitData = await newCommitRes.json();
+
+      // 6. Update branch ref
+      const updateRefRes = await fetch(
+        `https://api.github.com/repos/${REPO}/git/refs/heads/${BRANCH}`,
+        {
+          method: "PATCH",
+          headers,
+          body: JSON.stringify({ sha: newCommitData.sha }),
+        }
+      );
+      if (!updateRefRes.ok) {
+        const errData = await updateRefRes.json().catch(() => ({}));
         throw new Error(errData.message || "Failed to publish changes.");
       }
 
-      const result = await res.json();
-      setFileSha(result.content.sha);
+      setPendingFiles((prev) => {
+        Object.values(prev).forEach((entry) => {
+          if (entry?.previewUrl) URL.revokeObjectURL(entry.previewUrl);
+        });
+        return {};
+      });
       setHasUnsavedChanges(false);
       if (activeTab === "categories") {
         setCategoriesList(items);
       }
       setStatusMessage({
         type: "success",
-        text: `Published ${currentTab.label} to GitHub! Vercel will redeploy your storefront shortly.`,
+        text: `Published ${currentTab.label}${
+          filesToCommit.length > 0
+            ? ` and ${filesToCommit.length} image${filesToCommit.length > 1 ? "s" : ""}`
+            : ""
+        } in 1 commit! Vercel will redeploy your storefront shortly.`,
       });
     } catch (err) {
       setStatusMessage({
@@ -890,7 +1007,7 @@ export default function AdminDashboard() {
                         {draftItem.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
-                            src={draftItem.image}
+                            src={resolvePreviewSrc(draftItem.image)}
                             alt={draftItem.title || draftItem.name || "Preview"}
                             className="w-full h-full object-cover"
                           />
@@ -960,7 +1077,7 @@ export default function AdminDashboard() {
                             <div className="relative aspect-square w-full">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
-                                src={imgSrc}
+                                src={resolvePreviewSrc(imgSrc)}
                                 alt={`Product ${imgIdx + 1}`}
                                 className="w-full h-full object-cover"
                               />
@@ -1416,7 +1533,7 @@ export default function AdminDashboard() {
                         {item.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
-                            src={item.image}
+                            src={resolvePreviewSrc(item.image)}
                             alt={displayName}
                             className="w-full h-full object-cover"
                           />
