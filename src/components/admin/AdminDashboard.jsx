@@ -86,6 +86,8 @@ function decodeBase64Utf8(b64) {
   return new TextDecoder().decode(bytes);
 }
 
+const MAX_IMAGE_BYTES = 150 * 1024; // 150 KB
+
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -96,6 +98,74 @@ function fileToBase64(file) {
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
+}
+
+function loadImageElement(file) {
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(img);
+    };
+    img.onerror = (err) => {
+      URL.revokeObjectURL(objectUrl);
+      reject(err);
+    };
+    img.src = objectUrl;
+  });
+}
+
+function canvasToBlob(canvas, type, quality) {
+  return new Promise((resolve) => {
+    canvas.toBlob((blob) => resolve(blob), type, quality);
+  });
+}
+
+async function compressImageToLimit(file, maxBytes = MAX_IMAGE_BYTES) {
+  if (file.size <= maxBytes) {
+    return file;
+  }
+
+  const img = await loadImageElement(file);
+  const dimensionSteps = [1600, 1400, 1200, 1000, 800];
+  const qualitySteps = [0.9, 0.85, 0.8, 0.75, 0.7, 0.65];
+
+  let bestBlob = null;
+
+  for (const maxDim of dimensionSteps) {
+    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+    const width = Math.max(1, Math.round(img.width * scale));
+    const height = Math.max(1, Math.round(img.height * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) continue;
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, 0, 0, width, height);
+
+    for (const quality of qualitySteps) {
+      const blob = await canvasToBlob(canvas, "image/webp", quality);
+      if (!blob) continue;
+      if (!bestBlob || blob.size < bestBlob.size) {
+        bestBlob = blob;
+      }
+      if (blob.size <= maxBytes) {
+        const baseName = file.name.replace(/\.[^.]+$/, "");
+        return new File([blob], `${baseName}.webp`, { type: "image/webp" });
+      }
+    }
+  }
+
+  if (bestBlob) {
+    const baseName = file.name.replace(/\.[^.]+$/, "");
+    return new File([bestBlob], `${baseName}.webp`, { type: "image/webp" });
+  }
+  return file;
 }
 
 function slugify(value) {
@@ -447,7 +517,10 @@ export default function AdminDashboard() {
     setStatusMessage({ type: "", text: "" });
     try {
       const uploadedPaths = [];
-      for (const file of files) {
+      let lastSizeKb = 0;
+      for (const rawFile of files) {
+        const file = await compressImageToLimit(rawFile, MAX_IMAGE_BYTES);
+        lastSizeKb = Math.round(file.size / 1024);
         const safeName = `${Date.now()}-${file.name
           .toLowerCase()
           .replace(/[^a-z0-9.-]+/g, "-")}`;
@@ -491,7 +564,7 @@ export default function AdminDashboard() {
 
       setStatusMessage({
         type: "success",
-        text: `Uploaded ${uploadedPaths.length} image${uploadedPaths.length > 1 ? "s" : ""} to public/images/. Save the item and click Publish Changes to update the storefront.`,
+        text: `Uploaded ${uploadedPaths.length} image${uploadedPaths.length > 1 ? "s" : ""} (${uploadedPaths.length === 1 ? `${lastSizeKb} KB` : "compressed under 150 KB"}) to public/images/. Save the item and click Publish Changes to update the storefront.`,
       });
     } catch (err) {
       setStatusMessage({
