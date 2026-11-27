@@ -203,7 +203,7 @@ export default function CartDrawer({
             <button
               onClick={() =>
                 alert(
-                  "Thank you for exploring croché! In this preview, checkout is simulated. Your selected heirloom pieces are preserved."
+                  "Thank you for exploring Croche Box! In this preview, checkout is simulated. Your selected heirloom pieces are preserved."
                 )
               }
               className="w-full py-3.5 rounded-full bg-[#27231E] hover:bg-[#3D3832] text-[#FAF7EE] text-xs font-medium tracking-wide flex items-center justify-center gap-2 transition-all shadow-sm"

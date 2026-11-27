@@ -55,8 +55,8 @@ export default function AllInOneBoxSection() {
 
                 {/* Box Monogram Center (mimics the bottle logo in ref image) */}
                 <div className="py-6 flex flex-col items-center justify-center text-center">
-                  <span className="font-serif text-3xl font-normal text-[#2C2621] tracking-tight">
-                    croché
+                  <span className="font-serif text-2xl font-normal text-[#2C2621] tracking-tight">
+                    Croche Box
                   </span>
                   <span className="text-[10px] tracking-widest uppercase text-[#736B5E] mt-1">
                     craft kit

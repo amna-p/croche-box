@@ -13,10 +13,10 @@ export async function generateMetadata({ params }) {
   const { id } = await params;
   const product = catalogData.items.find((item) => item.id === id);
   if (!product) {
-    return { title: "Product Not Found | croché" };
+    return { title: "Product Not Found | Croche Box" };
   }
   return {
-    title: `${product.name} | croché`,
+    title: `${product.name} | Croche Box`,
     description: product.description,
   };
 }

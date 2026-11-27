@@ -1,7 +1,7 @@
 import CatalogPageView from "@/components/CatalogPageView";
 
 export const metadata = {
-  title: "Catalog | croché",
+  title: "Catalog | Croche Box",
   description:
     "Explore all hand-finished crochet pieces in soothing cream and pastel butter tones.",
 };

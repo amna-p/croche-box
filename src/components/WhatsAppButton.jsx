@@ -17,7 +17,7 @@ export default function WhatsAppButton({ product, categoryTitle, className = "" 
         : product.price;
 
     const lines = [
-      `Hi Croché Atelier! I'd like to book / enquire about this piece:`,
+      `Hi Croche Box! I'd like to book / enquire about this piece:`,
       ``,
       `• Item: ${product.name}`,
       categoryTitle ? `• Category: ${categoryTitle}` : null,

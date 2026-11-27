@@ -48,7 +48,7 @@ export default function Navbar({ cartCount, onOpenCart }) {
               </svg>
             </span>
             <span className="font-serif text-xl tracking-tight font-medium text-[#2C2621]">
-              croché
+              Croche Box
             </span>
           </Link>
 

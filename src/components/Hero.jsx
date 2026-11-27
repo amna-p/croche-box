@@ -34,10 +34,10 @@ export default function Hero() {
             </span>
           </div>
 
-          {/* Center-Bottom: Massive Editorial Serif Title "croché" */}
-          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center justify-end pb-0 sm:pb-1 overflow-hidden pointer-events-none select-none">
-            <h1 className="font-serif font-light text-[5.8rem] sm:text-[11rem] md:text-[14rem] lg:text-[18rem] leading-[0.82] tracking-tight text-[#FAF7EE] drop-shadow-sm text-center">
-              croché
+          {/* Center-Bottom: Massive Editorial Serif Title "Croche Box" */}
+          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center justify-end pb-2 sm:pb-3 overflow-hidden pointer-events-none select-none">
+            <h1 className="font-serif font-light text-[3.75rem] sm:text-[6.75rem] md:text-[9rem] lg:text-[11.5rem] leading-[0.85] tracking-tight text-[#FAF7EE] drop-shadow-sm text-center whitespace-nowrap">
+              Croche Box
             </h1>
           </div>
         </div>

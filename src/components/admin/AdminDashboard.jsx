@@ -692,7 +692,7 @@ export default function AdminDashboard() {
           method: "POST",
           headers,
           body: JSON.stringify({
-            message: `Update ${currentTab.label} via Croché Admin`,
+            message: `Update ${currentTab.label} via Croche Box Admin`,
             tree: treeData.sha,
             parents: [latestCommitSha],
           }),
@@ -748,7 +748,7 @@ export default function AdminDashboard() {
       <div className="min-h-screen bg-[#FAF7EE] text-[#28231E] flex flex-col">
         <header className="px-6 py-5 border-b border-[#ECE2CB] flex items-center justify-between max-w-5xl w-full mx-auto">
           <Link href="/" className="font-serif text-2xl tracking-tight">
-            croché
+            Croche Box
           </Link>
           <Link
             href="/"
@@ -768,7 +768,7 @@ export default function AdminDashboard() {
 
             <div className="space-y-2">
               <h1 className="font-serif text-3xl sm:text-4xl text-[#28231E]">
-                Croché Atelier Admin
+                Croche Box Admin
               </h1>
               <p className="text-sm text-[#6B6457]">
                 Sign in with GitHub to edit your categories, crochet boxes, and
@@ -817,7 +817,7 @@ export default function AdminDashboard() {
               href="/"
               className="font-serif text-2xl tracking-tight text-[#28231E]"
             >
-              croché
+              Croche Box
             </Link>
             <span className="text-xs uppercase tracking-widest font-semibold px-2.5 py-1 rounded-full bg-[#EEF1E8] text-[#555E47]">
               Admin

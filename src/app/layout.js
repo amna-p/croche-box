@@ -16,7 +16,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
-  title: "croché — Handcrafted Wool & Artisanal Crochet Boxes",
+  title: "Croche Box — Handcrafted Wool & Artisanal Crochet Boxes",
   description:
     "Tactile simplicity, organic botanical fibers, and heirloom crochet kits for mindful living.",
 };

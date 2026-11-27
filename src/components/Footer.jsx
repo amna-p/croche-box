@@ -35,7 +35,7 @@ export default function Footer() {
             touch, time, and care.&rdquo;
           </p>
           <span className="text-xs uppercase tracking-widest text-[#857D6F] block">
-            The Croché Atelier Journal · Issue 08
+            The Croche Box Journal · Issue 08
           </span>
         </div>
 
@@ -91,7 +91,7 @@ export default function Footer() {
                 <span className="w-2 h-2 rounded-full bg-[#7D856F]" />
               </span>
               <span className="font-serif text-2xl tracking-tight font-medium text-[#2C2621]">
-                croché
+                Croche Box
               </span>
             </div>
             <p className="text-xs text-[#787163] leading-relaxed max-w-sm">
@@ -194,7 +194,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-[#E8DFC9] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8A8274]">
-          <p>© 2026 croché atelier. All rights reserved. Crafted with intention.</p>
+          <p>© 2026 Croche Box. All rights reserved. Crafted with intention.</p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-[#2C2621] transition-colors">
               Privacy Policy
