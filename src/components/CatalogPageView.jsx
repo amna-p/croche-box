@@ -135,7 +135,7 @@ export default function CatalogPageView() {
                   className="group bg-[#FAF6EC] rounded-[2rem] p-4 sm:p-5 border border-[#ECE2CB] hover:border-[#DACDB0] transition-all duration-300 hover:shadow-md flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#ECE4CF] img-zoom-wrap mb-4">
+                    <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-[#ECE4CF] img-zoom-wrap mb-4">
                       <Image
                         src={activeImage}
                         alt={product.name}

@@ -67,7 +67,7 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
           {/* Flipkart-style Gallery: Main Image + Thumbnails */}
           <div className="space-y-3">
-            <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-[#ECE4CF] border border-[#E5DAC1]">
+            <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-[#ECE4CF] border border-[#E5DAC1]">
               <Image
                 src={images[safeIdx]}
                 alt={`${product.name} — view ${safeIdx + 1}`}
@@ -123,7 +123,7 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
                     onMouseEnter={() => setActiveImageIdx(idx)}
                     aria-label={`View image ${idx + 1} of ${product.name}`}
                     aria-current={safeIdx === idx ? "true" : undefined}
-                    className={`relative w-14 h-16 shrink-0 rounded-xl overflow-hidden bg-[#ECE4CF] border transition-all ${
+                    className={`relative w-16 h-16 shrink-0 rounded-xl overflow-hidden bg-[#ECE4CF] border transition-all ${
                       safeIdx === idx
                         ? "border-[#7B846E] ring-2 ring-[#7B846E]/60"
                         : "border-[#E5DAC1] opacity-75 hover:opacity-100"

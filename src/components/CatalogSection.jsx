@@ -70,7 +70,7 @@ export default function CatalogSection({ onAddToCart }) {
           >
             <div>
               {/* Product Image */}
-              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#ECE4CF] img-zoom-wrap mb-4">
+              <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-[#ECE4CF] img-zoom-wrap mb-4">
                 <Image
                   src={activeImage}
                   alt={product.name}

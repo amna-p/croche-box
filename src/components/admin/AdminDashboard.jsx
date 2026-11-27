@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useId, useRef } from "react";
 import Link from "next/link";
+import ImageCropModal from "@/components/admin/ImageCropModal";
 import {
   LogOut,
   Plus,
@@ -232,6 +233,8 @@ export default function AdminDashboard() {
   const [editingIndex, setEditingIndex] = useState(null);
   const [draftItem, setDraftItem] = useState(null);
   const [extraImagePath, setExtraImagePath] = useState("");
+  const [cropQueue, setCropQueue] = useState([]);
+  const [cropTotal, setCropTotal] = useState(0);
 
   const formId = useId();
   const dialogRef = useRef(null);
@@ -523,47 +526,39 @@ export default function AdminDashboard() {
     }
   };
 
-  const handleImageUpload = async (fileList) => {
-    const files = Array.from(fileList || []);
-    if (files.length === 0) return;
+  const stageCroppedFile = async (croppedFile) => {
     setUploadingDraft(true);
     setStatusMessage({ type: "", text: "" });
     try {
-      const stagedPaths = [];
-      const newPending = {};
-      let lastSizeKb = 0;
+      const file = await compressImageToLimit(croppedFile, MAX_IMAGE_BYTES);
+      const sizeKb = Math.round(file.size / 1024);
+      const safeName = `${Date.now()}-${Math.random()
+        .toString(36)
+        .slice(2, 6)}-${file.name
+        .toLowerCase()
+        .replace(/[^a-z0-9.-]+/g, "-")}`;
+      const publicPath = `/images/${safeName}`;
+      const base64 = await fileToBase64(file);
+      const previewUrl = URL.createObjectURL(file);
 
-      for (const rawFile of files) {
-        const file = await compressImageToLimit(rawFile, MAX_IMAGE_BYTES);
-        lastSizeKb = Math.round(file.size / 1024);
-        const safeName = `${Date.now()}-${Math.random()
-          .toString(36)
-          .slice(2, 6)}-${file.name
-          .toLowerCase()
-          .replace(/[^a-z0-9.-]+/g, "-")}`;
-        const publicPath = `/images/${safeName}`;
-        const base64 = await fileToBase64(file);
-        const previewUrl = URL.createObjectURL(file);
-
-        newPending[publicPath] = { base64, previewUrl };
-        stagedPaths.push(publicPath);
-      }
-
-      setPendingFiles((prev) => ({ ...prev, ...newPending }));
+      setPendingFiles((prev) => ({
+        ...prev,
+        [publicPath]: { base64, previewUrl },
+      }));
 
       if (activeTab === "catalog") {
         setDraftItem((prev) => {
           const existing = Array.isArray(prev.images) ? prev.images : [];
-          const next = [...existing, ...stagedPaths];
+          const next = [...existing, publicPath];
           return { ...prev, images: next, image: next[0] || "" };
         });
       } else {
-        handleDraftChange("image", stagedPaths[0]);
+        handleDraftChange("image", publicPath);
       }
 
       setStatusMessage({
         type: "success",
-        text: `Staged ${stagedPaths.length} image${stagedPaths.length > 1 ? "s" : ""} (${stagedPaths.length === 1 ? `${lastSizeKb} KB` : "each ≤ 150 KB"}). Save the item and click Publish Changes to commit everything together.`,
+        text: `Cropped & staged (${sizeKb} KB). Save the item and click Publish Changes to commit everything together.`,
       });
     } catch (err) {
       setStatusMessage({
@@ -573,6 +568,13 @@ export default function AdminDashboard() {
     } finally {
       setUploadingDraft(false);
     }
+  };
+
+  const handleImageUpload = (fileList) => {
+    const files = Array.from(fileList || []);
+    if (files.length === 0) return;
+    setCropTotal(files.length);
+    setCropQueue(files);
   };
 
   const handlePublish = async () => {
@@ -975,7 +977,7 @@ export default function AdminDashboard() {
               if (e.target === dialogRef.current) closeEditor();
             }}
             aria-labelledby={`${formId}-modal-title`}
-            className="m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[90dvh] overflow-y-auto rounded-[2rem] bg-[#FAF6EC] border border-[#ECE2CB] p-5 sm:p-8 shadow-2xl text-[#28231E] backdrop:bg-[#28231E]/40 backdrop:backdrop-blur-xs"
+            className="m-auto w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-2xl max-h-[92dvh] overflow-y-auto overscroll-contain rounded-3xl sm:rounded-[2rem] bg-[#FAF6EC] border border-[#ECE2CB] p-4 sm:p-8 shadow-2xl text-[#28231E] backdrop:bg-[#28231E]/40 backdrop:backdrop-blur-xs"
           >
             {editorMode && draftItem && (
               <div className="space-y-5">
@@ -1493,7 +1495,7 @@ export default function AdminDashboard() {
                 </div>
               </form>
 
-                <datalist id={`${formId}-images-list`}>
+              <datalist id={`${formId}-images-list`}>
                   {EXISTING_IMAGES.map((img) => (
                     <option key={img} value={img} />
                   ))}
@@ -1501,6 +1503,24 @@ export default function AdminDashboard() {
               </div>
             )}
           </dialog>
+
+          <ImageCropModal
+            file={cropQueue[0] || null}
+            aspectRatio={activeTab === "categories" ? 3 / 4 : 1}
+            aspectLabel={activeTab === "categories" ? "3:4" : "1:1"}
+            queuePosition={
+              cropTotal > 1
+                ? `${cropTotal - cropQueue.length + 1} of ${cropTotal}`
+                : null
+            }
+            onConfirm={async (croppedFile) => {
+              await stageCroppedFile(croppedFile);
+              setCropQueue((prev) => prev.slice(1));
+            }}
+            onCancel={() => {
+              setCropQueue((prev) => prev.slice(1));
+            }}
+          />
 
           {/* Read-only Items List */}
           {loadingData ? (

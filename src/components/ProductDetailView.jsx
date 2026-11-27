@@ -108,7 +108,7 @@ function ProductRowList({ title, eyebrow, products, categoryTitles }) {
                 href={`/products/${item.id}`}
                 className="group flex items-center gap-4 bg-[#FAF6EC] rounded-2xl p-3.5 border border-[#ECE2CB] hover:border-[#DACDB0] hover:shadow-sm transition-all"
               >
-                <div className="relative w-20 h-24 shrink-0 rounded-xl overflow-hidden bg-[#ECE4CF]">
+                <div className="relative w-20 h-20 shrink-0 rounded-xl overflow-hidden bg-[#ECE4CF]">
                   <Image
                     src={cover}
                     alt={item.name}
@@ -199,7 +199,7 @@ export default function ProductDetailView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left: Flipkart-style Multi-Image Gallery */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="relative aspect-[4/5] w-full rounded-[2rem] overflow-hidden bg-[#ECE4CF] border border-[#E5DAC1] shadow-xs">
+            <div className="relative aspect-square w-full rounded-[2rem] overflow-hidden bg-[#ECE4CF] border border-[#E5DAC1] shadow-xs">
               <Image
                 src={images[safeIdx]}
                 alt={`${product.name} — view ${safeIdx + 1}`}
@@ -256,7 +256,7 @@ export default function ProductDetailView({
                     onMouseEnter={() => setActiveImageIdx(idx)}
                     aria-label={`View image ${idx + 1} of ${product.name}`}
                     aria-current={safeIdx === idx ? "true" : undefined}
-                    className={`relative w-16 h-20 shrink-0 rounded-xl overflow-hidden bg-[#ECE4CF] border transition-all ${
+                    className={`relative w-16 h-16 shrink-0 rounded-xl overflow-hidden bg-[#ECE4CF] border transition-all ${
                       safeIdx === idx
                         ? "border-[#7B846E] ring-2 ring-[#7B846E]/60"
                         : "border-[#E5DAC1] opacity-75 hover:opacity-100"
