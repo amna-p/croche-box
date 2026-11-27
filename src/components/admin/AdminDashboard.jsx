@@ -1506,8 +1506,8 @@ export default function AdminDashboard() {
 
           <ImageCropModal
             file={cropQueue[0] || null}
-            aspectRatio={activeTab === "categories" ? 3 / 4 : 1}
-            aspectLabel={activeTab === "categories" ? "3:4" : "1:1"}
+            aspectRatio={activeTab === "categories" ? 4 / 3 : 1}
+            aspectLabel={activeTab === "categories" ? "4:3" : "1:1"}
             queuePosition={
               cropTotal > 1
                 ? `${cropTotal - cropQueue.length + 1} of ${cropTotal}`
