@@ -4,36 +4,25 @@
       "id": "keychains",
       "title": "Keychains",
       "subtitle": "Pocket-sized charms & blooms",
-      "count": "12 pieces",
       "image": "/images/pastel-flower.jpg"
     },
     {
       "id": "tops",
       "title": "Tops",
       "subtitle": "Breathable open-knit silhouettes",
-      "count": "8 pieces",
       "image": "/images/model-knit.jpg"
     },
     {
       "id": "hair-accessories",
       "title": "Hair Accessories",
       "subtitle": "Scrunchies, clips & soft bands",
-      "count": "15 pieces",
       "image": "/images/cream-knitwear.jpg"
     },
     {
       "id": "bags",
       "title": "Bags",
       "subtitle": "Market totes & everyday carryalls",
-      "count": "10 pieces",
       "image": "/images/crochet-bag.jpg"
-    },
-    {
-      "id": "category-1795801380082",
-      "title": "Others",
-      "subtitle": "Handcrafted essentials",
-      "count": "0 pieces",
-      "image": "/images/pastel-flower.jpg"
     }
   ]
 }

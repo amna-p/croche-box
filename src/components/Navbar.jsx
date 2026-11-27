@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ShoppingBag, Search, Menu, X, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ShoppingBag, Search, Menu, X } from "lucide-react";
 
 export default function Navbar({ cartCount, onOpenCart }) {
   const [scrolled, setScrolled] = useState(false);
@@ -26,8 +27,8 @@ export default function Navbar({ cartCount, onOpenCart }) {
           }`}
         >
           {/* Brand Logo & Mark */}
-          <a
-            href="#"
+          <Link
+            href="/"
             className="flex items-center gap-2.5 text-[#2C2621] group transition-opacity hover:opacity-85"
           >
             {/* Organic Wool Stitch / Monogram Icon */}
@@ -49,37 +50,37 @@ export default function Navbar({ cartCount, onOpenCart }) {
             <span className="font-serif text-xl tracking-tight font-medium text-[#2C2621]">
               croché
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center gap-7 text-[13px] tracking-wide text-[#655F55] font-medium">
-            <a
-              href="#categories"
+            <Link
+              href="/#categories"
               className="hover:text-[#2C2621] transition-colors"
             >
               Categories
-            </a>
-            <a
-              href="#boxes"
+            </Link>
+            <Link
+              href="/#boxes"
               className="hover:text-[#2C2621] transition-colors flex items-center gap-1.5"
             >
               <span>Crochet Boxes</span>
               <span className="text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded-full bg-[#F5E8B9] text-[#6E6437]">
                 New
               </span>
-            </a>
-            <a
-              href="#catalog"
+            </Link>
+            <Link
+              href="/#catalog"
               className="hover:text-[#2C2621] transition-colors"
             >
               Catalog
-            </a>
-            <a
-              href="#about"
+            </Link>
+            <Link
+              href="/#about"
               className="hover:text-[#2C2621] transition-colors"
             >
               About us
-            </a>
+            </Link>
           </div>
 
           {/* Actions: Search, Cart, Mobile Toggle */}
@@ -123,16 +124,16 @@ export default function Navbar({ cartCount, onOpenCart }) {
         <div className="fixed inset-0 z-30 bg-[#2C2621]/20 backdrop-blur-xs flex flex-col pt-24 px-6 md:hidden">
           <div className="bg-[#FAF6ED] rounded-3xl p-6 border border-[#E7DFCD] shadow-xl space-y-4">
             <nav className="flex flex-col space-y-3 text-base text-[#463F36] font-medium">
-              <a
-                href="#categories"
+              <Link
+                href="/#categories"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-2 border-b border-[#EEE6D4] flex justify-between items-center"
               >
                 <span>Categories</span>
                 <span className="text-xs text-[#8A8376]">Browse all</span>
-              </a>
-              <a
-                href="#boxes"
+              </Link>
+              <Link
+                href="/#boxes"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-2 border-b border-[#EEE6D4] flex justify-between items-center"
               >
@@ -143,23 +144,23 @@ export default function Navbar({ cartCount, onOpenCart }) {
                   </span>
                 </div>
                 <span className="text-xs text-[#8A8376]">Kits</span>
-              </a>
-              <a
-                href="#catalog"
+              </Link>
+              <Link
+                href="/#catalog"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-2 border-b border-[#EEE6D4] flex justify-between items-center"
               >
                 <span>Catalog</span>
                 <span className="text-xs text-[#8A8376]">All pieces</span>
-              </a>
-              <a
-                href="#about"
+              </Link>
+              <Link
+                href="/#about"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-2 flex justify-between items-center"
               >
                 <span>About us</span>
                 <span className="text-xs text-[#8A8376]">Our story</span>
-              </a>
+              </Link>
             </nav>
             <div className="pt-2">
               <button

@@ -1,4 +1,5 @@
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { CartProvider } from "@/context/CartContext";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -27,7 +28,7 @@ export default function RootLayout({ children }) {
       className={`${cormorant.variable} ${plusJakarta.variable} h-full antialiased selection:bg-[#F3E7BE] selection:text-[#2C2723]`}
     >
       <body className="min-h-full flex flex-col bg-[#FBF8F1] text-[#2C2723] font-sans">
-        {children}
+        <CartProvider>{children}</CartProvider>
       </body>
     </html>
   );

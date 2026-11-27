@@ -1,0 +1,1412 @@
+"use client";
+
+import { useState, useEffect, useCallback, useId, useRef } from "react";
+import Link from "next/link";
+import {
+  LogOut,
+  Plus,
+  Pencil,
+  Trash2,
+  Upload,
+  Check,
+  X,
+  AlertCircle,
+  ExternalLink,
+  Loader2,
+  Sparkles,
+  Package,
+  Grid,
+  ShoppingBag,
+  ChevronLeft,
+  ChevronRight,
+  Star,
+} from "lucide-react";
+
+const REPO = "amna-p/croche-box";
+const BRANCH = "main";
+const OAUTH_BASE = "https://croche-cms-oauth.vercel.app";
+const TOKEN_STORAGE_KEY = "croche_admin_github_token";
+
+const TABS = [
+  {
+    id: "categories",
+    label: "Categories",
+    singular: "Category",
+    path: "src/data/categories.json",
+    icon: Grid,
+    description: "Manage the 4-column category cards shown below the hero.",
+  },
+  {
+    id: "boxes",
+    label: "Crochet Boxes",
+    singular: "Crochet Box",
+    path: "src/data/boxes.json",
+    icon: Package,
+    description: "Manage the All-in-One Crochet Box Set cards.",
+  },
+  {
+    id: "catalog",
+    label: "Catalog Products",
+    singular: "Product",
+    path: "src/data/catalog.json",
+    icon: ShoppingBag,
+    description: "Manage Hand-Finished Pieces in the storefront catalog.",
+  },
+];
+
+const EXISTING_IMAGES = [
+  "/images/pastel-flower.jpg",
+  "/images/model-knit.jpg",
+  "/images/cream-knitwear.jpg",
+  "/images/crochet-bag.jpg",
+  "/images/woven-tote.jpg",
+  "/images/crochet-hat.jpg",
+  "/images/crochet-box.jpg",
+  "/images/yarn-skeins.jpg",
+  "/images/product-hero.jpg",
+  "/images/ceramic-yarn.jpg",
+  "/images/crochet-crafting.jpg",
+];
+
+function encodeBase64Utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 1) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+function decodeBase64Utf8(b64) {
+  const binary = atob(b64.replace(/\n/g, ""));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || "");
+      resolve(result.split(",")[1] || "");
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function slugify(value) {
+  return String(value || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function createEmptyItem(tabId, categoriesList) {
+  if (tabId === "categories") {
+    return {
+      id: "",
+      title: "",
+      subtitle: "",
+      image: "/images/pastel-flower.jpg",
+    };
+  }
+  if (tabId === "boxes") {
+    return {
+      id: `box-${Date.now()}`,
+      name: "",
+      palette: "Butter Yellow",
+      bgClass: "bg-[#FBF4DE] border-[#ECE1C2]",
+      badgeClass: "bg-[#F3E7C0] text-[#7A6931]",
+      level: "",
+      price: "",
+      description: "",
+      tag: "",
+      accent: "#EBD893",
+    };
+  }
+  return {
+    id: `p-${Date.now()}`,
+    name: "",
+    category: categoriesList[0]?.id || "bags",
+    price: "",
+    image: "/images/woven-tote.jpg",
+    images: ["/images/woven-tote.jpg"],
+    description: "",
+    badge: "",
+  };
+}
+
+export default function AdminDashboard() {
+  const [token, setToken] = useState(null);
+  const [user, setUser] = useState(null);
+  const [authError, setAuthError] = useState("");
+  const [authLoading, setAuthLoading] = useState(false);
+
+  const [activeTab, setActiveTab] = useState("categories");
+  const [items, setItems] = useState([]);
+  const [categoriesList, setCategoriesList] = useState([]);
+  const [fileSha, setFileSha] = useState("");
+  const [loadingData, setLoadingData] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [uploadingDraft, setUploadingDraft] = useState(false);
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+  const [statusMessage, setStatusMessage] = useState({ type: "", text: "" });
+
+  // Editor state: mode is null | "add" | "edit"
+  const [editorMode, setEditorMode] = useState(null);
+  const [editingIndex, setEditingIndex] = useState(null);
+  const [draftItem, setDraftItem] = useState(null);
+  const [extraImagePath, setExtraImagePath] = useState("");
+
+  const formId = useId();
+  const dialogRef = useRef(null);
+  const currentTab = TABS.find((t) => t.id === activeTab) || TABS[0];
+
+  const fetchUser = useCallback(async (accessToken) => {
+    const res = await fetch("https://api.github.com/user", {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        Accept: "application/vnd.github+json",
+      },
+    });
+    if (!res.ok) {
+      throw new Error("GitHub session expired or invalid.");
+    }
+    return res.json();
+  }, []);
+
+  // Restore saved token on mount
+  useEffect(() => {
+    const saved = window.localStorage.getItem(TOKEN_STORAGE_KEY);
+    if (!saved) return;
+    let cancelled = false;
+    fetchUser(saved)
+      .then((u) => {
+        if (cancelled) return;
+        setToken(saved);
+        setUser(u);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchUser]);
+
+  // Load active tab JSON (and categories list for product dropdown) whenever token or activeTab changes
+  useEffect(() => {
+    if (!token) return;
+    let cancelled = false;
+
+    const headers = {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+    };
+
+    const fetchCategories =
+      currentTab.id === "categories"
+        ? Promise.resolve(null)
+        : fetch(
+            `https://api.github.com/repos/${REPO}/contents/src/data/categories.json?ref=${BRANCH}`,
+            { headers, cache: "no-store" }
+          )
+            .then((r) => (r.ok ? r.json() : null))
+            .then((d) =>
+              d ? JSON.parse(decodeBase64Utf8(d.content)).items || [] : null
+            );
+
+    Promise.all([
+      fetch(
+        `https://api.github.com/repos/${REPO}/contents/${currentTab.path}?ref=${BRANCH}`,
+        { headers, cache: "no-store" }
+      ).then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`Could not load ${currentTab.path} (${res.status})`);
+        }
+        return res.json();
+      }),
+      fetchCategories,
+    ])
+      .then(([data, loadedCategories]) => {
+        if (cancelled) return;
+        const parsed = JSON.parse(decodeBase64Utf8(data.content));
+        const nextItems = Array.isArray(parsed.items) ? parsed.items : [];
+        setItems(nextItems);
+        if (currentTab.id === "categories") {
+          setCategoriesList(nextItems);
+        } else if (loadedCategories) {
+          setCategoriesList(loadedCategories);
+        }
+        setFileSha(data.sha);
+        setHasUnsavedChanges(false);
+        setEditorMode(null);
+        setEditingIndex(null);
+        setDraftItem(null);
+        setStatusMessage({ type: "", text: "" });
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setStatusMessage({
+          type: "error",
+          text: err instanceof Error ? err.message : "Failed to load data.",
+        });
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingData(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [token, currentTab.id, currentTab.path]);
+
+  const handleGitHubLogin = () => {
+    setAuthError("");
+    setAuthLoading(true);
+
+    const authUrl = `${OAUTH_BASE}/auth?provider=github&site_id=${encodeURIComponent(
+      window.location.host
+    )}&scope=repo`;
+
+    const popup = window.open(
+      authUrl,
+      "croche-github-oauth",
+      "width=600,height=700,resizable=yes,scrollbars=yes"
+    );
+
+    if (!popup) {
+      setAuthLoading(false);
+      setAuthError("Popup was blocked. Please allow popups for this site.");
+      return;
+    }
+
+    let settled = false;
+
+    const cleanup = () => {
+      window.removeEventListener("message", onMessage);
+      clearInterval(pollClosed);
+    };
+
+    const onMessage = async (event) => {
+      if (event.origin !== OAUTH_BASE) return;
+      if (event.data === "authorizing:github") {
+        event.source?.postMessage("authorizing:github", event.origin);
+        return;
+      }
+      if (
+        typeof event.data === "string" &&
+        event.data.startsWith("authorization:github:")
+      ) {
+        settled = true;
+        cleanup();
+
+        const isSuccess = event.data.startsWith("authorization:github:success:");
+        const rawPayload = event.data.replace(
+          /^authorization:github:(success|error):/,
+          ""
+        );
+
+        try {
+          const parsed = JSON.parse(rawPayload);
+          if (!isSuccess || !parsed.token) {
+            throw new Error(parsed.message || "GitHub authentication failed.");
+          }
+          const u = await fetchUser(parsed.token);
+          window.localStorage.setItem(TOKEN_STORAGE_KEY, parsed.token);
+          setToken(parsed.token);
+          setUser(u);
+        } catch (err) {
+          setAuthError(
+            err instanceof Error ? err.message : "Authentication failed."
+          );
+        } finally {
+          setAuthLoading(false);
+        }
+      }
+    };
+
+    window.addEventListener("message", onMessage);
+
+    const pollClosed = setInterval(() => {
+      if (popup.closed && !settled) {
+        cleanup();
+        setAuthLoading(false);
+        setAuthError("Sign-in window closed before completing authentication.");
+      }
+    }, 300);
+  };
+
+  const handleLogout = () => {
+    window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+    setToken(null);
+    setUser(null);
+    setItems([]);
+    setFileSha("");
+    setEditorMode(null);
+    setDraftItem(null);
+    setStatusMessage({ type: "", text: "" });
+  };
+
+  // Sync native <dialog> modal open/close with editorMode
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (editorMode && draftItem) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [editorMode, draftItem]);
+
+  const openAddEditor = () => {
+    setEditorMode("add");
+    setEditingIndex(null);
+    setDraftItem(createEmptyItem(activeTab, categoriesList));
+  };
+
+  const openEditEditor = (index) => {
+    const source = items[index];
+    const normalizedImages =
+      activeTab === "catalog"
+        ? Array.isArray(source.images) && source.images.length > 0
+          ? source.images
+          : source.image
+            ? [source.image]
+            : []
+        : undefined;
+    setEditorMode("edit");
+    setEditingIndex(index);
+    setExtraImagePath("");
+    setDraftItem({
+      ...source,
+      ...(normalizedImages ? { images: normalizedImages } : {}),
+    });
+  };
+
+  const closeEditor = () => {
+    setEditorMode(null);
+    setEditingIndex(null);
+    setDraftItem(null);
+  };
+
+  const handleDraftChange = (field, value) => {
+    setDraftItem((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleSaveDraft = (e) => {
+    e.preventDefault();
+    if (!draftItem) return;
+
+    let itemToSave = { ...draftItem };
+    if (activeTab === "categories" && !itemToSave.id) {
+      itemToSave.id = slugify(itemToSave.title) || `category-${Date.now()}`;
+    }
+    if (activeTab === "catalog") {
+      itemToSave.price = parseFloat(itemToSave.price) || 0;
+      const imgs =
+        Array.isArray(itemToSave.images) && itemToSave.images.length > 0
+          ? itemToSave.images
+          : itemToSave.image
+            ? [itemToSave.image]
+            : ["/images/woven-tote.jpg"];
+      itemToSave.images = imgs;
+      itemToSave.image = imgs[0];
+    }
+
+    if (editorMode === "add") {
+      setItems((prev) => [...prev, itemToSave]);
+    } else if (editorMode === "edit" && editingIndex !== null) {
+      setItems((prev) =>
+        prev.map((item, i) => (i === editingIndex ? itemToSave : item))
+      );
+    }
+
+    setHasUnsavedChanges(true);
+    closeEditor();
+  };
+
+  const handleRemoveItem = (index) => {
+    setItems((prev) => prev.filter((_, i) => i !== index));
+    setHasUnsavedChanges(true);
+    if (editorMode === "edit" && editingIndex === index) {
+      closeEditor();
+    }
+  };
+
+  const handleImageUpload = async (fileList) => {
+    const files = Array.from(fileList || []);
+    if (files.length === 0 || !token) return;
+    setUploadingDraft(true);
+    setStatusMessage({ type: "", text: "" });
+    try {
+      const uploadedPaths = [];
+      for (const file of files) {
+        const safeName = `${Date.now()}-${file.name
+          .toLowerCase()
+          .replace(/[^a-z0-9.-]+/g, "-")}`;
+        const repoPath = `public/images/${safeName}`;
+        const base64Content = await fileToBase64(file);
+
+        const res = await fetch(
+          `https://api.github.com/repos/${REPO}/contents/${repoPath}`,
+          {
+            method: "PUT",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/vnd.github+json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              message: `Upload ${safeName} via Croché Admin`,
+              content: base64Content,
+              branch: BRANCH,
+            }),
+          }
+        );
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || `Failed to upload ${file.name}.`);
+        }
+
+        uploadedPaths.push(`/images/${safeName}`);
+      }
+
+      if (activeTab === "catalog") {
+        setDraftItem((prev) => {
+          const existing = Array.isArray(prev.images) ? prev.images : [];
+          const next = [...existing, ...uploadedPaths];
+          return { ...prev, images: next, image: next[0] || "" };
+        });
+      } else {
+        handleDraftChange("image", uploadedPaths[0]);
+      }
+
+      setStatusMessage({
+        type: "success",
+        text: `Uploaded ${uploadedPaths.length} image${uploadedPaths.length > 1 ? "s" : ""} to public/images/. Save the item and click Publish Changes to update the storefront.`,
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: "error",
+        text: err instanceof Error ? err.message : "Image upload failed.",
+      });
+    } finally {
+      setUploadingDraft(false);
+    }
+  };
+
+  const handlePublish = async () => {
+    if (!token) return;
+    setSaving(true);
+    setStatusMessage({ type: "", text: "" });
+
+    try {
+      const formattedJson = JSON.stringify({ items }, null, 2) + "\n";
+      const res = await fetch(
+        `https://api.github.com/repos/${REPO}/contents/${currentTab.path}`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            message: `Update ${currentTab.label} via Croché Admin`,
+            content: encodeBase64Utf8(formattedJson),
+            sha: fileSha,
+            branch: BRANCH,
+          }),
+        }
+      );
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || "Failed to publish changes.");
+      }
+
+      const result = await res.json();
+      setFileSha(result.content.sha);
+      setHasUnsavedChanges(false);
+      if (activeTab === "categories") {
+        setCategoriesList(items);
+      }
+      setStatusMessage({
+        type: "success",
+        text: `Published ${currentTab.label} to GitHub! Vercel will redeploy your storefront shortly.`,
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: "error",
+        text: err instanceof Error ? err.message : "Failed to publish.",
+      });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (!token) {
+    return (
+      <div className="min-h-screen bg-[#FAF7EE] text-[#28231E] flex flex-col">
+        <header className="px-6 py-5 border-b border-[#ECE2CB] flex items-center justify-between max-w-5xl w-full mx-auto">
+          <Link href="/" className="font-serif text-2xl tracking-tight">
+            croché
+          </Link>
+          <Link
+            href="/"
+            className="text-xs font-medium text-[#6B6457] hover:text-[#28231E] inline-flex items-center gap-1.5"
+          >
+            <span>Back to Storefront</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </Link>
+        </header>
+
+        <main className="flex-1 flex items-center justify-center px-4 py-16">
+          <div className="w-full max-w-md bg-[#FAF6EC] rounded-[2rem] border border-[#ECE2CB] p-8 sm:p-10 shadow-xs text-center space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3EACB] text-[#6E6437] text-xs font-semibold uppercase tracking-widest">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Atelier Studio</span>
+            </div>
+
+            <div className="space-y-2">
+              <h1 className="font-serif text-3xl sm:text-4xl text-[#28231E]">
+                Croché Atelier Admin
+              </h1>
+              <p className="text-sm text-[#6B6457]">
+                Sign in with GitHub to edit your categories, crochet boxes, and
+                catalog products.
+              </p>
+            </div>
+
+            {authError && (
+              <div
+                role="alert"
+                className="rounded-2xl bg-[#FDF2F0] border border-[#E8C5BE] px-4 py-3 text-xs text-[#8A3528] flex items-start gap-2 text-left"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{authError}</span>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={handleGitHubLogin}
+              disabled={authLoading}
+              className="w-full min-h-[48px] px-6 py-3 rounded-full bg-[#28231E] hover:bg-[#3C352E] text-[#FAF7EE] text-sm font-medium transition-colors inline-flex items-center justify-center gap-2.5 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7E876F]"
+            >
+              {authLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Connecting to GitHub...</span>
+                </>
+              ) : (
+                <span>Sign in with GitHub</span>
+              )}
+            </button>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#FAF7EE] text-[#28231E] flex flex-col">
+      {/* Top Bar */}
+      <header className="sticky top-0 z-20 bg-[#FAF7EE]/90 backdrop-blur-md border-b border-[#ECE2CB]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <Link
+              href="/"
+              className="font-serif text-2xl tracking-tight text-[#28231E]"
+            >
+              croché
+            </Link>
+            <span className="text-xs uppercase tracking-widest font-semibold px-2.5 py-1 rounded-full bg-[#EEF1E8] text-[#555E47]">
+              Admin
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {user && (
+              <span className="text-xs text-[#6B6457] hidden sm:inline">
+                Signed in as{" "}
+                <strong className="text-[#28231E] font-semibold">
+                  @{user.login}
+                </strong>
+              </span>
+            )}
+            <Link
+              href="/"
+              className="min-h-[40px] px-4 py-2 rounded-full border border-[#DFD3BA] hover:bg-[#F3EACB] text-xs font-medium text-[#28231E] inline-flex items-center gap-1.5 transition-colors"
+            >
+              <span>View Storefront</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="min-h-[40px] px-4 py-2 rounded-full border border-[#DFD3BA] hover:bg-[#FDF2F0] hover:border-[#E8C5BE] hover:text-[#8A3528] text-xs font-medium text-[#6B6457] inline-flex items-center gap-1.5 transition-colors"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Sign out</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
+        {/* Heading & Tab Navigation */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-1.5">
+            <h1 className="font-serif text-3xl sm:text-4xl text-[#28231E]">
+              Storefront Content
+            </h1>
+            <p className="text-sm text-[#6B6457]">{currentTab.description}</p>
+          </div>
+
+          <nav aria-label="Content sections">
+            <div
+              role="tablist"
+              aria-label="Storefront collections"
+              className="inline-flex flex-wrap gap-2 bg-[#F3EACB]/50 p-1.5 rounded-2xl border border-[#ECE2CB]"
+            >
+              {TABS.map((tab) => {
+                const Icon = tab.icon;
+                const selected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    id={`tab-${tab.id}`}
+                    aria-selected={selected}
+                    aria-controls={`panel-${tab.id}`}
+                    onClick={() => {
+                      setLoadingData(true);
+                      setActiveTab(tab.id);
+                    }}
+                    className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-medium inline-flex items-center gap-2 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7E876F] ${
+                      selected
+                        ? "bg-[#28231E] text-[#FAF7EE] shadow-2xs"
+                        : "text-[#635C4F] hover:bg-[#FAF6EC]"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
+        </div>
+
+        {/* Status Announcement */}
+        {statusMessage.text && (
+          <div
+            role={statusMessage.type === "error" ? "alert" : "status"}
+            aria-live="polite"
+            className={`rounded-2xl px-4 py-3 text-xs font-medium flex items-center gap-2.5 border ${
+              statusMessage.type === "error"
+                ? "bg-[#FDF2F0] border-[#E8C5BE] text-[#8A3528]"
+                : "bg-[#EEF1E8] border-[#DCE2D4] text-[#454E37]"
+            }`}
+          >
+            {statusMessage.type === "error" ? (
+              <AlertCircle className="w-4 h-4 shrink-0" />
+            ) : (
+              <Check className="w-4 h-4 shrink-0" />
+            )}
+            <span>{statusMessage.text}</span>
+          </div>
+        )}
+
+        {/* Tab Panel */}
+        <section
+          role="tabpanel"
+          id={`panel-${currentTab.id}`}
+          aria-labelledby={`tab-${currentTab.id}`}
+          className="space-y-6"
+        >
+          {/* Action Bar: + Add & Publish */}
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={openAddEditor}
+              className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#FAF6EC] hover:bg-[#F3EACB] border border-[#DFD3BA] text-xs font-semibold text-[#28231E] inline-flex items-center gap-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7E876F]"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Add {currentTab.singular}</span>
+            </button>
+
+            <div className="flex items-center gap-3">
+              {hasUnsavedChanges && (
+                <span className="text-xs font-medium text-[#8A6D2F]">
+                  Unpublished changes
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={handlePublish}
+                disabled={!hasUnsavedChanges || saving || loadingData}
+                className={`min-h-[44px] px-7 py-2.5 rounded-full text-xs font-semibold tracking-wide inline-flex items-center gap-2 transition-colors ${
+                  !hasUnsavedChanges || saving || loadingData
+                    ? "bg-[#E5DEC9] text-[#9A9284] cursor-not-allowed"
+                    : "bg-[#7D856F] hover:bg-[#6A725D] text-[#FDFCF7] shadow-xs"
+                }`}
+              >
+                {saving ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Publishing...</span>
+                  </>
+                ) : (
+                  <>
+                    <Check className="w-4 h-4" />
+                    <span>Publish Changes</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Add / Edit Modal Popup */}
+          <dialog
+            ref={dialogRef}
+            onClose={closeEditor}
+            onClick={(e) => {
+              if (e.target === dialogRef.current) closeEditor();
+            }}
+            aria-labelledby={`${formId}-modal-title`}
+            className="m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[90dvh] overflow-y-auto rounded-[2rem] bg-[#FAF6EC] border border-[#ECE2CB] p-5 sm:p-8 shadow-2xl text-[#28231E] backdrop:bg-[#28231E]/40 backdrop:backdrop-blur-xs"
+          >
+            {editorMode && draftItem && (
+              <div className="space-y-5">
+                <div className="flex items-center justify-between border-b border-[#ECE2CB] pb-3">
+                  <h2
+                    id={`${formId}-modal-title`}
+                    className="font-serif text-xl sm:text-2xl text-[#28231E]"
+                  >
+                    {editorMode === "add"
+                      ? `Add ${currentTab.singular}`
+                      : `Edit ${draftItem.title || draftItem.name || currentTab.singular}`}
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={closeEditor}
+                    aria-label="Close editor"
+                    className="w-9 h-9 rounded-full hover:bg-[#F3EACB] flex items-center justify-center text-[#6B6457]"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <form onSubmit={handleSaveDraft} className="space-y-5">
+                <div className="flex flex-col lg:flex-row gap-6">
+                  {/* Image Preview + Upload for Categories & Catalog */}
+                  {activeTab === "categories" && (
+                    <div className="w-full lg:w-52 shrink-0 space-y-3">
+                      <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#EAE1CB] border border-[#DFD3BA]">
+                        {draftItem.image ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={draftItem.image}
+                            alt={draftItem.title || draftItem.name || "Preview"}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : null}
+                      </div>
+
+                      <div className="space-y-2">
+                        <label
+                          htmlFor={`${formId}-draft-img`}
+                          className="block text-xs font-medium text-[#544D42]"
+                        >
+                          Image path
+                        </label>
+                        <input
+                          id={`${formId}-draft-img`}
+                          type="text"
+                          required
+                          list={`${formId}-images-list`}
+                          value={draftItem.image || ""}
+                          onChange={(e) =>
+                            handleDraftChange("image", e.target.value)
+                          }
+                          className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                        />
+
+                        <label className="min-h-[44px] w-full px-3 py-2 rounded-xl bg-[#F3EACB] hover:bg-[#ECE0B8] border border-[#E4D7B4] text-xs font-medium text-[#28231E] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors">
+                          {uploadingDraft ? (
+                            <>
+                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                              <span>Uploading...</span>
+                            </>
+                          ) : (
+                            <>
+                              <Upload className="w-3.5 h-3.5" />
+                              <span>Upload new image</span>
+                            </>
+                          )}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="sr-only"
+                            onChange={(e) =>
+                              handleImageUpload(e.target.files)
+                            }
+                          />
+                        </label>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === "catalog" && (
+                    <div className="w-full lg:w-60 shrink-0 space-y-3">
+                      <span className="block text-xs font-medium text-[#544D42]">
+                        Product images ({(draftItem.images || []).length})
+                      </span>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        {(draftItem.images || []).map((imgSrc, imgIdx, arr) => (
+                          <div
+                            key={`${imgSrc}-${imgIdx}`}
+                            className={`relative rounded-xl overflow-hidden bg-[#EAE1CB] border ${
+                              imgIdx === 0
+                                ? "border-[#7E876F] ring-2 ring-[#7E876F]/40"
+                                : "border-[#DFD3BA]"
+                            }`}
+                          >
+                            <div className="relative aspect-square w-full">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={imgSrc}
+                                alt={`Product ${imgIdx + 1}`}
+                                className="w-full h-full object-cover"
+                              />
+                              {imgIdx === 0 && (
+                                <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded-full bg-[#28231E]/85 text-[#FAF7EE] text-[9px] font-semibold uppercase">
+                                  Cover
+                                </span>
+                              )}
+                              <button
+                                type="button"
+                                aria-label={`Remove image ${imgIdx + 1}`}
+                                onClick={() => {
+                                  const next = arr.filter(
+                                    (_, i) => i !== imgIdx
+                                  );
+                                  setDraftItem((prev) => ({
+                                    ...prev,
+                                    images: next,
+                                    image: next[0] || "",
+                                  }));
+                                }}
+                                className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#28231E]/80 text-[#FAF7EE] flex items-center justify-center hover:bg-[#8A3528]"
+                              >
+                                <X className="w-3 h-3" />
+                              </button>
+                            </div>
+
+                            {/* Reorder & Set Cover Bar */}
+                            <div className="flex items-center justify-between gap-1 px-1 py-1 bg-[#FAF7EE] border-t border-[#ECE2CB]">
+                              <button
+                                type="button"
+                                disabled={imgIdx === 0}
+                                aria-label={`Move image ${imgIdx + 1} left`}
+                                onClick={() => {
+                                  const next = [...arr];
+                                  [next[imgIdx - 1], next[imgIdx]] = [
+                                    next[imgIdx],
+                                    next[imgIdx - 1],
+                                  ];
+                                  setDraftItem((prev) => ({
+                                    ...prev,
+                                    images: next,
+                                    image: next[0] || "",
+                                  }));
+                                }}
+                                className="w-6 h-6 rounded-md hover:bg-[#F3EACB] disabled:opacity-30 flex items-center justify-center text-[#544D42]"
+                              >
+                                <ChevronLeft className="w-3.5 h-3.5" />
+                              </button>
+
+                              {imgIdx > 0 ? (
+                                <button
+                                  type="button"
+                                  aria-label={`Set image ${imgIdx + 1} as cover`}
+                                  onClick={() => {
+                                    const next = [
+                                      imgSrc,
+                                      ...arr.filter((_, i) => i !== imgIdx),
+                                    ];
+                                    setDraftItem((prev) => ({
+                                      ...prev,
+                                      images: next,
+                                      image: next[0] || "",
+                                    }));
+                                  }}
+                                  className="px-1.5 h-6 rounded-md hover:bg-[#F3EACB] text-[10px] font-medium text-[#544D42] inline-flex items-center gap-0.5"
+                                >
+                                  <Star className="w-2.5 h-2.5" />
+                                  <span>Cover</span>
+                                </button>
+                              ) : (
+                                <span className="text-[10px] font-medium text-[#7E876F]">
+                                  1st
+                                </span>
+                              )}
+
+                              <button
+                                type="button"
+                                disabled={imgIdx === arr.length - 1}
+                                aria-label={`Move image ${imgIdx + 1} right`}
+                                onClick={() => {
+                                  const next = [...arr];
+                                  [next[imgIdx], next[imgIdx + 1]] = [
+                                    next[imgIdx + 1],
+                                    next[imgIdx],
+                                  ];
+                                  setDraftItem((prev) => ({
+                                    ...prev,
+                                    images: next,
+                                    image: next[0] || "",
+                                  }));
+                                }}
+                                className="w-6 h-6 rounded-md hover:bg-[#F3EACB] disabled:opacity-30 flex items-center justify-center text-[#544D42]"
+                              >
+                                <ChevronRight className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <label className="min-h-[44px] w-full px-3 py-2 rounded-xl bg-[#F3EACB] hover:bg-[#ECE0B8] border border-[#E4D7B4] text-xs font-medium text-[#28231E] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors">
+                        {uploadingDraft ? (
+                          <>
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                            <span>Uploading...</span>
+                          </>
+                        ) : (
+                          <>
+                            <Upload className="w-3.5 h-3.5" />
+                            <span>Upload images (multiple)</span>
+                          </>
+                        )}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          multiple
+                          className="sr-only"
+                          onChange={(e) => {
+                            handleImageUpload(e.target.files);
+                            e.target.value = "";
+                          }}
+                        />
+                      </label>
+
+                      <div className="flex gap-1.5">
+                        <input
+                          type="text"
+                          aria-label="Add existing image path"
+                          placeholder="/images/..."
+                          list={`${formId}-images-list`}
+                          value={extraImagePath}
+                          onChange={(e) => setExtraImagePath(e.target.value)}
+                          className="flex-1 min-w-0 min-h-[40px] px-2.5 py-1.5 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-xs text-[#28231E]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const trimmed = extraImagePath.trim();
+                            if (!trimmed) return;
+                            setDraftItem((prev) => {
+                              const next = [...(prev.images || []), trimmed];
+                              return {
+                                ...prev,
+                                images: next,
+                                image: next[0] || "",
+                              };
+                            });
+                            setExtraImagePath("");
+                          }}
+                          className="min-h-[40px] px-3 rounded-xl border border-[#DFD3BA] hover:bg-[#F3EACB] text-xs font-medium text-[#28231E]"
+                        >
+                          Add
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Form Fields */}
+                  <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {activeTab === "categories" && (
+                      <>
+                        <div className="space-y-1.5 sm:col-span-2">
+                          <label
+                            htmlFor={`${formId}-draft-title`}
+                            className="block text-xs font-medium text-[#544D42]"
+                          >
+                            Title
+                          </label>
+                          <input
+                            id={`${formId}-draft-title`}
+                            type="text"
+                            required
+                            value={draftItem.title || ""}
+                            onChange={(e) =>
+                              handleDraftChange("title", e.target.value)
+                            }
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                          />
+                        </div>
+                        <div className="space-y-1.5 sm:col-span-2">
+                          <label
+                            htmlFor={`${formId}-draft-subtitle`}
+                            className="block text-xs font-medium text-[#544D42]"
+                          >
+                            Subtitle
+                          </label>
+                          <input
+                            id={`${formId}-draft-subtitle`}
+                            type="text"
+                            required
+                            value={draftItem.subtitle || ""}
+                            onChange={(e) =>
+                              handleDraftChange("subtitle", e.target.value)
+                            }
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                          />
+                        </div>
+                      </>
+                    )}
+
+                    {activeTab === "boxes" && (
+                      <>
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor={`${formId}-draft-box-name`}
+                            className="block text-xs font-medium text-[#544D42]"
+                          >
+                            Box name
+                          </label>
+                          <input
+                            id={`${formId}-draft-box-name`}
+                            type="text"
+                            required
+                            value={draftItem.name || ""}
+                            onChange={(e) =>
+                              handleDraftChange("name", e.target.value)
+                            }
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor={`${formId}-draft-box-price`}
+                            className="block text-xs font-medium text-[#544D42]"
+                          >
+                            Price
+                          </label>
+                          <input
+                            id={`${formId}-draft-box-price`}
+                            type="text"
+                            required
+                            value={draftItem.price || ""}
+                            onChange={(e) =>
+                              handleDraftChange("price", e.target.value)
+                            }
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor={`${formId}-draft-box-palette`}
+                            className="block text-xs font-medium text-[#544D42]"
+                          >
+                            Palette
+                          </label>
+                          <input
+                            id={`${formId}-draft-box-palette`}
+                            type="text"
+                            required
+                            value={draftItem.palette || ""}
+                            onChange={(e) =>
+                              handleDraftChange("palette", e.target.value)
+                            }
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor={`${formId}-draft-box-level`}
+                            className="block text-xs font-medium text-[#544D42]"
+                          >
+                            Skill level / details
+                          </label>
+                          <input
+                            id={`${formId}-draft-box-level`}
+                            type="text"
+                            required
+                            value={draftItem.level || ""}
+                            onChange={(e) =>
+                              handleDraftChange("level", e.target.value)
+                            }
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                          />
+                        </div>
+                        <div className="space-y-1.5 sm:col-span-2">
+                          <label
+                            htmlFor={`${formId}-draft-box-desc`}
+                            className="block text-xs font-medium text-[#544D42]"
+                          >
+                            Description
+                          </label>
+                          <textarea
+                            id={`${formId}-draft-box-desc`}
+                            rows={2}
+                            required
+                            value={draftItem.description || ""}
+                            onChange={(e) =>
+                              handleDraftChange("description", e.target.value)
+                            }
+                            className="w-full px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                          />
+                        </div>
+                      </>
+                    )}
+
+                    {activeTab === "catalog" && (
+                      <>
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor={`${formId}-draft-prod-name`}
+                            className="block text-xs font-medium text-[#544D42]"
+                          >
+                            Product name
+                          </label>
+                          <input
+                            id={`${formId}-draft-prod-name`}
+                            type="text"
+                            required
+                            value={draftItem.name || ""}
+                            onChange={(e) =>
+                              handleDraftChange("name", e.target.value)
+                            }
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor={`${formId}-draft-prod-price`}
+                            className="block text-xs font-medium text-[#544D42]"
+                          >
+                            Price (USD)
+                          </label>
+                          <input
+                            id={`${formId}-draft-prod-price`}
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            required
+                            value={draftItem.price ?? ""}
+                            onChange={(e) =>
+                              handleDraftChange("price", e.target.value)
+                            }
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor={`${formId}-draft-prod-cat`}
+                            className="block text-xs font-medium text-[#544D42]"
+                          >
+                            Category
+                          </label>
+                          <select
+                            id={`${formId}-draft-prod-cat`}
+                            value={draftItem.category || ""}
+                            onChange={(e) =>
+                              handleDraftChange("category", e.target.value)
+                            }
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                          >
+                            {categoriesList.map((cat) => (
+                              <option key={cat.id} value={cat.id}>
+                                {cat.title}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor={`${formId}-draft-prod-badge`}
+                            className="block text-xs font-medium text-[#544D42]"
+                          >
+                            Badge (optional)
+                          </label>
+                          <input
+                            id={`${formId}-draft-prod-badge`}
+                            type="text"
+                            value={draftItem.badge || ""}
+                            onChange={(e) =>
+                              handleDraftChange("badge", e.target.value)
+                            }
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                          />
+                        </div>
+                        <div className="space-y-1.5 sm:col-span-2">
+                          <label
+                            htmlFor={`${formId}-draft-prod-desc`}
+                            className="block text-xs font-medium text-[#544D42]"
+                          >
+                            Description
+                          </label>
+                          <textarea
+                            id={`${formId}-draft-prod-desc`}
+                            rows={2}
+                            required
+                            value={draftItem.description || ""}
+                            onChange={(e) =>
+                              handleDraftChange("description", e.target.value)
+                            }
+                            className="w-full px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                          />
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#ECE2CB]">
+                  <button
+                    type="button"
+                    onClick={closeEditor}
+                    className="min-h-[44px] px-5 py-2 rounded-full border border-[#DFD3BA] hover:bg-[#F3EACB] text-xs font-medium text-[#544D42] transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="min-h-[44px] px-6 py-2 rounded-full bg-[#28231E] hover:bg-[#3C352E] text-[#FAF7EE] text-xs font-semibold transition-colors"
+                  >
+                    {editorMode === "add" ? "Add to List" : "Save Changes"}
+                  </button>
+                </div>
+              </form>
+
+                <datalist id={`${formId}-images-list`}>
+                  {EXISTING_IMAGES.map((img) => (
+                    <option key={img} value={img} />
+                  ))}
+                </datalist>
+              </div>
+            )}
+          </dialog>
+
+          {/* Read-only Items List */}
+          {loadingData ? (
+            <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-[#6B6457]">
+              <Loader2 className="w-6 h-6 animate-spin text-[#7E876F]" />
+              <span>Loading {currentTab.label} from GitHub...</span>
+            </div>
+          ) : items.length === 0 ? (
+            <div className="bg-[#FAF6EC] rounded-3xl border border-[#ECE2CB] p-10 text-center text-sm text-[#6B6457]">
+              No {currentTab.label.toLowerCase()} yet. Click{" "}
+              <strong>Add {currentTab.singular}</strong> to create one.
+            </div>
+          ) : (
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {items.map((item, idx) => {
+                const displayName = item.title || item.name || `Item ${idx + 1}`;
+                const categoryTitle =
+                  activeTab === "catalog"
+                    ? categoriesList.find((c) => c.id === item.category)
+                        ?.title || item.category
+                    : null;
+
+                return (
+                  <li
+                    key={item.id || idx}
+                    className="bg-[#FAF6EC] rounded-2xl border border-[#ECE2CB] p-4 flex items-center gap-4 hover:border-[#D5C7A9] transition-colors"
+                  >
+                    {activeTab !== "boxes" && (
+                      <div className="w-16 h-16 shrink-0 rounded-xl overflow-hidden bg-[#EAE1CB] border border-[#DFD3BA]">
+                        {item.image ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={item.image}
+                            alt={displayName}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : null}
+                      </div>
+                    )}
+
+                    <div className="flex-1 min-w-0 space-y-1">
+                      <h3 className="font-serif text-lg text-[#28231E] font-medium leading-snug">
+                        {displayName}
+                      </h3>
+
+                      {activeTab === "categories" && (
+                        <p className="text-xs text-[#736B5E] truncate">
+                          {item.subtitle}
+                        </p>
+                      )}
+
+                      {activeTab === "boxes" && (
+                        <p className="text-xs text-[#736B5E] truncate">
+                          {item.palette} · {item.price} · {item.level}
+                        </p>
+                      )}
+
+                      {activeTab === "catalog" && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-xs text-[#736B5E]">
+                            {categoryTitle} · ${Number(item.price || 0).toFixed(2)}
+                          </p>
+                          {item.badge && (
+                            <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-[#F3EACB] text-[#6E6437]">
+                              {item.badge}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => openEditEditor(idx)}
+                        aria-label={`Edit ${displayName}`}
+                        className="w-10 h-10 rounded-full hover:bg-[#F3EACB] text-[#544D42] hover:text-[#28231E] flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveItem(idx)}
+                        aria-label={`Remove ${displayName}`}
+                        className="w-10 h-10 rounded-full hover:bg-[#FDF2F0] text-[#8A3528] flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-[#7E876F]"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}
