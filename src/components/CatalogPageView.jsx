@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams, useRouter } from "next/navigation";
 import { Plus, Check, ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -18,9 +19,25 @@ const CATEGORY_TITLES = Object.fromEntries(
 
 export default function CatalogPageView() {
   const { totalCartCount, setCartOpen, handleAddToCart } = useCart();
-  const [activeCategory, setActiveCategory] = useState("all");
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const paramCategory = searchParams.get("category");
+  const activeCategory =
+    paramCategory && CATEGORIES.some((c) => c.id === paramCategory)
+      ? paramCategory
+      : "all";
   const [addedId, setAddedId] = useState(null);
   const [cardImageIdx, setCardImageIdx] = useState({});
+
+  const setActiveCategory = (catId) => {
+    if (catId === "all") {
+      router.replace("/catalog", { scroll: false });
+    } else {
+      router.replace(`/catalog?category=${encodeURIComponent(catId)}`, {
+        scroll: false,
+      });
+    }
+  };
 
   const filtered =
     activeCategory === "all"

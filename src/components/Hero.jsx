@@ -27,10 +27,10 @@ export default function Hero() {
           <div className="absolute top-20 sm:top-24 inset-x-6 sm:inset-x-12 flex justify-between items-center text-xs tracking-wider uppercase text-[#FBF8F1]/90">
             <span className="flex items-center gap-1.5 backdrop-blur-md bg-[#26211C]/35 px-3 py-1.5 rounded-full border border-white/20">
               <Sparkles className="w-3.5 h-3.5 text-[#F8EFBE]" />
-              <span>Artisanal Collection 2026</span>
+              <span>Handmade Collection 2026</span>
             </span>
             <span className="hidden sm:inline-block backdrop-blur-md bg-[#26211C]/35 px-3 py-1.5 rounded-full border border-white/20">
-              Hand-looped Peruvian Highland Wool
+              Handcrafted Cotton &amp; Soft Yarn
             </span>
           </div>
 

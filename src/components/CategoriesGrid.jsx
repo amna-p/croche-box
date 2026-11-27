@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import categoriesData from "@/data/categories.json";
 import catalogData from "@/data/catalog.json";
@@ -24,8 +25,8 @@ export default function CategoriesGrid() {
             Categories
           </h2>
           <p className="text-sm text-[#6B6457] max-w-md">
-            Thoughtfully looped creations across everyday essentials, crafted in
-            soothing cream and pastel butter tones.
+            Browse handmade keychains, tops, hair accessories, and everyday
+            bags.
           </p>
         </div>
 
@@ -45,9 +46,9 @@ export default function CategoriesGrid() {
             (product) => product.category === category.id
           ).length;
           return (
-            <a
+            <Link
               key={category.id}
-              href="#catalog"
+              href={`/catalog?category=${encodeURIComponent(category.id)}`}
               className="group block bg-[#FAF6EC] rounded-2xl overflow-hidden border border-[#ECE2CB] transition-all duration-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7E876F]"
             >
               {/* Compact Image Wrap with explicit aspect-ratio to prevent CLS */}
@@ -80,7 +81,7 @@ export default function CategoriesGrid() {
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </div>
-            </a>
+            </Link>
           );
         })}
       </div>

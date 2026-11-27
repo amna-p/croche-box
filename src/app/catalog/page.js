@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import CatalogPageView from "@/components/CatalogPageView";
 
 export const metadata = {
@@ -7,5 +8,9 @@ export const metadata = {
 };
 
 export default function CatalogPage() {
-  return <CatalogPageView />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#FAF7EE]" />}>
+      <CatalogPageView />
+    </Suspense>
+  );
 }

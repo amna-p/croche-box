@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 
 export default function Footer() {
@@ -95,12 +96,11 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs text-[#787163] leading-relaxed max-w-sm">
-              Artisan crochet atelier cultivating mindfulness through organic
-              botanical fibers, tactile stitches, and curated box kits. Handcrafted
-              with slow warmth.
+              Handmade crochet accessories, wearables, and curated DIY kits—crafted
+              in small batches with care.
             </p>
             <div className="text-[11px] text-[#8C8476]">
-              Atelier &amp; Studio · Kyoto &amp; Lima
+              Handcrafted in India · Worldwide Shipping
             </div>
           </div>
 
@@ -111,24 +111,24 @@ export default function Footer() {
             </h5>
             <ul className="space-y-2 text-xs text-[#6F675A]">
               <li>
-                <a href="#boxes" className="hover:text-[#2C2621] transition-colors">
-                  Crochet Box Sets
-                </a>
+                <Link href="/catalog?category=keychains" className="hover:text-[#2C2621] transition-colors">
+                  Keychains
+                </Link>
               </li>
               <li>
-                <a href="#catalog" className="hover:text-[#2C2621] transition-colors">
-                  Waffle Market Bags
-                </a>
+                <Link href="/catalog?category=tops" className="hover:text-[#2C2621] transition-colors">
+                  Tops
+                </Link>
               </li>
               <li>
-                <a href="#catalog" className="hover:text-[#2C2621] transition-colors">
-                  Cloud Bonnet &amp; Mitts
-                </a>
+                <Link href="/catalog?category=hair-accessories" className="hover:text-[#2C2621] transition-colors">
+                  Hair Accessories
+                </Link>
               </li>
               <li>
-                <a href="#catalog" className="hover:text-[#2C2621] transition-colors">
-                  Botanical Dyed Skeins
-                </a>
+                <Link href="/catalog?category=bags" className="hover:text-[#2C2621] transition-colors">
+                  Bags
+                </Link>
               </li>
             </ul>
           </div>
@@ -136,28 +136,28 @@ export default function Footer() {
           {/* Col 2 */}
           <div className="space-y-3">
             <h5 className="text-xs font-semibold uppercase tracking-wider text-[#2C2621]">
-              Philosophy
+              Explore
             </h5>
             <ul className="space-y-2 text-xs text-[#6F675A]">
               <li>
-                <a href="#philosophy" className="hover:text-[#2C2621] transition-colors">
-                  Slow Craft Manifesto
-                </a>
+                <Link href="/#categories" className="hover:text-[#2C2621] transition-colors">
+                  Categories
+                </Link>
               </li>
               <li>
-                <a href="#philosophy" className="hover:text-[#2C2621] transition-colors">
-                  Peruvian Highland Wool
-                </a>
+                <Link href="/#boxes" className="hover:text-[#2C2621] transition-colors">
+                  Crochet Boxes
+                </Link>
               </li>
               <li>
-                <a href="#philosophy" className="hover:text-[#2C2621] transition-colors">
-                  Plant Extract Dyes
-                </a>
+                <Link href="/catalog" className="hover:text-[#2C2621] transition-colors">
+                  Full Catalog
+                </Link>
               </li>
               <li>
-                <a href="#philosophy" className="hover:text-[#2C2621] transition-colors">
-                  Zero Synthetic Fibers
-                </a>
+                <Link href="/#about" className="hover:text-[#2C2621] transition-colors">
+                  Our Story
+                </Link>
               </li>
             </ul>
           </div>
@@ -169,24 +169,24 @@ export default function Footer() {
             </h5>
             <ul className="space-y-2 text-xs text-[#6F675A]">
               <li>
-                <a href="#" className="hover:text-[#2C2621] transition-colors">
-                  Care &amp; Washing Guide
+                <a
+                  href="https://wa.me/919497163573"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#2C2621] transition-colors"
+                >
+                  Contact on WhatsApp
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-[#2C2621] transition-colors">
-                  Video Stitch Tutorials
-                </a>
+                <Link href="/#boxes" className="hover:text-[#2C2621] transition-colors">
+                  DIY Box Kits
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-[#2C2621] transition-colors">
-                  Complimentary Shipping
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-[#2C2621] transition-colors">
-                  Contact the Atelier
-                </a>
+                <Link href="/catalog" className="hover:text-[#2C2621] transition-colors">
+                  Shop All Pieces
+                </Link>
               </li>
             </ul>
           </div>
@@ -196,14 +196,19 @@ export default function Footer() {
         <div className="pt-8 border-t border-[#E8DFC9] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8A8274]">
           <p>© 2026 Croche Box. All rights reserved. Crafted with intention.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-[#2C2621] transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-[#2C2621] transition-colors">
-              Terms of Craft
-            </a>
-            <a href="#" className="hover:text-[#2C2621] transition-colors">
-              Accessibility
+            <Link href="/#about" className="hover:text-[#2C2621] transition-colors">
+              About
+            </Link>
+            <Link href="/catalog" className="hover:text-[#2C2621] transition-colors">
+              Catalog
+            </Link>
+            <a
+              href="https://wa.me/919497163573"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#2C2621] transition-colors"
+            >
+              Enquire
             </a>
           </div>
         </div>

@@ -94,8 +94,8 @@ export default function CartDrawer({
                 Your bag is empty
               </h4>
               <p className="text-xs text-[#80786B] max-w-xs leading-relaxed">
-                Explore our slow-crafted crochet boxes, handmade bags, and
-                botanical dyed hanks.
+                Explore our handmade keychains, tops, hair accessories, bags,
+                and crochet boxes.
               </p>
             </div>
           ) : (
@@ -174,7 +174,7 @@ export default function CartDrawer({
           <div className="p-6 bg-[#FCFAF5] border-t border-[#E8DFC9] space-y-4">
             <div className="space-y-1.5 text-xs text-[#6F685B]">
               <div className="flex justify-between">
-                <span>Atelier Subtotal</span>
+                <span>Subtotal</span>
                 <span className="font-semibold text-[#28231E]">
                   ${subtotal.toFixed(2)}
                 </span>
@@ -200,21 +200,35 @@ export default function CartDrawer({
               </div>
             </div>
 
-            <button
-              onClick={() =>
-                alert(
-                  "Thank you for exploring Croche Box! In this preview, checkout is simulated. Your selected heirloom pieces are preserved."
-                )
-              }
+            <a
+              href={`https://wa.me/919497163573?text=${encodeURIComponent(
+                [
+                  "Hi Croche Box! I'd like to place an order:",
+                  "",
+                  ...items.map(
+                    (i) =>
+                      `• ${i.name} × ${i.quantity} — $${(
+                        i.price * i.quantity
+                      ).toFixed(2)}`
+                  ),
+                  "",
+                  `Subtotal: $${subtotal.toFixed(2)}`,
+                  `Estimated Total: $${(
+                    subtotal + (subtotal >= freeShippingThreshold ? 0 : 6)
+                  ).toFixed(2)}`,
+                ].join("\n")
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full py-3.5 rounded-full bg-[#27231E] hover:bg-[#3D3832] text-[#FAF7EE] text-xs font-medium tracking-wide flex items-center justify-center gap-2 transition-all shadow-sm"
             >
-              <span>Proceed to Checkout</span>
+              <span>Order via WhatsApp</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </a>
 
             <div className="flex items-center justify-center gap-2 text-[11px] text-[#867F72]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#7E876F]" />
-              <span>Carbon neutral packaging · 30-day crafted return</span>
+              <span>Eco-friendly packaging · Handcrafted with care</span>
             </div>
           </div>
         )}

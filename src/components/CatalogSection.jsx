@@ -39,7 +39,7 @@ export default function CatalogSection({ onAddToCart }) {
             Curated Atelier Catalog
           </h2>
           <p className="text-sm text-[#746E62]">
-            Tactile everyday companions in soothing cream and pastel butter tones.
+            Small-batch crochet pieces made to order and ready to ship.
           </p>
         </div>
 
