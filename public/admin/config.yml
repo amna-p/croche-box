@@ -2,7 +2,7 @@ backend:
   name: github
   repo: amna-p/croche-box
   branch: main
-  base_url: https://croche-cms-auth.vercel.app
+  base_url: https://croche-cms-oauth.vercel.app
   auth_endpoint: auth
 
 local_backend: true
