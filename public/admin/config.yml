@@ -1,0 +1,77 @@
+backend:
+  name: github
+  repo: amna-p/croche-box
+  branch: main
+  base_url: https://croche-cms-auth.vercel.app
+  auth_endpoint: auth
+
+media_folder: "public/images"
+public_folder: "/images"
+
+collections:
+  - name: "storefront"
+    label: "Storefront Content"
+    files:
+      - name: "categories"
+        label: "Categories"
+        file: "src/data/categories.json"
+        fields:
+          - name: "items"
+            label: "Categories"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.count}})"
+            fields:
+              - { name: "id", label: "ID (slug)", widget: "string" }
+              - { name: "title", label: "Title", widget: "string" }
+              - { name: "subtitle", label: "Subtitle", widget: "string" }
+              - { name: "count", label: "Item Count Label", widget: "string" }
+              - { name: "image", label: "Image", widget: "image" }
+
+      - name: "boxes"
+        label: "Crochet Boxes"
+        file: "src/data/boxes.json"
+        fields:
+          - name: "items"
+            label: "Crochet Boxes"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.price}}"
+            fields:
+              - { name: "id", label: "ID", widget: "string" }
+              - { name: "name", label: "Name", widget: "string" }
+              - { name: "palette", label: "Palette", widget: "string" }
+              - { name: "level", label: "Skill Level / Details", widget: "string" }
+              - { name: "price", label: "Price", widget: "string" }
+              - { name: "description", label: "Description", widget: "text" }
+              - { name: "tag", label: "Tag", widget: "string" }
+              - { name: "bgClass", label: "Card Background Classes", widget: "string", default: "bg-[#FBF4DE] border-[#ECE1C2]", required: false }
+              - { name: "badgeClass", label: "Badge Classes", widget: "string", default: "bg-[#F3E7C0] text-[#7A6931]", required: false }
+              - { name: "accent", label: "Accent Hex", widget: "string", default: "#EBD893", required: false }
+
+      - name: "catalog"
+        label: "Catalog Products"
+        file: "src/data/catalog.json"
+        fields:
+          - name: "items"
+            label: "Products"
+            widget: "list"
+            summary: "{{fields.name}} (${{fields.price}})"
+            fields:
+              - { name: "id", label: "ID", widget: "string" }
+              - { name: "name", label: "Product Name", widget: "string" }
+              - name: "category"
+                label: "Category"
+                widget: "select"
+                options:
+                  - "keychains"
+                  - "tops"
+                  - "hair-accessories"
+                  - "bags"
+                  - "boxes"
+                  - "knitwear"
+                  - "yarn"
+                  - "accessories"
+              - { name: "price", label: "Price (USD)", widget: "number", value_type: "float" }
+              - { name: "image", label: "Image", widget: "image" }
+              - { name: "shade", label: "Shade / Variant", widget: "string" }
+              - { name: "description", label: "Description", widget: "text" }
+              - { name: "badge", label: "Badge", widget: "string", required: false }

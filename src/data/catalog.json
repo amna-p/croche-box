@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "p1",
+      "name": "The Butter Daisy Market Tote",
+      "category": "bags",
+      "price": 78,
+      "image": "/images/woven-tote.jpg",
+      "shade": "Butter Yellow & Oat",
+      "description": "Handcrafted with dense waffle-stitch cotton and double-reinforced shoulder straps.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "p2",
+      "name": "The Vanilla Ribbed Balaclava",
+      "category": "knitwear",
+      "price": 52,
+      "image": "/images/crochet-hat.jpg",
+      "shade": "Warm Vanilla",
+      "description": "Featherweight baby alpaca wool with gentle neck drape and seamless ribbing.",
+      "badge": "Soft Touch"
+    },
+    {
+      "id": "p3",
+      "name": "The All-in-One Daisy Bloom Box",
+      "category": "boxes",
+      "price": 54,
+      "image": "/images/crochet-box.jpg",
+      "shade": "Complete DIY Kit",
+      "description": "Contains 300g organic yarn, 5mm maple hook, tapestry needle, and full video guide.",
+      "badge": "Best for Starters"
+    },
+    {
+      "id": "p4",
+      "name": "Chamomile Plant-Dyed Merino Skeins",
+      "category": "yarn",
+      "price": 24,
+      "image": "/images/yarn-skeins.jpg",
+      "shade": "Pastel Custard Yellow",
+      "description": "Spun in small batches with ethically sourced Peruvian highland sheep fleece.",
+      "badge": "100% Organic"
+    },
+    {
+      "id": "p5",
+      "name": "The Honey Waffle Lounge Slippers",
+      "category": "knitwear",
+      "price": 48,
+      "image": "/images/product-hero.jpg",
+      "shade": "Toasted Honey",
+      "description": "Cushioned memory yarn with slip-resistant natural suede under-soles.",
+      "badge": "Restock"
+    },
+    {
+      "id": "p6",
+      "name": "Japanese Turned Birch Hook Trio",
+      "category": "accessories",
+      "price": 42,
+      "image": "/images/ceramic-yarn.jpg",
+      "shade": "4.5mm, 5.0mm, 6.0mm",
+      "description": "Sustainably harvested birch wood polished with pure beeswax for silky stitch release.",
+      "badge": "Artisan Tool"
+    }
+  ]
+}

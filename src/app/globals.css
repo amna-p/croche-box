@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-cream-50: #fdfbf7;
+  --color-cream-100: #faf7ee;
+  --color-cream-200: #f4eedd;
+  --color-cream-300: #eae1ca;
+  --color-butter-50: #fefdf5;
+  --color-butter-100: #fdf9e2;
+  --color-butter-200: #f8efbe;
+  --color-butter-300: #eedea0;
+  --color-butter-400: #dec576;
+  --color-sage-100: #eef1ea;
+  --color-sage-200: #dde2d5;
+  --color-sage-400: #9da590;
+  --color-sage-600: #717a64;
+  --color-earth-900: #26221d;
+  --color-earth-800: #3c3731;
+  --color-earth-600: #6a645b;
+  --color-earth-400: #9e978c;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #faf7ee;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #faf7ee;
+  color: #26221d;
+  font-family: var(--font-sans);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Custom delicate glass effect */
+.glass-pill {
+  background: rgba(253, 251, 246, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 217, 196, 0.65);
+}
+
+.glass-card {
+  background: rgba(255, 254, 250, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(234, 225, 207, 0.55);
+}
+
+/* Subtle image zoom on hover */
+.img-zoom-wrap {
+  overflow: hidden;
+}
+
+.img-zoom-wrap img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.img-zoom-wrap:hover img {
+  transform: scale(1.04);
 }

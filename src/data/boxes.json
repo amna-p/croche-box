@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": "box-daisy",
+      "name": "The Daisy Bloom Pouch",
+      "palette": "Butter Yellow",
+      "bgClass": "bg-[#FBF4DE] border-[#ECE1C2]",
+      "badgeClass": "bg-[#F3E7C0] text-[#7A6931]",
+      "level": "Beginner Friendly · 3.5 hrs",
+      "price": "$54.00",
+      "description": "Everything you need to craft our signature petal pouch.",
+      "tag": "Best for Starters",
+      "accent": "#EBD893"
+    },
+    {
+      "id": "box-vanilla",
+      "name": "The Vanilla Cloud Coasters",
+      "palette": "Cream Oat",
+      "bgClass": "bg-[#F9F5EC] border-[#E8DEC9]",
+      "badgeClass": "bg-[#ECE3CE] text-[#695F4D]",
+      "level": "All Levels · Set of 4",
+      "price": "$46.00",
+      "description": "Organic textured cotton coasters with scalloped borders.",
+      "tag": "Home Essential",
+      "accent": "#DCD0B7"
+    },
+    {
+      "id": "box-pistachio",
+      "name": "The Pistachio Cable Mitts",
+      "palette": "Muted Olive Sage",
+      "bgClass": "bg-[#EEF1E8] border-[#DCE2D4]",
+      "badgeClass": "bg-[#DFE5D4] text-[#555E47]",
+      "level": "Intermediate · 5 hrs",
+      "price": "$58.00",
+      "description": "Warm textured cable stitches using baby alpaca yarn.",
+      "tag": "Seasonal Favorite",
+      "accent": "#9CA78B"
+    }
+  ]
+}
