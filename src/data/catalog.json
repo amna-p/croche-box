@@ -1,24 +1,328 @@
 {
   "items": [
     {
-      "id": "p1",
-      "name": "The Butter Daisy Market Tote",
+      "id": "bag-1",
+      "name": "Charcoal & Ivory Bow Tote",
       "category": "bags",
-      "price": 78,
-      "image": "/images/woven-tote.jpg",
+      "price": 100,
+      "image": "/images/products/bags/charcoal-ivory-bow-tote-1.webp",
       "images": [
-        "/images/woven-tote.jpg",
-        "/images/crochet-bag.jpg",
-        "/images/stitch-detail.jpg"
+        "/images/products/bags/charcoal-ivory-bow-tote-1.webp",
+        "/images/products/bags/charcoal-ivory-bow-tote-2.webp",
+        "/images/products/bags/charcoal-ivory-bow-tote-3.webp",
+        "/images/products/bags/charcoal-ivory-bow-tote-4.webp"
       ],
-      "description": "Handcrafted with dense waffle-stitch cotton and double-reinforced shoulder straps.",
+      "description": "Structured charcoal-grey crochet tote finished with an oversized ivory knit bow.",
       "badge": "Most Loved"
+    },
+    {
+      "id": "bag-2",
+      "name": "Crimson Heart Granny Square Tote",
+      "category": "bags",
+      "price": 100,
+      "image": "/images/products/bags/crimson-heart-granny-tote-1.webp",
+      "images": [
+        "/images/products/bags/crimson-heart-granny-tote-1.webp",
+        "/images/products/bags/crimson-heart-granny-tote-2.webp",
+        "/images/products/bags/crimson-heart-granny-tote-3.webp",
+        "/images/products/bags/crimson-heart-granny-tote-4.webp",
+        "/images/products/bags/crimson-heart-granny-tote-5.webp"
+      ],
+      "description": "Cream granny-square market tote featuring nine bright crimson crochet hearts.",
+      "badge": "Best Seller"
+    },
+    {
+      "id": "bag-3",
+      "name": "Blush Ribbon Mini Handbag",
+      "category": "bags",
+      "price": 100,
+      "image": "/images/products/bags/blush-ribbon-mini-handbag-1.webp",
+      "images": [
+        "/images/products/bags/blush-ribbon-mini-handbag-1.webp",
+        "/images/products/bags/blush-ribbon-mini-handbag-2.webp",
+        "/images/products/bags/blush-ribbon-mini-handbag-3.webp",
+        "/images/products/bags/blush-ribbon-mini-handbag-4.webp",
+        "/images/products/bags/blush-ribbon-mini-handbag-5.webp"
+      ],
+      "description": "Chunky pastel pink knit mini tote with a satin ribbon bow and woven handle."
+    },
+    {
+      "id": "bag-4",
+      "name": "Ivory Daisy Mesh Hobo Bag",
+      "category": "bags",
+      "price": 100,
+      "image": "/images/products/bags/ivory-daisy-mesh-hobo-1.webp",
+      "images": [
+        "/images/products/bags/ivory-daisy-mesh-hobo-1.webp",
+        "/images/products/bags/ivory-daisy-mesh-hobo-2.webp",
+        "/images/products/bags/ivory-daisy-mesh-hobo-3.webp",
+        "/images/products/bags/ivory-daisy-mesh-hobo-4.webp",
+        "/images/products/bags/ivory-daisy-mesh-hobo-5.webp"
+      ],
+      "description": "Airy openwork floral crochet hobo bag crafted from joined ivory daisy motifs.",
+      "badge": "Artisan Pick"
+    },
+    {
+      "id": "bag-5",
+      "name": "Butter & Sky Bow Shoulder Bag",
+      "category": "bags",
+      "price": 100,
+      "image": "/images/products/bags/butter-sky-bow-shoulder-bag-1.webp",
+      "images": [
+        "/images/products/bags/butter-sky-bow-shoulder-bag-1.webp",
+        "/images/products/bags/butter-sky-bow-shoulder-bag-2.webp",
+        "/images/products/bags/butter-sky-bow-shoulder-bag-3.webp",
+        "/images/products/bags/butter-sky-bow-shoulder-bag-4.webp",
+        "/images/products/bags/butter-sky-bow-shoulder-bag-5.webp",
+        "/images/products/bags/butter-sky-bow-shoulder-bag-6.webp"
+      ],
+      "description": "Pastel butter-yellow zippered shoulder bag accented with a sky-blue crochet bow."
+    },
+    {
+      "id": "bag-6",
+      "name": "Sunflower Granny Crossbody Bag",
+      "category": "bags",
+      "price": 100,
+      "image": "/images/products/bags/sunflower-granny-crossbody-1.webp",
+      "images": [
+        "/images/products/bags/sunflower-granny-crossbody-1.webp",
+        "/images/products/bags/sunflower-granny-crossbody-2.webp",
+        "/images/products/bags/sunflower-granny-crossbody-3.webp",
+        "/images/products/bags/sunflower-granny-crossbody-4.webp",
+        "/images/products/bags/sunflower-granny-crossbody-5.webp",
+        "/images/products/bags/sunflower-granny-crossbody-6.webp"
+      ],
+      "description": "Compact cream and forest-green crossbody pouch centered with a puff sunflower motif."
+    },
+    {
+      "id": "bag-7",
+      "name": "Sunflower Tassel Market Tote",
+      "category": "bags",
+      "price": 100,
+      "image": "/images/products/bags/sunflower-tassel-market-tote-1.webp",
+      "images": [
+        "/images/products/bags/sunflower-tassel-market-tote-1.webp",
+        "/images/products/bags/sunflower-tassel-market-tote-2.webp",
+        "/images/products/bags/sunflower-tassel-market-tote-3.webp",
+        "/images/products/bags/sunflower-tassel-market-tote-4.webp",
+        "/images/products/bags/sunflower-tassel-market-tote-5.webp",
+        "/images/products/bags/sunflower-tassel-market-tote-6.webp"
+      ],
+      "description": "Spacious oatmeal-cream granny-square tote with golden sunflowers and a beaded tassel.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "bag-8",
+      "name": "Sage Daisy Hobo Tote",
+      "category": "bags",
+      "price": 100,
+      "image": "/images/products/bags/sage-daisy-hobo-tote-1.webp",
+      "images": [
+        "/images/products/bags/sage-daisy-hobo-tote-1.webp",
+        "/images/products/bags/sage-daisy-hobo-tote-2.webp",
+        "/images/products/bags/sage-daisy-hobo-tote-3.webp",
+        "/images/products/bags/sage-daisy-hobo-tote-4.webp",
+        "/images/products/bags/sage-daisy-hobo-tote-5.webp"
+      ],
+      "description": "Muted sage-green diamond granny-square hobo bag with white-and-gold daisy blooms."
+    },
+    {
+      "id": "key-1",
+      "name": "Crescent Moon Keychain",
+      "category": "keychains",
+      "price": 100,
+      "image": "/images/products/keychains/crescent-moon-keychain-1.webp",
+      "images": [
+        "/images/products/keychains/crescent-moon-keychain-1.webp",
+        "/images/products/keychains/crescent-moon-keychain-2.webp",
+        "/images/products/keychains/crescent-moon-keychain-3.webp",
+        "/images/products/keychains/crescent-moon-keychain-4.webp"
+      ],
+      "description": "Hand-crocheted crescent moon charm with delicate embroidered stars.",
+      "badge": "Best Seller"
+    },
+    {
+      "id": "key-2",
+      "name": "Evil Eye Keychain",
+      "category": "keychains",
+      "price": 100,
+      "image": "/images/products/keychains/evil-eye-keychain-1.webp",
+      "images": [
+        "/images/products/keychains/evil-eye-keychain-1.webp",
+        "/images/products/keychains/evil-eye-keychain-2.webp",
+        "/images/products/keychains/evil-eye-keychain-3.webp",
+        "/images/products/keychains/evil-eye-keychain-4.webp"
+      ],
+      "description": "Protective navy, turquoise, and ivory crochet evil eye charm."
+    },
+    {
+      "id": "key-3",
+      "name": "Cream Puff Heart Keychain",
+      "category": "keychains",
+      "price": 100,
+      "image": "/images/products/keychains/cream-heart-keychain-1.webp",
+      "images": [
+        "/images/products/keychains/cream-heart-keychain-1.webp",
+        "/images/products/keychains/cream-heart-keychain-2.webp",
+        "/images/products/keychains/cream-heart-keychain-3.webp",
+        "/images/products/keychains/cream-heart-keychain-4.webp"
+      ],
+      "description": "Soft, plush cream crochet heart charm on a polished keyring."
+    },
+    {
+      "id": "key-4",
+      "name": "Sunflower & Daisy Keychain",
+      "category": "keychains",
+      "price": 100,
+      "image": "/images/products/keychains/sunflower-daisy-keychain-1.webp",
+      "images": [
+        "/images/products/keychains/sunflower-daisy-keychain-1.webp",
+        "/images/products/keychains/sunflower-daisy-keychain-2.webp",
+        "/images/products/keychains/sunflower-daisy-keychain-3.webp",
+        "/images/products/keychains/sunflower-daisy-keychain-4.webp"
+      ],
+      "description": "Bright hand-looped sunflower and white daisy flower charms.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "key-5",
+      "name": "Blush Jellyfish Keychain",
+      "category": "keychains",
+      "price": 100,
+      "image": "/images/products/keychains/blush-jellyfish-keychain-1.webp",
+      "images": [
+        "/images/products/keychains/blush-jellyfish-keychain-1.webp",
+        "/images/products/keychains/blush-jellyfish-keychain-2.webp",
+        "/images/products/keychains/blush-jellyfish-keychain-3.webp",
+        "/images/products/keychains/blush-jellyfish-keychain-4.webp"
+      ],
+      "description": "Pastel pink and cream crochet jellyfish with pearl bead accents.",
+      "badge": "Best Seller"
+    },
+    {
+      "id": "key-6",
+      "name": "Party Ghost Keychain",
+      "category": "keychains",
+      "price": 100,
+      "image": "/images/products/keychains/party-ghost-keychain-1.webp",
+      "images": [
+        "/images/products/keychains/party-ghost-keychain-1.webp",
+        "/images/products/keychains/party-ghost-keychain-2.webp",
+        "/images/products/keychains/party-ghost-keychain-3.webp",
+        "/images/products/keychains/party-ghost-keychain-4.webp",
+        "/images/products/keychains/party-ghost-keychain-5.webp",
+        "/images/products/keychains/party-ghost-keychain-6.webp"
+      ],
+      "description": "Playful cream crochet ghost wearing a dusty rose party hat with star clasp."
+    },
+    {
+      "id": "key-7",
+      "name": "Pearl & Knit Bow Keychain",
+      "category": "keychains",
+      "price": 100,
+      "image": "/images/products/keychains/pearl-bow-keychain-1.webp",
+      "images": [
+        "/images/products/keychains/pearl-bow-keychain-1.webp",
+        "/images/products/keychains/pearl-bow-keychain-2.webp",
+        "/images/products/keychains/pearl-bow-keychain-3.webp",
+        "/images/products/keychains/pearl-bow-keychain-4.webp",
+        "/images/products/keychains/pearl-bow-keychain-5.webp"
+      ],
+      "description": "Ivory ribbed crochet bow paired with a faux-pearl wrist strap.",
+      "badge": "Artisan Pick"
+    },
+    {
+      "id": "key-8",
+      "name": "Puff Daisy Keychain",
+      "category": "keychains",
+      "price": 100,
+      "image": "/images/products/keychains/puff-daisy-keychain-1.webp",
+      "images": [
+        "/images/products/keychains/puff-daisy-keychain-1.webp",
+        "/images/products/keychains/puff-daisy-keychain-2.webp",
+        "/images/products/keychains/puff-daisy-keychain-3.webp",
+        "/images/products/keychains/puff-daisy-keychain-4.webp"
+      ],
+      "description": "Chunky 3D puff-petal cream flower charm with a gold clasp."
+    },
+    {
+      "id": "key-9",
+      "name": "Cherry Duo Keychain",
+      "category": "keychains",
+      "price": 100,
+      "image": "/images/products/keychains/cherry-duo-keychain-1.webp",
+      "images": [
+        "/images/products/keychains/cherry-duo-keychain-1.webp",
+        "/images/products/keychains/cherry-duo-keychain-2.webp",
+        "/images/products/keychains/cherry-duo-keychain-3.webp",
+        "/images/products/keychains/cherry-duo-keychain-4.webp"
+      ],
+      "description": "Deep crimson crochet cherry pair finished with a sage green leaf.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "key-10",
+      "name": "Four-Leaf Clover Keychain",
+      "category": "keychains",
+      "price": 100,
+      "image": "/images/products/keychains/four-leaf-clover-keychain-1.webp",
+      "images": [
+        "/images/products/keychains/four-leaf-clover-keychain-1.webp",
+        "/images/products/keychains/four-leaf-clover-keychain-2.webp",
+        "/images/products/keychains/four-leaf-clover-keychain-3.webp",
+        "/images/products/keychains/four-leaf-clover-keychain-4.webp"
+      ],
+      "description": "Emerald green lucky four-leaf clover charm on a gold keyring."
+    },
+    {
+      "id": "key-11",
+      "name": "Denim Bow Keychain",
+      "category": "keychains",
+      "price": 100,
+      "image": "/images/products/keychains/denim-bow-keychain-1.webp",
+      "images": [
+        "/images/products/keychains/denim-bow-keychain-1.webp",
+        "/images/products/keychains/denim-bow-keychain-2.webp",
+        "/images/products/keychains/denim-bow-keychain-3.webp",
+        "/images/products/keychains/denim-bow-keychain-4.webp",
+        "/images/products/keychains/denim-bow-keychain-5.webp"
+      ],
+      "description": "Denim blue and cream-trimmed crochet bow with a pearl drop."
+    },
+    {
+      "id": "key-12",
+      "name": "Monstera Leaf Keychain",
+      "category": "keychains",
+      "price": 100,
+      "image": "/images/products/keychains/monstera-leaf-keychain-1.webp",
+      "images": [
+        "/images/products/keychains/monstera-leaf-keychain-1.webp",
+        "/images/products/keychains/monstera-leaf-keychain-2.webp",
+        "/images/products/keychains/monstera-leaf-keychain-3.webp",
+        "/images/products/keychains/monstera-leaf-keychain-4.webp"
+      ],
+      "description": "Botanical sage and olive crochet monstera leaf charm."
+    },
+    {
+      "id": "key-13",
+      "name": "Scallop Seashell Keychain",
+      "category": "keychains",
+      "price": 100,
+      "image": "/images/products/keychains/seashell-keychain-1.webp",
+      "images": [
+        "/images/products/keychains/seashell-keychain-1.webp",
+        "/images/products/keychains/seashell-keychain-2.webp",
+        "/images/products/keychains/seashell-keychain-3.webp",
+        "/images/products/keychains/seashell-keychain-4.webp",
+        "/images/products/keychains/seashell-keychain-5.webp"
+      ],
+      "description": "Textured ribbed ivory scallop shell charm with swivel clasp."
     },
     {
       "id": "p2",
       "name": "The Vanilla Ribbed Hair Wrap",
       "category": "hair-accessories",
-      "price": 32,
+      "price": 100,
       "image": "/images/crochet-hat.jpg",
       "images": [
         "/images/crochet-hat.jpg",
@@ -28,23 +332,10 @@
       "badge": "Soft Touch"
     },
     {
-      "id": "p3",
-      "name": "The Daisy Bloom Keychain Charm",
-      "category": "keychains",
-      "price": 18,
-      "image": "/images/pastel-flower.jpg",
-      "images": [
-        "/images/pastel-flower.jpg",
-        "/images/spools.jpg"
-      ],
-      "description": "Hand-looped botanical cotton flower charm with brushed brass clasp.",
-      "badge": "Best Seller"
-    },
-    {
       "id": "p4",
       "name": "The Cream Open-Knit Top",
       "category": "tops",
-      "price": 68,
+      "price": 100,
       "image": "/images/model-knit.jpg",
       "images": [
         "/images/model-knit.jpg",
@@ -54,23 +345,10 @@
       "badge": "100% Organic"
     },
     {
-      "id": "p5",
-      "name": "The Honey Waffle Shoulder Bag",
-      "category": "bags",
-      "price": 64,
-      "image": "/images/crochet-bag.jpg",
-      "images": [
-        "/images/crochet-bag.jpg",
-        "/images/woven-tote.jpg"
-      ],
-      "description": "Everyday structured crochet carryall with soft woven straps.",
-      "badge": "Restock"
-    },
-    {
       "id": "p6",
       "name": "The Oat Scrunchie & Clip Set",
       "category": "hair-accessories",
-      "price": 24,
+      "price": 100,
       "image": "/images/cream-knitwear.jpg",
       "images": [
         "/images/cream-knitwear.jpg",

@@ -4,25 +4,43 @@
       "id": "keychains",
       "title": "Keychains",
       "subtitle": "Pocket-sized charms & blooms",
-      "image": "/images/1795807347743-product-front-0deg-h.webp"
-    },
-    {
-      "id": "tops",
-      "title": "Tops",
-      "subtitle": "Breathable open-knit silhouettes",
-      "image": "/images/1795809055260-vcsr-main-reference-minimalist-luxury-1-hero-3-4-editorial.webp"
-    },
-    {
-      "id": "hair-accessories",
-      "title": "Hair Accessories",
-      "subtitle": "Scrunchies, clips & soft bands",
-      "image": "/images/1795807356458-producht-front-0deg.webp"
+      "image": "/images/categories/keychains.webp"
     },
     {
       "id": "bags",
       "title": "Bags",
       "subtitle": "Market totes & everyday carryalls",
-      "image": "/images/1795807898554-c9pk-commercial-product-studio-photog-b747e87e-2k.webp"
+      "image": "/images/categories/bags.webp"
+    },
+    {
+      "id": "hair-accessories",
+      "title": "Hair Accessories",
+      "subtitle": "Scrunchies, clips & soft bands",
+      "image": "/images/categories/hair-accessories.webp"
+    },
+    {
+      "id": "bouquets",
+      "title": "Bouquets",
+      "subtitle": "Everlasting hand-looped blooms",
+      "image": "/images/categories/bouquets.webp"
+    },
+    {
+      "id": "hats",
+      "title": "Hats",
+      "subtitle": "Cozy handmade beanies & hats",
+      "image": "/images/categories/hats.webp"
+    },
+    {
+      "id": "amigurumi",
+      "title": "Amigurumi",
+      "subtitle": "Hand-stitched plushies & characters",
+      "image": "/images/categories/amigurumi.webp"
+    },
+    {
+      "id": "tops",
+      "title": "Tops",
+      "subtitle": "Breathable open-knit silhouettes",
+      "image": "/images/categories/tops.webp"
     }
   ]
 }

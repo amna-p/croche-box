@@ -56,6 +56,13 @@ const TABS = [
 ];
 
 const EXISTING_IMAGES = [
+  "/images/categories/keychains.webp",
+  "/images/categories/bags.webp",
+  "/images/categories/hair-accessories.webp",
+  "/images/categories/bouquets.webp",
+  "/images/categories/hats.webp",
+  "/images/categories/amigurumi.webp",
+  "/images/categories/tops.webp",
   "/images/pastel-flower.jpg",
   "/images/model-knit.jpg",
   "/images/cream-knitwear.jpg",
@@ -537,7 +544,13 @@ export default function AdminDashboard() {
         .slice(2, 6)}-${file.name
         .toLowerCase()
         .replace(/[^a-z0-9.-]+/g, "-")}`;
-      const publicPath = `/images/${safeName}`;
+      const folder =
+        activeTab === "categories"
+          ? "categories"
+          : activeTab === "catalog"
+            ? "products"
+            : "uploads";
+      const publicPath = `/images/${folder}/${safeName}`;
       const base64 = await fileToBase64(file);
       const previewUrl = URL.createObjectURL(file);
 
