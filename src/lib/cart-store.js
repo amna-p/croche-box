@@ -1,5 +1,6 @@
 const STORAGE_KEY = "croche-box-cart";
 
+const EMPTY_CART = [];
 let items = [];
 let loaded = false;
 const listeners = new Set();
@@ -76,7 +77,7 @@ export const cartStore = {
   // React uses the server snapshot during hydration so markup stays empty,
   // then switches to the stored cart once the client is live.
   getSnapshot() {
-    if (typeof window === "undefined") return [];
+    if (typeof window === "undefined") return EMPTY_CART;
     if (!loaded) {
       items = readStorage();
       loaded = true;
@@ -85,7 +86,7 @@ export const cartStore = {
   },
 
   getServerSnapshot() {
-    return [];
+    return EMPTY_CART;
   },
 
   addItem(product) {
