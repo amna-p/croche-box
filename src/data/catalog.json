@@ -1,6 +1,932 @@
 {
   "items": [
     {
+      "id": "ami-1",
+      "name": "Cream Bunny with Red Scarf",
+      "category": "amigurumi",
+      "price": 100,
+      "image": "/images/products/amigurumi/cream-bunny-red-scarf-1.webp",
+      "images": [
+        "/images/products/amigurumi/cream-bunny-red-scarf-1.webp",
+        "/images/products/amigurumi/cream-bunny-red-scarf-2.webp",
+        "/images/products/amigurumi/cream-bunny-red-scarf-3.webp",
+        "/images/products/amigurumi/cream-bunny-red-scarf-4.webp",
+        "/images/products/amigurumi/cream-bunny-red-scarf-5.webp"
+      ],
+      "description": "Hand-crocheted cream plush bunny wearing a bright crimson knit scarf.",
+      "badge": "Best Seller"
+    },
+    {
+      "id": "ami-2",
+      "name": "Midnight Cat Plushie",
+      "category": "amigurumi",
+      "price": 100,
+      "image": "/images/products/amigurumi/midnight-cat-plushie-1.webp",
+      "images": [
+        "/images/products/amigurumi/midnight-cat-plushie-1.webp",
+        "/images/products/amigurumi/midnight-cat-plushie-2.webp",
+        "/images/products/amigurumi/midnight-cat-plushie-3.webp",
+        "/images/products/amigurumi/midnight-cat-plushie-4.webp"
+      ],
+      "description": "Playful black crochet cat plushie with golden ears and a berry-red scarf.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "ami-3",
+      "name": "Sweetheart Bunny Plushie",
+      "category": "amigurumi",
+      "price": 100,
+      "image": "/images/products/amigurumi/sweetheart-bunny-plushie-1.webp",
+      "images": [
+        "/images/products/amigurumi/sweetheart-bunny-plushie-1.webp",
+        "/images/products/amigurumi/sweetheart-bunny-plushie-2.webp",
+        "/images/products/amigurumi/sweetheart-bunny-plushie-3.webp",
+        "/images/products/amigurumi/sweetheart-bunny-plushie-4.webp"
+      ],
+      "description": "Fluffy white crochet bunny featuring rosy cheeks and a crimson heart collar."
+    },
+    {
+      "id": "ami-4",
+      "name": "Sunny Scarf Bunny Plushie",
+      "category": "amigurumi",
+      "price": 100,
+      "image": "/images/products/amigurumi/sunny-scarf-bunny-plushie-1.webp",
+      "images": [
+        "/images/products/amigurumi/sunny-scarf-bunny-plushie-1.webp",
+        "/images/products/amigurumi/sunny-scarf-bunny-plushie-2.webp",
+        "/images/products/amigurumi/sunny-scarf-bunny-plushie-3.webp",
+        "/images/products/amigurumi/sunny-scarf-bunny-plushie-4.webp"
+      ],
+      "description": "Soft cream crochet bunny accessorized with a cheerful butter-yellow scarf.",
+      "badge": "Artisan Pick"
+    },
+    {
+      "id": "top-1",
+      "name": "Ivory Mesh Bell-Sleeve Shrug",
+      "category": "tops",
+      "price": 100,
+      "image": "/images/products/tops/ivory-mesh-bell-shrug-1.webp",
+      "images": [
+        "/images/products/tops/ivory-mesh-bell-shrug-1.webp",
+        "/images/products/tops/ivory-mesh-bell-shrug-2.webp",
+        "/images/products/tops/ivory-mesh-bell-shrug-3.webp",
+        "/images/products/tops/ivory-mesh-bell-shrug-4.webp",
+        "/images/products/tops/ivory-mesh-bell-shrug-5.webp"
+      ],
+      "description": "Airy ivory crochet bolero shrug with relaxed bell sleeves.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "top-2",
+      "name": "Burgundy Spiderweb Mesh Top",
+      "category": "tops",
+      "price": 100,
+      "image": "/images/products/tops/burgundy-spiderweb-mesh-top-1.webp",
+      "images": [
+        "/images/products/tops/burgundy-spiderweb-mesh-top-1.webp",
+        "/images/products/tops/burgundy-spiderweb-mesh-top-2.webp",
+        "/images/products/tops/burgundy-spiderweb-mesh-top-3.webp",
+        "/images/products/tops/burgundy-spiderweb-mesh-top-4.webp",
+        "/images/products/tops/crimson-mandala-open-knit-top-1.webp",
+        "/images/products/tops/crimson-mandala-open-knit-top-2.webp",
+        "/images/products/tops/crimson-mandala-open-knit-top-3.webp",
+        "/images/products/tops/crimson-mandala-open-knit-top-5.webp"
+      ],
+      "description": "Statement burgundy radial-web openwork crochet pullover.",
+      "badge": "Best Seller"
+    },
+    {
+      "id": "top-4",
+      "name": "Crimson Cropped Mesh Pullover",
+      "category": "tops",
+      "price": 100,
+      "image": "/images/products/tops/crimson-cropped-mesh-pullover-1.webp",
+      "images": [
+        "/images/products/tops/crimson-cropped-mesh-pullover-1.webp",
+        "/images/products/tops/crimson-cropped-mesh-pullover-2.webp",
+        "/images/products/tops/crimson-cropped-mesh-pullover-3.webp",
+        "/images/products/tops/burgundy-spiderweb-mesh-top-5.webp",
+        "/images/products/tops/burgundy-spiderweb-mesh-top-6.webp",
+        "/images/products/tops/crimson-mandala-open-knit-top-4.webp",
+        "/images/products/tops/crimson-mandala-open-knit-top-6.webp"
+      ],
+      "description": "Structured cropped grid-stitch crimson crochet sweater."
+    },
+    {
+      "id": "top-5",
+      "name": "Espresso Flare-Sleeve Mesh Top",
+      "category": "tops",
+      "price": 100,
+      "image": "/images/products/tops/espresso-flare-sleeve-mesh-top-1.webp",
+      "images": [
+        "/images/products/tops/espresso-flare-sleeve-mesh-top-1.webp",
+        "/images/products/tops/espresso-flare-sleeve-mesh-top-2.webp",
+        "/images/products/tops/espresso-flare-sleeve-mesh-top-3.webp",
+        "/images/products/tops/espresso-flare-sleeve-mesh-top-4.webp"
+      ],
+      "description": "Rich espresso-brown crochet mesh top with dramatic flare sleeves.",
+      "badge": "Artisan Pick"
+    },
+    {
+      "id": "top-6",
+      "name": "Terracotta Asymmetric Mesh Poncho",
+      "category": "tops",
+      "price": 100,
+      "image": "/images/products/tops/terracotta-asymmetric-poncho-4.webp",
+      "images": [
+        "/images/products/tops/terracotta-asymmetric-poncho-4.webp",
+        "/images/products/tops/terracotta-asymmetric-poncho-1.webp",
+        "/images/products/tops/terracotta-asymmetric-poncho-2.webp",
+        "/images/products/tops/terracotta-asymmetric-poncho-3.webp"
+      ],
+      "description": "Draped terracotta open-weave crochet poncho for effortless layering."
+    },
+    {
+      "id": "top-7",
+      "name": "Ivory & Black Bow Mesh Sweater",
+      "category": "tops",
+      "price": 100,
+      "image": "/images/products/tops/ivory-black-bow-mesh-sweater-1.webp",
+      "images": [
+        "/images/products/tops/ivory-black-bow-mesh-sweater-1.webp",
+        "/images/products/tops/ivory-black-bow-mesh-sweater-2.webp",
+        "/images/products/tops/ivory-black-bow-mesh-sweater-3.webp",
+        "/images/products/tops/ivory-black-bow-mesh-sweater-4.webp"
+      ],
+      "description": "Cream grid-mesh crochet sweater dotted with contrasting black bows.",
+      "badge": "Best Seller"
+    },
+    {
+      "id": "top-8",
+      "name": "Onyx Cobweb One-Shoulder Top",
+      "category": "tops",
+      "price": 100,
+      "image": "/images/products/tops/onyx-cobweb-one-shoulder-top-1.webp",
+      "images": [
+        "/images/products/tops/onyx-cobweb-one-shoulder-top-1.webp",
+        "/images/products/tops/onyx-cobweb-one-shoulder-top-2.webp",
+        "/images/products/tops/onyx-cobweb-one-shoulder-top-3.webp",
+        "/images/products/tops/onyx-cobweb-one-shoulder-top-4.webp",
+        "/images/products/tops/onyx-cobweb-one-shoulder-top-5.webp"
+      ],
+      "description": "Asymmetric black cobweb crochet halter top with tie strap."
+    },
+    {
+      "id": "top-9",
+      "name": "Dusty Lavender Diamond-Mesh Top",
+      "category": "tops",
+      "price": 100,
+      "image": "/images/products/tops/lavender-diamond-mesh-top-1.webp",
+      "images": [
+        "/images/products/tops/lavender-diamond-mesh-top-1.webp",
+        "/images/products/tops/lavender-diamond-mesh-top-2.webp",
+        "/images/products/tops/lavender-diamond-mesh-top-3.webp",
+        "/images/products/tops/lavender-diamond-mesh-top-4.webp",
+        "/images/products/tops/lavender-diamond-mesh-top-5.webp",
+        "/images/products/tops/lavender-diamond-mesh-top-6.webp"
+      ],
+      "description": "Soft dusty-lavender diamond-mesh crochet pullover with three-quarter sleeves.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "hat-1",
+      "name": "Oatmeal Ribbed Cuff Beanie",
+      "category": "hats",
+      "price": 100,
+      "image": "/images/products/hats/oatmeal-ribbed-beanie-1.webp",
+      "images": [
+        "/images/products/hats/oatmeal-ribbed-beanie-1.webp",
+        "/images/products/hats/oatmeal-ribbed-beanie-2.webp",
+        "/images/products/hats/oatmeal-ribbed-beanie-3.webp",
+        "/images/products/hats/oatmeal-ribbed-beanie-4.webp"
+      ],
+      "description": "Cozy oatmeal-cream ribbed crochet beanie with a wooden charm accent.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "hat-2",
+      "name": "Charcoal & Cream Striped Cat Beanie",
+      "category": "hats",
+      "price": 100,
+      "image": "/images/products/hats/charcoal-cream-cat-beanie-1.webp",
+      "images": [
+        "/images/products/hats/charcoal-cream-cat-beanie-1.webp",
+        "/images/products/hats/charcoal-cream-cat-beanie-2.webp",
+        "/images/products/hats/charcoal-cream-cat-beanie-3.webp",
+        "/images/products/hats/charcoal-cream-cat-beanie-4.webp",
+        "/images/products/hats/charcoal-cream-cat-beanie-5.webp"
+      ],
+      "description": "Charcoal and cream striped ear-flap beanie with a playful silhouette.",
+      "badge": "Best Seller"
+    },
+    {
+      "id": "hat-3",
+      "name": "Butter Yellow Bear-Button Beanie",
+      "category": "hats",
+      "price": 100,
+      "image": "/images/products/hats/butter-yellow-bear-beanie-1.webp",
+      "images": [
+        "/images/products/hats/butter-yellow-bear-beanie-1.webp",
+        "/images/products/hats/butter-yellow-bear-beanie-2.webp",
+        "/images/products/hats/butter-yellow-bear-beanie-3.webp",
+        "/images/products/hats/butter-yellow-bear-beanie-4.webp"
+      ],
+      "description": "Soft butter-yellow ribbed beanie finished with an engraved wooden bear button."
+    },
+    {
+      "id": "hat-4",
+      "name": "Sky Blue Daisy Bucket Hat",
+      "category": "hats",
+      "price": 100,
+      "image": "/images/products/hats/sky-blue-daisy-bucket-hat-1.webp",
+      "images": [
+        "/images/products/hats/sky-blue-daisy-bucket-hat-1.webp",
+        "/images/products/hats/sky-blue-daisy-bucket-hat-2.webp",
+        "/images/products/hats/sky-blue-daisy-bucket-hat-3.webp",
+        "/images/products/hats/sky-blue-daisy-bucket-hat-4.webp",
+        "/images/products/hats/sky-blue-daisy-bucket-hat-5.webp",
+        "/images/products/hats/sky-blue-daisy-bucket-hat-6.webp"
+      ],
+      "description": "Granny-square sky-blue crochet bucket hat featuring white daisy motifs.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "hat-5",
+      "name": "Rust Mesh Charm Headpiece",
+      "category": "hats",
+      "price": 100,
+      "image": "/images/products/hats/rust-mesh-charm-skull-cap-1.webp",
+      "images": [
+        "/images/products/hats/rust-mesh-charm-skull-cap-1.webp",
+        "/images/products/hats/rust-mesh-charm-skull-cap-2.webp",
+        "/images/products/hats/rust-mesh-charm-skull-cap-3.webp"
+      ],
+      "description": "Openwork rust-brown crochet skull cap detailed with silver filigree drops."
+    },
+    {
+      "id": "hat-6",
+      "name": "Espresso Pearl Tassel Skull Cap",
+      "category": "hats",
+      "price": 100,
+      "image": "/images/products/hats/espresso-pearl-skull-cap-1.webp",
+      "images": [
+        "/images/products/hats/espresso-pearl-skull-cap-1.webp",
+        "/images/products/hats/espresso-pearl-skull-cap-2.webp",
+        "/images/products/hats/espresso-pearl-skull-cap-3.webp",
+        "/images/products/hats/espresso-pearl-skull-cap-4.webp"
+      ],
+      "description": "Deep espresso mesh crochet cap accented with cascading pearl-beaded strands.",
+      "badge": "Artisan Pick"
+    },
+    {
+      "id": "hat-7",
+      "name": "Onyx Mesh Silver-Charm Skull Cap",
+      "category": "hats",
+      "price": 100,
+      "image": "/images/products/hats/onyx-mesh-charm-skull-cap-1.webp",
+      "images": [
+        "/images/products/hats/onyx-mesh-charm-skull-cap-1.webp",
+        "/images/products/hats/onyx-mesh-charm-skull-cap-2.webp",
+        "/images/products/hats/onyx-mesh-charm-skull-cap-3.webp"
+      ],
+      "description": "Black openwork crochet skull cap finished with dangling silver charms."
+    },
+    {
+      "id": "hat-8",
+      "name": "Sand Scallop Mesh Skull Cap",
+      "category": "hats",
+      "price": 100,
+      "image": "/images/products/hats/sand-scallop-skull-cap-1.webp",
+      "images": [
+        "/images/products/hats/sand-scallop-skull-cap-1.webp",
+        "/images/products/hats/sand-scallop-skull-cap-2.webp",
+        "/images/products/hats/sand-scallop-skull-cap-3.webp",
+        "/images/products/hats/sand-scallop-skull-cap-4.webp",
+        "/images/products/hats/sand-scallop-skull-cap-5.webp",
+        "/images/products/hats/sand-scallop-skull-cap-6.webp"
+      ],
+      "description": "Warm sand-beige diamond-mesh crochet cap with a scalloped border."
+    },
+    {
+      "id": "hat-9",
+      "name": "Ivory Cowrie Shell Skull Cap",
+      "category": "hats",
+      "price": 100,
+      "image": "/images/products/hats/ivory-cowrie-shell-skull-cap-1.webp",
+      "images": [
+        "/images/products/hats/ivory-cowrie-shell-skull-cap-1.webp",
+        "/images/products/hats/ivory-cowrie-shell-skull-cap-2.webp",
+        "/images/products/hats/ivory-cowrie-shell-skull-cap-3.webp",
+        "/images/products/hats/ivory-cowrie-shell-skull-cap-4.webp",
+        "/images/products/hats/ivory-cowrie-shell-skull-cap-5.webp"
+      ],
+      "description": "Ivory openwork crochet cap trimmed with natural cowrie shells.",
+      "badge": "Best Seller"
+    },
+    {
+      "id": "hat-10",
+      "name": "Cream & Blush Bow Beanie",
+      "category": "hats",
+      "price": 100,
+      "image": "/images/products/hats/cream-blush-bow-beanie-1.webp",
+      "images": [
+        "/images/products/hats/cream-blush-bow-beanie-1.webp",
+        "/images/products/hats/cream-blush-bow-beanie-2.webp",
+        "/images/products/hats/cream-blush-bow-beanie-3.webp",
+        "/images/products/hats/cream-blush-bow-beanie-4.webp",
+        "/images/products/hats/cream-blush-bow-beanie-5.webp",
+        "/images/products/hats/cream-blush-bow-beanie-6.webp"
+      ],
+      "description": "Warm cream ribbed cuff beanie accented with a dainty blush-pink bow."
+    },
+    {
+      "id": "hat-11",
+      "name": "Cream & Espresso Multi-Bow Beanie",
+      "category": "hats",
+      "price": 100,
+      "image": "/images/products/hats/cream-espresso-bow-beanie-1.webp",
+      "images": [
+        "/images/products/hats/cream-espresso-bow-beanie-1.webp",
+        "/images/products/hats/cream-espresso-bow-beanie-2.webp",
+        "/images/products/hats/cream-espresso-bow-beanie-3.webp"
+      ],
+      "description": "Cream ribbed crochet beanie dotted with five espresso-brown bows."
+    },
+    {
+      "id": "bouquet-1",
+      "name": "Crimson & Ivory Lily Bouquet",
+      "category": "bouquets",
+      "price": 100,
+      "image": "/images/products/bouquets/crimson-ivory-lily-bouquet-1.webp",
+      "images": [
+        "/images/products/bouquets/crimson-ivory-lily-bouquet-1.webp",
+        "/images/products/bouquets/crimson-ivory-lily-bouquet-2.webp",
+        "/images/products/bouquets/crimson-ivory-lily-bouquet-3.webp",
+        "/images/products/bouquets/crimson-ivory-lily-bouquet-4.webp",
+        "/images/products/bouquets/crimson-ivory-lily-bouquet-5.webp",
+        "/images/products/bouquets/crimson-ivory-lily-bouquet-6.webp"
+      ],
+      "description": "Hand-crocheted crimson and ivory lilies wrapped in vintage kraft paper with a satin bow.",
+      "badge": "Best Seller"
+    },
+    {
+      "id": "bouquet-2",
+      "name": "Golden Sunflower Duo Bouquet",
+      "category": "bouquets",
+      "price": 100,
+      "image": "/images/products/bouquets/golden-sunflower-duo-bouquet-1.webp",
+      "images": [
+        "/images/products/bouquets/golden-sunflower-duo-bouquet-1.webp",
+        "/images/products/bouquets/golden-sunflower-duo-bouquet-2.webp",
+        "/images/products/bouquets/golden-sunflower-duo-bouquet-3.webp",
+        "/images/products/bouquets/golden-sunflower-duo-bouquet-4.webp",
+        "/images/products/bouquets/golden-sunflower-duo-bouquet-5.webp"
+      ],
+      "description": "Pair of bright hand-looped sunflowers in kraft and ivory wrapping.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "bouquet-3",
+      "name": "Blush Rose & Daisy Bouquet",
+      "category": "bouquets",
+      "price": 100,
+      "image": "/images/products/bouquets/blush-rose-daisy-bouquet-1.webp",
+      "images": [
+        "/images/products/bouquets/blush-rose-daisy-bouquet-1.webp",
+        "/images/products/bouquets/blush-rose-daisy-bouquet-2.webp",
+        "/images/products/bouquets/blush-rose-daisy-bouquet-3.webp",
+        "/images/products/bouquets/blush-rose-daisy-bouquet-4.webp",
+        "/images/products/bouquets/blush-rose-daisy-bouquet-5.webp",
+        "/images/products/bouquets/blush-rose-daisy-bouquet-6.webp"
+      ],
+      "description": "Three sculpted blush-pink crochet roses accented with white daisies.",
+      "badge": "Best Seller"
+    },
+    {
+      "id": "bouquet-4",
+      "name": "Dusty Pink Tulip & Daisy Bouquet",
+      "category": "bouquets",
+      "price": 100,
+      "image": "/images/products/bouquets/dusty-pink-tulip-daisy-bouquet-1.webp",
+      "images": [
+        "/images/products/bouquets/dusty-pink-tulip-daisy-bouquet-1.webp",
+        "/images/products/bouquets/dusty-pink-tulip-daisy-bouquet-2.webp",
+        "/images/products/bouquets/dusty-pink-tulip-daisy-bouquet-3.webp",
+        "/images/products/bouquets/dusty-pink-tulip-daisy-bouquet-4.webp",
+        "/images/products/bouquets/dusty-pink-tulip-daisy-bouquet-5.webp"
+      ],
+      "description": "Soft rose and blush crochet tulips paired with delicate white daisies."
+    },
+    {
+      "id": "bouquet-5",
+      "name": "Pastel Pink Tulip Duo Bouquet",
+      "category": "bouquets",
+      "price": 100,
+      "image": "/images/products/bouquets/pastel-pink-tulip-duo-bouquet-1.webp",
+      "images": [
+        "/images/products/bouquets/pastel-pink-tulip-duo-bouquet-1.webp",
+        "/images/products/bouquets/pastel-pink-tulip-duo-bouquet-2.webp",
+        "/images/products/bouquets/pastel-pink-tulip-duo-bouquet-3.webp",
+        "/images/products/bouquets/pastel-pink-tulip-duo-bouquet-4.webp",
+        "/images/products/bouquets/pastel-pink-tulip-duo-bouquet-5.webp"
+      ],
+      "description": "Two pastel-pink crochet tulips wrapped in layered blush paper."
+    },
+    {
+      "id": "bouquet-6",
+      "name": "Sunny Yellow Tulip Butterfly Bouquet",
+      "category": "bouquets",
+      "price": 100,
+      "image": "/images/products/bouquets/sunny-yellow-tulip-bouquet-1.webp",
+      "images": [
+        "/images/products/bouquets/sunny-yellow-tulip-bouquet-1.webp",
+        "/images/products/bouquets/sunny-yellow-tulip-bouquet-2.webp",
+        "/images/products/bouquets/sunny-yellow-tulip-bouquet-3.webp",
+        "/images/products/bouquets/sunny-yellow-tulip-bouquet-4.webp",
+        "/images/products/bouquets/sunny-yellow-tulip-bouquet-5.webp",
+        "/images/products/bouquets/sunny-yellow-tulip-bouquet-6.webp"
+      ],
+      "description": "Vibrant yellow crochet tulip finished with an iridescent butterfly accent."
+    },
+    {
+      "id": "bouquet-7",
+      "name": "Single Sunflower Kraft Bouquet",
+      "category": "bouquets",
+      "price": 100,
+      "image": "/images/products/bouquets/single-sunflower-kraft-bouquet-1.webp",
+      "images": [
+        "/images/products/bouquets/single-sunflower-kraft-bouquet-1.webp",
+        "/images/products/bouquets/single-sunflower-kraft-bouquet-2.webp",
+        "/images/products/bouquets/single-sunflower-kraft-bouquet-3.webp",
+        "/images/products/bouquets/single-sunflower-kraft-bouquet-4.webp"
+      ],
+      "description": "Classic single golden sunflower stem wrapped in natural kraft paper."
+    },
+    {
+      "id": "bouquet-8",
+      "name": "Ivory & Cobalt Lily Bouquet",
+      "category": "bouquets",
+      "price": 100,
+      "image": "/images/products/bouquets/ivory-cobalt-lily-bouquet-1.webp",
+      "images": [
+        "/images/products/bouquets/ivory-cobalt-lily-bouquet-1.webp",
+        "/images/products/bouquets/ivory-cobalt-lily-bouquet-2.webp",
+        "/images/products/bouquets/ivory-cobalt-lily-bouquet-3.webp",
+        "/images/products/bouquets/ivory-cobalt-lily-bouquet-4.webp",
+        "/images/products/bouquets/ivory-cobalt-lily-bouquet-5.webp",
+        "/images/products/bouquets/ivory-cobalt-lily-bouquet-6.webp"
+      ],
+      "description": "Crisp ivory crochet lilies accented with deep cobalt-blue leaves.",
+      "badge": "Artisan Pick"
+    },
+    {
+      "id": "bouquet-9",
+      "name": "Cobalt Blue Lily Bouquet",
+      "category": "bouquets",
+      "price": 100,
+      "image": "/images/products/bouquets/cobalt-blue-lily-bouquet-1.webp",
+      "images": [
+        "/images/products/bouquets/cobalt-blue-lily-bouquet-1.webp",
+        "/images/products/bouquets/cobalt-blue-lily-bouquet-2.webp",
+        "/images/products/bouquets/cobalt-blue-lily-bouquet-3.webp",
+        "/images/products/bouquets/cobalt-blue-lily-bouquet-4.webp",
+        "/images/products/bouquets/cobalt-blue-lily-bouquet-5.webp"
+      ],
+      "description": "Striking cobalt-blue crochet lily stem with emerald leaves and baby's breath."
+    },
+    {
+      "id": "bouquet-11",
+      "name": "Blush Rose Newsprint Bouquet",
+      "category": "bouquets",
+      "price": 100,
+      "image": "/images/products/bouquets/blush-rose-newsprint-bouquet-1.webp",
+      "images": [
+        "/images/products/bouquets/blush-rose-newsprint-bouquet-1.webp",
+        "/images/products/bouquets/blush-rose-newsprint-bouquet-2.webp",
+        "/images/products/bouquets/blush-rose-newsprint-bouquet-3.webp",
+        "/images/products/bouquets/blush-rose-newsprint-bouquet-4.webp",
+        "/images/products/bouquets/blush-rose-newsprint-bouquet-5.webp",
+        "/images/products/bouquets/blush-rose-newsprint-bouquet-6.webp"
+      ],
+      "description": "Soft pastel-pink crochet rose wrapped in vintage newsprint paper."
+    },
+    {
+      "id": "bouquet-13",
+      "name": "Sunflower Cellophane Bouquet",
+      "category": "bouquets",
+      "price": 100,
+      "image": "/images/products/bouquets/sunflower-cellophane-bouquet-1.webp",
+      "images": [
+        "/images/products/bouquets/sunflower-cellophane-bouquet-1.webp",
+        "/images/products/bouquets/sunflower-cellophane-bouquet-2.webp",
+        "/images/products/bouquets/sunflower-cellophane-bouquet-3.webp",
+        "/images/products/bouquets/sunflower-cellophane-bouquet-4.webp",
+        "/images/products/bouquets/sunflower-cellophane-bouquet-5.webp",
+        "/images/products/bouquets/sunflower-cellophane-bouquet-6.webp"
+      ],
+      "description": "Single crochet sunflower stem presented in a clear sleeve with a sage ribbon."
+    },
+    {
+      "id": "bouquet-14",
+      "name": "Classic Crimson Rose Bouquet",
+      "category": "bouquets",
+      "price": 100,
+      "image": "/images/products/bouquets/classic-crimson-rose-bouquet-1.webp",
+      "images": [
+        "/images/products/bouquets/classic-crimson-rose-bouquet-1.webp",
+        "/images/products/bouquets/classic-crimson-rose-bouquet-2.webp",
+        "/images/products/bouquets/classic-crimson-rose-bouquet-3.webp",
+        "/images/products/bouquets/classic-crimson-rose-bouquet-4.webp",
+        "/images/products/bouquets/classic-crimson-rose-bouquet-5.webp"
+      ],
+      "description": "Deep crimson crochet rose wrapped in cream paper with a white satin bow.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "bouquet-15",
+      "name": "Cobalt & Ivory Bellflower Cone Bouquet",
+      "category": "bouquets",
+      "price": 100,
+      "image": "/images/products/bouquets/cobalt-ivory-bellflower-bouquet-1.webp",
+      "images": [
+        "/images/products/bouquets/cobalt-ivory-bellflower-bouquet-1.webp",
+        "/images/products/bouquets/cobalt-ivory-bellflower-bouquet-2.webp",
+        "/images/products/bouquets/cobalt-ivory-bellflower-bouquet-3.webp",
+        "/images/products/bouquets/cobalt-ivory-bellflower-bouquet-4.webp",
+        "/images/products/bouquets/cobalt-ivory-bellflower-bouquet-5.webp",
+        "/images/products/bouquets/cobalt-ivory-bellflower-bouquet-6.webp",
+        "/images/products/bouquets/cobalt-ivory-bellflower-bouquet-7.webp"
+      ],
+      "description": "Crochet cone bouquet overflowing with cobalt-blue and ivory bellflowers."
+    },
+    {
+      "id": "hair-1",
+      "name": "Crimson & Ivory Trim Bow Clip",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/crimson-ivory-bow-clip-1.webp",
+      "images": [
+        "/images/products/hair-accessories/crimson-ivory-bow-clip-1.webp",
+        "/images/products/hair-accessories/crimson-ivory-bow-clip-2.webp",
+        "/images/products/hair-accessories/crimson-ivory-bow-clip-3.webp",
+        "/images/products/hair-accessories/crimson-ivory-bow-clip-4.webp",
+        "/images/products/hair-accessories/crimson-ivory-bow-clip-5.webp"
+      ],
+      "description": "Hand-crocheted crimson bow clip finished with a crisp ivory border.",
+      "badge": "Best Seller"
+    },
+    {
+      "id": "hair-2",
+      "name": "Magenta Tulip Tie Headband",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/magenta-tulip-headband-1.webp",
+      "images": [
+        "/images/products/hair-accessories/magenta-tulip-headband-1.webp",
+        "/images/products/hair-accessories/magenta-tulip-headband-2.webp",
+        "/images/products/hair-accessories/magenta-tulip-headband-3.webp",
+        "/images/products/hair-accessories/magenta-tulip-headband-4.webp",
+        "/images/products/hair-accessories/magenta-tulip-headband-5.webp"
+      ],
+      "description": "Cream crochet tie headband featuring a row of magenta tulip buds."
+    },
+    {
+      "id": "hair-3",
+      "name": "Sunflower Leaf Headband",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/sunflower-leaf-headband-1.webp",
+      "images": [
+        "/images/products/hair-accessories/sunflower-leaf-headband-1.webp",
+        "/images/products/hair-accessories/sunflower-leaf-headband-2.webp",
+        "/images/products/hair-accessories/sunflower-leaf-headband-3.webp",
+        "/images/products/hair-accessories/sunflower-leaf-headband-4.webp",
+        "/images/products/hair-accessories/sunflower-leaf-headband-5.webp"
+      ],
+      "description": "Structured wrapped headband topped with a blooming sunflower and leaves.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "hair-4",
+      "name": "Teal Lace Tie Headband",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/teal-lace-tie-headband-1.webp",
+      "images": [
+        "/images/products/hair-accessories/teal-lace-tie-headband-1.webp",
+        "/images/products/hair-accessories/teal-lace-tie-headband-2.webp",
+        "/images/products/hair-accessories/teal-lace-tie-headband-3.webp",
+        "/images/products/hair-accessories/teal-lace-tie-headband-4.webp",
+        "/images/products/hair-accessories/teal-lace-tie-headband-5.webp"
+      ],
+      "description": "Airy openwork teal crochet tie headband for effortless everyday wear."
+    },
+    {
+      "id": "hair-5",
+      "name": "Daisy Meadow Headband",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/daisy-meadow-headband-1.webp",
+      "images": [
+        "/images/products/hair-accessories/daisy-meadow-headband-1.webp",
+        "/images/products/hair-accessories/daisy-meadow-headband-2.webp",
+        "/images/products/hair-accessories/daisy-meadow-headband-3.webp"
+      ],
+      "description": "Olive-wrapped headband crowned with five puff-petal white daisies.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "hair-6",
+      "name": "Blush Tulip Cream Headband",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/blush-tulip-cream-headband-1.webp",
+      "images": [
+        "/images/products/hair-accessories/blush-tulip-cream-headband-1.webp",
+        "/images/products/hair-accessories/blush-tulip-cream-headband-2.webp",
+        "/images/products/hair-accessories/blush-tulip-cream-headband-3.webp",
+        "/images/products/hair-accessories/blush-tulip-cream-headband-4.webp",
+        "/images/products/hair-accessories/blush-tulip-cream-headband-5.webp"
+      ],
+      "description": "Soft cream tie headband adorned with blush-pink crochet tulip blooms."
+    },
+    {
+      "id": "hair-7",
+      "name": "Burgundy Eyelet Tie Headband",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/burgundy-eyelet-headband-1.webp",
+      "images": [
+        "/images/products/hair-accessories/burgundy-eyelet-headband-1.webp",
+        "/images/products/hair-accessories/burgundy-eyelet-headband-2.webp",
+        "/images/products/hair-accessories/burgundy-eyelet-headband-3.webp",
+        "/images/products/hair-accessories/burgundy-eyelet-headband-4.webp",
+        "/images/products/hair-accessories/burgundy-eyelet-headband-5.webp"
+      ],
+      "description": "Delicate burgundy eyelet-lace crochet headband with braided ties."
+    },
+    {
+      "id": "hair-8",
+      "name": "Cornflower Daisy Bobby Pin",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/cornflower-daisy-bobby-pin-1.webp",
+      "images": [
+        "/images/products/hair-accessories/cornflower-daisy-bobby-pin-1.webp",
+        "/images/products/hair-accessories/cornflower-daisy-bobby-pin-2.webp"
+      ],
+      "description": "Single cornflower-blue crochet daisy mounted on a bronze bobby pin."
+    },
+    {
+      "id": "hair-9",
+      "name": "Garden Bloom Bobby Pin Set",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/garden-bloom-bobby-pin-set-1.webp",
+      "images": [
+        "/images/products/hair-accessories/garden-bloom-bobby-pin-set-1.webp",
+        "/images/products/hair-accessories/garden-bloom-bobby-pin-set-2.webp",
+        "/images/products/hair-accessories/garden-bloom-bobby-pin-set-3.webp",
+        "/images/products/hair-accessories/garden-bloom-bobby-pin-set-4.webp"
+      ],
+      "description": "Set of colorful hand-looped floral bobby pins in blue, white, pink, and gold.",
+      "badge": "Best Seller"
+    },
+    {
+      "id": "hair-11",
+      "name": "Blush Rose Hair Pin",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/blush-rose-hair-pin-1.webp",
+      "images": [
+        "/images/products/hair-accessories/blush-rose-hair-pin-1.webp",
+        "/images/products/hair-accessories/blush-rose-hair-pin-2.webp",
+        "/images/products/hair-accessories/blush-rose-hair-pin-3.webp"
+      ],
+      "description": "Sculpted blush-pink crochet rose on a sturdy U-shaped hair pin."
+    },
+    {
+      "id": "hair-12",
+      "name": "Ivory Mesh Hair Kerchief",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/ivory-mesh-kerchief-1.webp",
+      "images": [
+        "/images/products/hair-accessories/ivory-mesh-kerchief-1.webp",
+        "/images/products/hair-accessories/ivory-mesh-kerchief-2.webp",
+        "/images/products/hair-accessories/ivory-mesh-kerchief-3.webp",
+        "/images/products/hair-accessories/ivory-mesh-kerchief-4.webp",
+        "/images/products/hair-accessories/ivory-mesh-kerchief-5.webp"
+      ],
+      "description": "Breathable ivory diamond-mesh crochet bandana with picot edging."
+    },
+    {
+      "id": "hair-13",
+      "name": "Lily of the Valley Hair Clip",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/lily-of-the-valley-clip-1.webp",
+      "images": [
+        "/images/products/hair-accessories/lily-of-the-valley-clip-1.webp",
+        "/images/products/hair-accessories/lily-of-the-valley-clip-2.webp",
+        "/images/products/hair-accessories/lily-of-the-valley-clip-3.webp",
+        "/images/products/hair-accessories/lily-of-the-valley-clip-4.webp",
+        "/images/products/hair-accessories/lily-of-the-valley-clip-5.webp"
+      ],
+      "description": "Dangling ivory bellflower buds with sage crochet leaves.",
+      "badge": "Artisan Pick"
+    },
+    {
+      "id": "hair-14",
+      "name": "Cream Ribbed Bow Clip",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/cream-ribbed-bow-clip-1.webp",
+      "images": [
+        "/images/products/hair-accessories/cream-ribbed-bow-clip-1.webp",
+        "/images/products/hair-accessories/cream-ribbed-bow-clip-2.webp"
+      ],
+      "description": "Classic butter-cream ribbed crochet bow hair clip."
+    },
+    {
+      "id": "hair-15",
+      "name": "Oat & Cocoa Bow Hair Tie Duo",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/oat-cocoa-bow-tie-duo-1.webp",
+      "images": [
+        "/images/products/hair-accessories/oat-cocoa-bow-tie-duo-1.webp",
+        "/images/products/hair-accessories/oat-cocoa-bow-tie-duo-2.webp",
+        "/images/products/hair-accessories/oat-cocoa-bow-tie-duo-3.webp",
+        "/images/products/hair-accessories/oat-cocoa-bow-tie-duo-4.webp",
+        "/images/products/hair-accessories/oat-cocoa-bow-tie-duo-5.webp"
+      ],
+      "description": "Pair of soft oat-cream and cocoa-brown ribbed bow hair elastics."
+    },
+    {
+      "id": "hair-16",
+      "name": "Pastel & Earthy Scrunchie Set",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/pastel-earthy-scrunchie-set-1.webp",
+      "images": [
+        "/images/products/hair-accessories/pastel-earthy-scrunchie-set-1.webp",
+        "/images/products/hair-accessories/pastel-earthy-scrunchie-set-2.webp",
+        "/images/products/hair-accessories/pastel-earthy-scrunchie-set-3.webp",
+        "/images/products/hair-accessories/pastel-earthy-scrunchie-set-4.webp"
+      ],
+      "description": "Plush ruffled crochet scrunchies in botanical pastel and earth tones.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "hair-17",
+      "name": "Warm Neutrals Bow Clip Set",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/warm-neutrals-bow-set-1.webp",
+      "images": [
+        "/images/products/hair-accessories/warm-neutrals-bow-set-1.webp",
+        "/images/products/hair-accessories/warm-neutrals-bow-set-2.webp",
+        "/images/products/hair-accessories/warm-neutrals-bow-set-3.webp",
+        "/images/products/hair-accessories/warm-neutrals-bow-set-4.webp",
+        "/images/products/hair-accessories/warm-neutrals-bow-set-5.webp"
+      ],
+      "description": "Five-piece gradient set of crochet bow clips from cream to espresso."
+    },
+    {
+      "id": "hair-18",
+      "name": "Magenta Rose Hair Tie",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/magenta-rose-hair-tie-1.webp",
+      "images": [
+        "/images/products/hair-accessories/magenta-rose-hair-tie-1.webp",
+        "/images/products/hair-accessories/magenta-rose-hair-tie-2.webp",
+        "/images/products/hair-accessories/magenta-rose-hair-tie-3.webp",
+        "/images/products/hair-accessories/magenta-rose-hair-tie-4.webp",
+        "/images/products/hair-accessories/magenta-rose-hair-tie-5.webp"
+      ],
+      "description": "Statement layered magenta crochet rose on a soft hair elastic."
+    },
+    {
+      "id": "hair-19",
+      "name": "Floral Trio Hair Tie Set",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/floral-trio-hair-tie-set-1.webp",
+      "images": [
+        "/images/products/hair-accessories/floral-trio-hair-tie-set-1.webp",
+        "/images/products/hair-accessories/floral-trio-hair-tie-set-2.webp"
+      ],
+      "description": "Three floral crochet hair ties featuring rose, daisy, and sunflower motifs."
+    },
+    {
+      "id": "hair-20",
+      "name": "Golden Sunflower Hair Tie",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/golden-sunflower-hair-tie-1.webp",
+      "images": [
+        "/images/products/hair-accessories/golden-sunflower-hair-tie-1.webp",
+        "/images/products/hair-accessories/golden-sunflower-hair-tie-2.webp",
+        "/images/products/hair-accessories/golden-sunflower-hair-tie-3.webp",
+        "/images/products/hair-accessories/golden-sunflower-hair-tie-4.webp",
+        "/images/products/hair-accessories/golden-sunflower-hair-tie-5.webp"
+      ],
+      "description": "Textured puff-petal golden sunflower charm on a cream hair elastic."
+    },
+    {
+      "id": "hair-22",
+      "name": "Sunflower Trim Mesh Bandana",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/sunflower-trim-mesh-bandana-1.webp",
+      "images": [
+        "/images/products/hair-accessories/sunflower-trim-mesh-bandana-1.webp",
+        "/images/products/hair-accessories/sunflower-trim-mesh-bandana-2.webp",
+        "/images/products/hair-accessories/sunflower-trim-mesh-bandana-3.webp"
+      ],
+      "description": "Ivory mesh hair bandana bordered with dainty yellow flower buds."
+    },
+    {
+      "id": "hair-23",
+      "name": "Sunflower Granny Hair Kerchief",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/sunflower-granny-kerchief-1.webp",
+      "images": [
+        "/images/products/hair-accessories/sunflower-granny-kerchief-1.webp",
+        "/images/products/hair-accessories/sunflower-granny-kerchief-2.webp",
+        "/images/products/hair-accessories/sunflower-granny-kerchief-3.webp",
+        "/images/products/hair-accessories/sunflower-granny-kerchief-4.webp",
+        "/images/products/hair-accessories/sunflower-granny-kerchief-5.webp"
+      ],
+      "description": "Cream granny-square triangle bandana with scalloped edges and sunflowers.",
+      "badge": "Best Seller"
+    },
+    {
+      "id": "hair-24",
+      "name": "Cream & Burgundy Scallop Bandana",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/cream-burgundy-scallop-bandana-1.webp",
+      "images": [
+        "/images/products/hair-accessories/cream-burgundy-scallop-bandana-1.webp",
+        "/images/products/hair-accessories/cream-burgundy-scallop-bandana-2.webp",
+        "/images/products/hair-accessories/cream-burgundy-scallop-bandana-3.webp",
+        "/images/products/hair-accessories/cream-burgundy-scallop-bandana-4.webp",
+        "/images/products/hair-accessories/cream-burgundy-scallop-bandana-5.webp",
+        "/images/products/hair-accessories/cream-burgundy-scallop-bandana-6.webp"
+      ],
+      "description": "Cream openwork crochet kerchief finished with a deep burgundy scallop trim."
+    },
+    {
+      "id": "hair-25",
+      "name": "Sky Blue Daisy Trim Bandana",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/sky-blue-daisy-bandana-1.webp",
+      "images": [
+        "/images/products/hair-accessories/sky-blue-daisy-bandana-1.webp",
+        "/images/products/hair-accessories/sky-blue-daisy-bandana-2.webp",
+        "/images/products/hair-accessories/sky-blue-daisy-bandana-3.webp",
+        "/images/products/hair-accessories/sky-blue-daisy-bandana-4.webp",
+        "/images/products/hair-accessories/sky-blue-daisy-bandana-5.webp"
+      ],
+      "description": "Soft sky-blue crochet bandana edged with trailing white daisies.",
+      "badge": "Artisan Pick"
+    },
+    {
+      "id": "hair-26",
+      "name": "Sakura Blossom Mesh Bandana",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/sakura-blossom-mesh-bandana-1.webp",
+      "images": [
+        "/images/products/hair-accessories/sakura-blossom-mesh-bandana-1.webp",
+        "/images/products/hair-accessories/sakura-blossom-mesh-bandana-2.webp",
+        "/images/products/hair-accessories/sakura-blossom-mesh-bandana-3.webp",
+        "/images/products/hair-accessories/sakura-blossom-mesh-bandana-4.webp"
+      ],
+      "description": "Ivory mesh bandana dotted with blush cherry blossoms and dangling blooms.",
+      "badge": "Most Loved"
+    },
+    {
+      "id": "hair-27",
+      "name": "Dusty Rose Scallop Bandana Trio",
+      "category": "hair-accessories",
+      "price": 100,
+      "image": "/images/products/hair-accessories/dusty-rose-scallop-bandana-trio-1.webp",
+      "images": [
+        "/images/products/hair-accessories/dusty-rose-scallop-bandana-trio-1.webp",
+        "/images/products/hair-accessories/dusty-rose-scallop-bandana-trio-2.webp",
+        "/images/products/hair-accessories/dusty-rose-scallop-bandana-trio-3.webp",
+        "/images/products/hair-accessories/dusty-rose-scallop-bandana-trio-4.webp",
+        "/images/products/hair-accessories/dusty-rose-scallop-bandana-trio-5.webp"
+      ],
+      "description": "Scalloped crochet hair bandanas in cream, dusty rose, and mauve."
+    },
+    {
       "id": "bag-1",
       "name": "Charcoal & Ivory Bow Tote",
       "category": "bags",
@@ -317,45 +1243,6 @@
         "/images/products/keychains/seashell-keychain-5.webp"
       ],
       "description": "Textured ribbed ivory scallop shell charm with swivel clasp."
-    },
-    {
-      "id": "p2",
-      "name": "The Vanilla Ribbed Hair Wrap",
-      "category": "hair-accessories",
-      "price": 100,
-      "image": "/images/crochet-hat.jpg",
-      "images": [
-        "/images/crochet-hat.jpg",
-        "/images/cream-knitwear.jpg"
-      ],
-      "description": "Featherweight baby alpaca wool with gentle drape and seamless ribbing.",
-      "badge": "Soft Touch"
-    },
-    {
-      "id": "p4",
-      "name": "The Cream Open-Knit Top",
-      "category": "tops",
-      "price": 100,
-      "image": "/images/model-knit.jpg",
-      "images": [
-        "/images/model-knit.jpg",
-        "/images/cream-knitwear.jpg"
-      ],
-      "description": "Breathable airy crochet silhouette spun from ethically sourced organic cotton.",
-      "badge": "100% Organic"
-    },
-    {
-      "id": "p6",
-      "name": "The Oat Scrunchie & Clip Set",
-      "category": "hair-accessories",
-      "price": 100,
-      "image": "/images/cream-knitwear.jpg",
-      "images": [
-        "/images/cream-knitwear.jpg",
-        "/images/pastel-flower.jpg"
-      ],
-      "description": "Gentle ribbed crochet hair band and floral clip duo in warm cream tones.",
-      "badge": "Artisan Set"
     }
   ]
 }
