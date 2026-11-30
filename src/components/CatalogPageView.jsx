@@ -17,6 +17,7 @@ import {
 } from "@/lib/product-navigation";
 
 const ALL_PRODUCTS = catalogData.items;
+const PRODUCT_RANK = new Map(ALL_PRODUCTS.map((p, index) => [p.id, index]));
 const CATEGORIES = categoriesData.items;
 const CATEGORY_TITLES = Object.fromEntries(
   CATEGORIES.map((c) => [c.id, c.title])
@@ -51,10 +52,14 @@ export default function CatalogPageView() {
     }
   };
 
-  const filtered =
-    activeCategory === "all"
-      ? ALL_PRODUCTS
-      : ALL_PRODUCTS.filter((p) => p.category === activeCategory);
+  // catalog.json is append-only (new items are added at the end), so a higher
+  // index means a more recently added product. Show latest additions first.
+  const filtered = (activeCategory === "all"
+    ? ALL_PRODUCTS
+    : ALL_PRODUCTS.filter((p) => p.category === activeCategory)
+  )
+    .slice()
+    .sort((a, b) => (PRODUCT_RANK.get(b.id) ?? -1) - (PRODUCT_RANK.get(a.id) ?? -1));
 
   const handleQuickAdd = (product, e) => {
     e.preventDefault();

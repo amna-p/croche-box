@@ -3,8 +3,6 @@
 import Image from "next/image";
 import { X, Plus, Minus, Trash2, ArrowRight, ShieldCheck } from "lucide-react";
 
-const SHIPPING_FEE = 6;
-
 export default function CartDrawer({
   isOpen,
   onClose,
@@ -18,6 +16,11 @@ export default function CartDrawer({
     (acc, item) => acc + item.price * item.quantity,
     0
   );
+  const origin =
+    typeof window !== "undefined"
+      ? window.location.origin
+      : "https://croche-box.vercel.app";
+
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       {/* Dimmed Backdrop */}
@@ -146,23 +149,9 @@ export default function CartDrawer({
         {/* Checkout Footer */}
         {items.length > 0 && (
           <div className="p-6 bg-[#FCFAF5] border-t border-[#E8DFC9] space-y-4">
-            <div className="space-y-1.5 text-xs text-[#6F685B]">
-              <div className="flex justify-between">
-                <span>Subtotal</span>
-                <span className="font-semibold text-[#28231E]">
-                  ₹{subtotal.toFixed(2)}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span>Shipping</span>
-                <span>₹{SHIPPING_FEE.toFixed(2)}</span>
-              </div>
-              <div className="flex justify-between text-sm font-serif font-medium text-[#28231E] pt-2 border-t border-[#EAE0CB]">
-                <span>Estimated Total</span>
-                <span>
-                  ₹{(subtotal + SHIPPING_FEE).toFixed(2)}
-                </span>
-              </div>
+            <div className="text-sm font-serif font-medium text-[#28231E] flex justify-between">
+              <span>Total</span>
+              <span>₹{subtotal.toFixed(2)}</span>
             </div>
 
             <a
@@ -170,15 +159,14 @@ export default function CartDrawer({
                 [
                   "Hi Croche Box! I'd like to place an order:",
                   "",
-                  ...items.map(
-                    (i) =>
-                      `• ${i.name} × ${i.quantity} — ₹${(
-                        i.price * i.quantity
-                      ).toFixed(2)}`
-                  ),
+                  ...items.flatMap((i) => [
+                    `• ${i.name} × ${i.quantity} — ₹${(
+                      i.price * i.quantity
+                    ).toFixed(2)}`,
+                    `  ${origin}/products/${encodeURIComponent(i.id)}`,
+                  ]),
                   "",
-                  `Subtotal: ₹${subtotal.toFixed(2)}`,
-                  `Estimated Total: ₹${(subtotal + SHIPPING_FEE).toFixed(2)}`,
+                  `Total: ₹${subtotal.toFixed(2)}`,
                 ].join("\n")
               )}`}
               target="_blank"
