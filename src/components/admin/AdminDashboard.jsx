@@ -73,7 +73,8 @@ const EXISTING_IMAGES = [
   "/images/yarn-skeins.jpg",
   "/images/product-hero.jpg",
   "/images/ceramic-yarn.jpg",
-  "/images/crochet-crafting.jpg",
+  "/images/hero-cover-landscape.webp",
+  "/images/hero-cover-portrait.webp",
 ];
 
 function encodeBase64Utf8(str) {

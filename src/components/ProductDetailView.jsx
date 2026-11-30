@@ -88,7 +88,7 @@ function ProductRowList({ title, eyebrow, products, categoryTitles }) {
           </h2>
         </div>
         <Link
-          href="/#catalog"
+          href="/catalog"
           className="text-xs font-semibold uppercase tracking-wider text-[#544D42] hover:text-[#28231E] inline-flex items-center gap-1 transition-colors"
         >
           <span>View all</span>
@@ -188,7 +188,7 @@ export default function ProductDetailView({
         {/* Back Breadcrumb */}
         <div className="mb-8">
           <Link
-            href="/#catalog"
+            href="/catalog"
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#6B6457] hover:text-[#28231E] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />

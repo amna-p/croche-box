@@ -10,14 +10,22 @@ export default function Hero() {
       <div className="relative w-full max-w-7xl mx-auto rounded-3xl sm:rounded-[2.75rem] overflow-hidden bg-[#F2EBDA] shadow-xs">
         {/* Photographic Background */}
         <div className="relative h-[68vh] min-h-[480px] max-h-[740px] w-full">
-          <Image
-            src="/images/crochet-crafting.jpg"
-            alt="Handcrafted tactile crochet stitches in warm natural light"
-            fill
-            priority
-            className="object-cover object-center filter brightness-[0.96] contrast-[0.98]"
-            sizes="(max-width: 1280px) 100vw, 1280px"
-          />
+          <picture>
+            <source
+              media="(max-width: 639px)"
+              srcSet="/images/hero-cover-portrait.webp"
+            />
+            <Image
+              src="/images/hero-cover-landscape.webp"
+              alt="Handcrafted crochet pieces arranged in a warm flat lay"
+              fill
+              unoptimized
+              loading="eager"
+              fetchPriority="high"
+              className="object-cover object-center filter brightness-[0.96] contrast-[0.98]"
+              sizes="(max-width: 1280px) 100vw, 1280px"
+            />
+          </picture>
 
           {/* Warm Cream and Pastel Yellow Tint Gradient Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#26211C]/65 via-[#635544]/20 to-[#FAF6ED]/25" />
