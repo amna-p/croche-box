@@ -61,15 +61,6 @@ export default function Navbar({ cartCount, onOpenCart }) {
               Categories
             </Link>
             <Link
-              href="/#boxes"
-              className="hover:text-[#2C2621] transition-colors flex items-center gap-1.5"
-            >
-              <span>Crochet Boxes</span>
-              <span className="text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded-full bg-[#F5E8B9] text-[#6E6437]">
-                New
-              </span>
-            </Link>
-            <Link
               href="/#catalog"
               className="hover:text-[#2C2621] transition-colors"
             >
@@ -131,19 +122,6 @@ export default function Navbar({ cartCount, onOpenCart }) {
               >
                 <span>Categories</span>
                 <span className="text-xs text-[#8A8376]">Browse all</span>
-              </Link>
-              <Link
-                href="/#boxes"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2 border-b border-[#EEE6D4] flex justify-between items-center"
-              >
-                <div className="flex items-center gap-2">
-                  <span>Crochet Boxes</span>
-                  <span className="text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded-full bg-[#F5E8B9] text-[#6E6437]">
-                    New
-                  </span>
-                </div>
-                <span className="text-xs text-[#8A8376]">Kits</span>
               </Link>
               <Link
                 href="/#catalog"

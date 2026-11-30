@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import categoriesData from "@/data/categories.json";
 import catalogData from "@/data/catalog.json";
+import CustomBuildCard from "@/components/CustomBuildCard";
 
 const CATEGORIES = categoriesData.items;
 const CATALOG_ITEMS = catalogData.items;
@@ -40,7 +41,7 @@ export default function CategoriesGrid() {
       </div>
 
       {/* 4-Column Compact Categories Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
         {CATEGORIES.map((category) => {
           const itemCount = CATALOG_ITEMS.filter(
             (product) => product.category === category.id
@@ -84,6 +85,9 @@ export default function CategoriesGrid() {
             </Link>
           );
         })}
+
+        {/* Custom Build — a contact CTA, not a category */}
+        <CustomBuildCard showPromo={false} />
       </div>
     </section>
   );

@@ -1,24 +1,25 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import CartDrawer from "@/components/CartDrawer";
 import { Check } from "lucide-react";
+import { cartStore } from "@/lib/cart-store";
 
 const CartContext = createContext(null);
 
 export function CartProvider({ children }) {
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState(null);
-  const [cartItems, setCartItems] = useState([
-    {
-      id: "init-box-daisy",
-      name: "The Daisy Bloom Box Kit",
-      price: 54.0,
-      quantity: 1,
-      image: "/images/crochet-box.jpg",
-      shade: "Pastel Butter Yellow",
-    },
-  ]);
+  const cartItems = useSyncExternalStore(
+    cartStore.subscribe,
+    cartStore.getSnapshot,
+    cartStore.getServerSnapshot
+  );
 
   const showToast = (message) => {
     setToast(message);
@@ -28,45 +29,16 @@ export function CartProvider({ children }) {
   };
 
   const handleAddToCart = (product) => {
-    setCartItems((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + (product.quantity || 1) }
-            : item
-        );
-      }
-      return [
-        ...prev,
-        {
-          id: product.id,
-          name: product.name,
-          price:
-            typeof product.price === "number"
-              ? product.price
-              : parseFloat(String(product.price).replace("$", "")),
-          quantity: product.quantity || 1,
-          image: product.image || product.images?.[0] || "/images/woven-tote.jpg",
-          shade: product.shade || "Natural Butter",
-        },
-      ];
-    });
+    cartStore.addItem(product);
     showToast(`Added "${product.name}" to your bag`);
   };
 
   const handleUpdateQty = (id, newQty) => {
-    if (newQty <= 0) {
-      handleRemoveItem(id);
-      return;
-    }
-    setCartItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, quantity: newQty } : item))
-    );
+    cartStore.updateQty(id, newQty);
   };
 
   const handleRemoveItem = (id) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== id));
+    cartStore.removeItem(id);
   };
 
   const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);

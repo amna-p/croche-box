@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { X, Plus, Minus, Trash2, ArrowRight, ShieldCheck } from "lucide-react";
 
+const SHIPPING_FEE = 6;
+
 export default function CartDrawer({
   isOpen,
   onClose,
@@ -16,9 +18,6 @@ export default function CartDrawer({
     (acc, item) => acc + item.price * item.quantity,
     0
   );
-  const freeShippingThreshold = 60;
-  const progressToFree = Math.min(100, (subtotal / freeShippingThreshold) * 100);
-
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       {/* Dimmed Backdrop */}
@@ -46,31 +45,6 @@ export default function CartDrawer({
           >
             <X className="w-4 h-4" />
           </button>
-        </div>
-
-        {/* Free Shipping Progress bar */}
-        <div className="px-6 py-3 bg-[#F4EDE0] border-b border-[#E8DEC9]">
-          <div className="flex justify-between items-center text-xs text-[#635C50] mb-1.5">
-            {subtotal >= freeShippingThreshold ? (
-              <span className="font-medium text-[#5F6750]">
-                🌿 You qualify for complimentary atelier shipping!
-              </span>
-            ) : (
-              <span>
-                Add{" "}
-                <span className="font-semibold text-[#2C2621]">
-                  ${(freeShippingThreshold - subtotal).toFixed(2)}
-                </span>{" "}
-                more for complimentary shipping
-              </span>
-            )}
-          </div>
-          <div className="w-full h-1.5 bg-[#E6DAC3] rounded-full overflow-hidden">
-            <div
-              className="h-full bg-[#7D856F] rounded-full transition-all duration-300"
-              style={{ width: `${progressToFree}%` }}
-            />
-          </div>
         </div>
 
         {/* Cart Item List */}
@@ -160,7 +134,7 @@ export default function CartDrawer({
                     </div>
 
                     <span className="text-xs font-semibold text-[#28231E]">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      ₹{(item.price * item.quantity).toFixed(2)}
                     </span>
                   </div>
                 </div>
@@ -176,26 +150,17 @@ export default function CartDrawer({
               <div className="flex justify-between">
                 <span>Subtotal</span>
                 <span className="font-semibold text-[#28231E]">
-                  ${subtotal.toFixed(2)}
+                  ₹{subtotal.toFixed(2)}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span>Shipping</span>
-                <span>
-                  {subtotal >= freeShippingThreshold ? (
-                    <span className="text-[#676F59] font-medium">Free</span>
-                  ) : (
-                    "$6.00"
-                  )}
-                </span>
+                <span>₹{SHIPPING_FEE.toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-sm font-serif font-medium text-[#28231E] pt-2 border-t border-[#EAE0CB]">
                 <span>Estimated Total</span>
                 <span>
-                  $
-                  {(
-                    subtotal + (subtotal >= freeShippingThreshold ? 0 : 6)
-                  ).toFixed(2)}
+                  ₹{(subtotal + SHIPPING_FEE).toFixed(2)}
                 </span>
               </div>
             </div>
@@ -207,15 +172,13 @@ export default function CartDrawer({
                   "",
                   ...items.map(
                     (i) =>
-                      `• ${i.name} × ${i.quantity} — $${(
+                      `• ${i.name} × ${i.quantity} — ₹${(
                         i.price * i.quantity
                       ).toFixed(2)}`
                   ),
                   "",
-                  `Subtotal: $${subtotal.toFixed(2)}`,
-                  `Estimated Total: $${(
-                    subtotal + (subtotal >= freeShippingThreshold ? 0 : 6)
-                  ).toFixed(2)}`,
+                  `Subtotal: ₹${subtotal.toFixed(2)}`,
+                  `Estimated Total: ₹${(subtotal + SHIPPING_FEE).toFixed(2)}`,
                 ].join("\n")
               )}`}
               target="_blank"

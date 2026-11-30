@@ -56,7 +56,7 @@ collections:
           - name: "items"
             label: "Products"
             widget: "list"
-            summary: "{{fields.name}} (${{fields.price}})"
+            summary: "{{fields.name}} (₹{{fields.price}})"
             fields:
               - { name: "id", label: "ID", widget: "string" }
               - { name: "name", label: "Product Name", widget: "string" }

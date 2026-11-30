@@ -19,7 +19,7 @@ export default function PhilosophySection({ onSelectProduct }) {
     id: "hero-butter-bowl",
     name: "The Artisan Butter Dish & Wool Skein",
     tagline: "Hand-coiled stitch with raw maple spool & organic merino yarn",
-    price: "$48.00",
+    price: "₹48.00",
     color: activeSwatch,
     rating: "4.9 · 128 heirloom reviews",
     image: "/images/product-hero.jpg",
@@ -144,7 +144,7 @@ export default function PhilosophySection({ onSelectProduct }) {
 
                 {/* Glassmorphism Price Pill overlay */}
                 <div className="absolute bottom-3 right-3 glass-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#2C2621] shadow-2xs">
-                  $48.00
+                  ₹48.00
                 </div>
               </div>
 

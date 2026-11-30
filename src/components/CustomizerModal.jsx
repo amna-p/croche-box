@@ -38,7 +38,7 @@ export default function CustomizerModal({ isOpen, onClose, onAddToCart }) {
     { id: "coasters", name: "Petal Coaster Trio & Pot Cozy", time: "2 hrs · First Project" },
   ];
 
-  // Base price: $52
+  // Base price: ₹52
   const basePrice = 52;
   const fiberExtra = fibers.find((f) => f.id === fiber)?.price || 0;
   const hookExtra = hooks.find((h) => h.id === hook)?.price || 0;
@@ -142,7 +142,7 @@ export default function CustomizerModal({ isOpen, onClose, onAddToCart }) {
                     </span>
                     {f.price > 0 && (
                       <span className="text-[11px] font-semibold text-[#7E876F]">
-                        +${f.price}
+                        +₹{f.price}
                       </span>
                     )}
                   </div>
@@ -200,7 +200,7 @@ export default function CustomizerModal({ isOpen, onClose, onAddToCart }) {
                   </p>
                   {h.price > 0 ? (
                     <span className="text-[10px] text-[#7E876F] font-semibold mt-0.5 inline-block">
-                      +${h.price}
+                      +₹{h.price}
                     </span>
                   ) : (
                     <span className="text-[10px] text-[#867E70] mt-0.5 inline-block">
@@ -233,14 +233,14 @@ export default function CustomizerModal({ isOpen, onClose, onAddToCart }) {
               </div>
               <div>
                 <p className="text-xs font-medium text-[#2C2621]">
-                  Include Atelier Apothecary Set (+ $14.00)
+                  Include Atelier Apothecary Set (+ ₹14.00)
                 </p>
                 <p className="text-[11px] text-[#7D7668]">
                   Lavender wool soap, solid cedarwood ball, and brass snips.
                 </p>
               </div>
             </div>
-            <span className="text-xs font-semibold text-[#2C2621]">+$14</span>
+            <span className="text-xs font-semibold text-[#2C2621]">+₹14</span>
           </div>
         </div>
 
@@ -252,7 +252,7 @@ export default function CustomizerModal({ isOpen, onClose, onAddToCart }) {
             </span>
             <div className="flex items-baseline gap-2">
               <span className="text-2xl font-serif font-semibold text-[#28231E]">
-                ${totalPrice.toFixed(2)}
+                ₹{totalPrice.toFixed(2)}
               </span>
               <span className="text-xs text-[#7B7466]">
                 Free worldwide carbon-neutral delivery

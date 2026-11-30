@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -10,6 +10,11 @@ import Footer from "@/components/Footer";
 import { useCart } from "@/context/CartContext";
 import catalogData from "@/data/catalog.json";
 import categoriesData from "@/data/categories.json";
+import {
+  productHref,
+  rememberScroll,
+  restoreScroll,
+} from "@/lib/product-navigation";
 
 const ALL_PRODUCTS = catalogData.items;
 const CATEGORIES = categoriesData.items;
@@ -26,8 +31,15 @@ export default function CatalogPageView() {
     paramCategory && CATEGORIES.some((c) => c.id === paramCategory)
       ? paramCategory
       : "all";
+  const query = searchParams.toString();
+  const catalogHref = query ? `/catalog?${query}` : "/catalog";
+
   const [addedId, setAddedId] = useState(null);
   const [cardImageIdx, setCardImageIdx] = useState({});
+
+  useEffect(() => {
+    restoreScroll(catalogHref);
+  }, [catalogHref]);
 
   const setActiveCategory = (catId) => {
     if (catId === "all") {
@@ -131,7 +143,8 @@ export default function CatalogPageView() {
               return (
                 <Link
                   key={product.id}
-                  href={`/products/${product.id}`}
+                  href={productHref(product.id, catalogHref)}
+                  onClick={() => rememberScroll(catalogHref)}
                   className="group bg-[#FAF6EC] rounded-[2rem] p-4 sm:p-5 border border-[#ECE2CB] hover:border-[#DACDB0] transition-all duration-300 hover:shadow-md flex flex-col justify-between"
                 >
                   <div>
@@ -212,7 +225,7 @@ export default function CatalogPageView() {
 
                   <div className="flex items-center justify-between pt-4 mt-3 border-t border-[#ECE2CB]">
                     <span className="text-sm font-semibold text-[#2C2621]">
-                      ${product.price.toFixed(2)}
+                      ₹{product.price.toFixed(2)}
                     </span>
                     <span className="text-xs text-[#797163] group-hover:text-[#2C2621] flex items-center gap-1 font-medium transition-colors">
                       View piece &rarr;

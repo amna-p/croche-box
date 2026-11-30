@@ -145,11 +145,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#boxes" className="hover:text-[#2C2621] transition-colors">
-                  Crochet Boxes
-                </Link>
-              </li>
-              <li>
                 <Link href="/catalog" className="hover:text-[#2C2621] transition-colors">
                   Full Catalog
                 </Link>
@@ -177,11 +172,6 @@ export default function Footer() {
                 >
                   Contact on WhatsApp
                 </a>
-              </li>
-              <li>
-                <Link href="/#boxes" className="hover:text-[#2C2621] transition-colors">
-                  DIY Box Kits
-                </Link>
               </li>
               <li>
                 <Link href="/catalog" className="hover:text-[#2C2621] transition-colors">

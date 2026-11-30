@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowUpRight,
   Check,
   ChevronLeft,
@@ -14,6 +13,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import ProductBackLink, { BackLink } from "@/components/ProductBackLink";
 import { useCart } from "@/context/CartContext";
 
 function shuffleItems(items) {
@@ -125,7 +125,7 @@ function ProductRowList({ title, eyebrow, products, categoryTitles }) {
                     {item.name}
                   </h3>
                   <p className="text-xs font-semibold text-[#2C2621] tabular-nums">
-                    $
+                    ₹
                     {typeof item.price === "number"
                       ? item.price.toFixed(2)
                       : item.price}
@@ -187,13 +187,9 @@ export default function ProductDetailView({
       <main className="flex-1 pt-28 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-8 md:px-12 max-w-6xl w-full mx-auto">
         {/* Back Breadcrumb */}
         <div className="mb-8">
-          <Link
-            href="/catalog"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#6B6457] hover:text-[#28231E] transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Catalog</span>
-          </Link>
+          <Suspense fallback={<BackLink href="/catalog" />}>
+            <ProductBackLink />
+          </Suspense>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -287,7 +283,7 @@ export default function ProductDetailView({
                 {product.name}
               </h1>
               <p className="text-2xl font-semibold text-[#2C2621] tabular-nums">
-                $
+                ₹
                 {typeof product.price === "number"
                   ? product.price.toFixed(2)
                   : product.price}

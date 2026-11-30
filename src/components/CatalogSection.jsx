@@ -1,18 +1,94 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Plus, Check, ArrowUpRight } from "lucide-react";
 import catalogData from "@/data/catalog.json";
 import categoriesData from "@/data/categories.json";
+import {
+  HOME_CATALOG_PATH,
+  productHref,
+  rememberScroll,
+} from "@/lib/product-navigation";
+import CustomBuildCard from "@/components/CustomBuildCard";
 
 export const ALL_PRODUCTS = catalogData.items;
 const CATEGORY_TITLES = Object.fromEntries(
   categoriesData.items.map((c) => [c.id, c.title])
 );
 
+// The home page shows a small, varied preview instead of the full catalog:
+// one random piece from every category, then random pieces; the Custom Build
+// card is the 9th tile so large screens still show 3 complete rows of 3.
+const HOME_ITEM_COUNT = 8;
+
+function shuffle(list, random) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function seededRandom(seed) {
+  let state = seed;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function pickHomeProducts(random) {
+  const byCategory = new Map();
+  for (const product of ALL_PRODUCTS) {
+    if (!byCategory.has(product.category)) byCategory.set(product.category, []);
+    byCategory.get(product.category).push(product);
+  }
+
+  const picked = [];
+  const usedIds = new Set();
+  for (const category of categoriesData.items) {
+    const pool = byCategory.get(category.id);
+    if (!pool?.length) continue;
+    const item = pool[Math.floor(random() * pool.length)];
+    picked.push(item);
+    usedIds.add(item.id);
+  }
+
+  const others = ALL_PRODUCTS.filter((product) => !usedIds.has(product.id));
+  picked.push(
+    ...shuffle(others, random).slice(0, HOME_ITEM_COUNT - picked.length)
+  );
+  return shuffle(picked, random);
+}
+
+// A deterministic set for the prerendered HTML, swapped for a fresh random
+// selection once the client hydrates (no hydration mismatch).
+const SERVER_SELECTION = pickHomeProducts(seededRandom(2026));
+let clientSelection = null;
+const subscribeNoop = () => () => {};
+
+function getClientSnapshot() {
+  if (!clientSelection) clientSelection = pickHomeProducts(Math.random);
+  return clientSelection;
+}
+
+function getServerSnapshot() {
+  return SERVER_SELECTION;
+}
+
 export default function CatalogSection({ onAddToCart }) {
+  const featuredProducts = useSyncExternalStore(
+    subscribeNoop,
+    getClientSnapshot,
+    getServerSnapshot
+  );
+
   const [addedId, setAddedId] = useState(null);
   const [cardImageIdx, setCardImageIdx] = useState({});
 
@@ -54,7 +130,7 @@ export default function CatalogSection({ onAddToCart }) {
 
       {/* Product Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        {ALL_PRODUCTS.map((product) => {
+        {featuredProducts.map((product) => {
           const images =
             Array.isArray(product.images) && product.images.length > 0
               ? product.images
@@ -65,7 +141,8 @@ export default function CatalogSection({ onAddToCart }) {
           return (
           <Link
             key={product.id}
-            href={`/products/${product.id}`}
+            href={productHref(product.id, HOME_CATALOG_PATH)}
+            onClick={() => rememberScroll(HOME_CATALOG_PATH)}
             className="group block bg-[#FAF6EC] rounded-[2rem] p-4 sm:p-5 border border-[#ECE2CB] hover:border-[#DACDB0] transition-all duration-300 hover:shadow-md flex flex-col justify-between"
           >
             <div>
@@ -151,7 +228,7 @@ export default function CatalogSection({ onAddToCart }) {
             {/* Price and Details link */}
             <div className="flex items-center justify-between pt-4 mt-3 border-t border-[#ECE2CB]">
               <span className="text-sm font-semibold text-[#2C2621]">
-                ${product.price.toFixed(2)}
+                ₹{product.price.toFixed(2)}
               </span>
               <span className="text-xs text-[#797163] group-hover:text-[#2C2621] flex items-center gap-1 font-medium transition-colors">
                 View piece &rarr;
@@ -160,6 +237,9 @@ export default function CatalogSection({ onAddToCart }) {
           </Link>
           );
         })}
+
+        {/* Custom Build — final tile in the last row, not a catalog product */}
+        <CustomBuildCard />
       </div>
 
       {/* Bottom View All Button */}

@@ -1053,6 +1053,21 @@
       "description": "Muted sage-green diamond granny-square hobo bag with white-and-gold daisy blooms."
     },
     {
+      "id": "bag-9",
+      "name": "Butter Rose Crochet Handbag",
+      "category": "bags",
+      "price": 100,
+      "image": "/images/products/bags/butter-rose-crochet-handbag-1.webp",
+      "images": [
+        "/images/products/bags/butter-rose-crochet-handbag-1.webp",
+        "/images/products/bags/butter-rose-crochet-handbag-2.webp",
+        "/images/products/bags/butter-rose-crochet-handbag-3.webp",
+        "/images/products/bags/butter-rose-crochet-handbag-4.webp"
+      ],
+      "description": "Butter-cream bobble-stitch shoulder bag finished with a rich burgundy crochet rose and olive leaves.",
+      "badge": "New Arrival"
+    },
+    {
       "id": "key-1",
       "name": "Crescent Moon Keychain",
       "category": "keychains",

@@ -12,8 +12,18 @@ import {
   ExternalLink,
 } from "lucide-react";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import {
+  HOME_CATALOG_PATH,
+  productHref,
+  rememberScroll,
+} from "@/lib/product-navigation";
 
-export default function ProductQuickView({ product, onClose, onAddToCart }) {
+export default function ProductQuickView({
+  product,
+  onClose,
+  onAddToCart,
+  returnPath = HOME_CATALOG_PATH,
+}) {
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [prevProductId, setPrevProductId] = useState(product?.id);
   const [quantity] = useState(1);
@@ -149,7 +159,7 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
                 {product.name}
               </h3>
               <p className="text-lg font-semibold text-[#2C2621] mt-2">
-                $
+                ₹
                 {typeof product.price === "number"
                   ? product.price.toFixed(2)
                   : product.price}
@@ -190,8 +200,11 @@ export default function ProductQuickView({ product, onClose, onAddToCart }) {
               </div>
 
               <Link
-                href={`/products/${product.id}`}
-                onClick={onClose}
+                href={productHref(product.id, returnPath)}
+                onClick={() => {
+                  rememberScroll(returnPath);
+                  onClose();
+                }}
                 className="w-full py-2 text-xs font-medium text-[#6B6457] hover:text-[#28231E] inline-flex items-center justify-center gap-1.5 transition-colors"
               >
                 <span>Open full product page</span>
