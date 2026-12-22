@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Plus, Check, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import catalogData from "@/data/catalog.json";
 import categoriesData from "@/data/categories.json";
 import {
@@ -82,23 +82,14 @@ function getServerSnapshot() {
   return SERVER_SELECTION;
 }
 
-export default function CatalogSection({ onAddToCart }) {
+export default function CatalogSection() {
   const featuredProducts = useSyncExternalStore(
     subscribeNoop,
     getClientSnapshot,
     getServerSnapshot
   );
 
-  const [addedId, setAddedId] = useState(null);
   const [cardImageIdx, setCardImageIdx] = useState({});
-
-  const handleQuickAdd = (p, e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    onAddToCart(p);
-    setAddedId(p.id);
-    setTimeout(() => setAddedId(null), 1800);
-  };
 
   return (
     <section
@@ -163,6 +154,13 @@ export default function CatalogSection({ onAddToCart }) {
                   </div>
                 )}
 
+                {/* Product Code */}
+                {product.code && (
+                  <div className="absolute top-3 right-3 glass-pill px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider tabular-nums text-[#474136]">
+                    #{product.code}
+                  </div>
+                )}
+
                 {/* Multi-image dots */}
                 {images.length > 1 && (
                   <div
@@ -194,23 +192,6 @@ export default function CatalogSection({ onAddToCart }) {
                     ))}
                   </div>
                 )}
-
-                {/* Floating Add to Bag Icon */}
-                <button
-                  onClick={(e) => handleQuickAdd(product, e)}
-                  aria-label={`Add ${product.name} to cart`}
-                  className={`absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all ${
-                    addedId === product.id
-                      ? "bg-[#717A64] text-[#FAF7EE] scale-105"
-                      : "bg-[#FAF7EE]/90 hover:bg-[#FAF7EE] text-[#2C2621] hover:scale-110 shadow-xs"
-                  }`}
-                >
-                  {addedId === product.id ? (
-                    <Check className="w-4 h-4 stroke-[2.5]" />
-                  ) : (
-                    <Plus className="w-4 h-4 stroke-[2]" />
-                  )}
-                </button>
               </div>
 
               {/* Category and Title */}
@@ -220,9 +201,11 @@ export default function CatalogSection({ onAddToCart }) {
               <h3 className="font-serif text-lg text-[#28231E] font-medium group-hover:text-[#656C57] transition-colors mt-0.5">
                 {product.name}
               </h3>
-              <p className="text-xs text-[#736C60] line-clamp-2 mt-1 leading-relaxed">
-                {product.description}
-              </p>
+              {product.description && (
+                <p className="text-xs text-[#736C60] line-clamp-2 mt-1 leading-relaxed">
+                  {product.description}
+                </p>
+              )}
             </div>
 
             {/* Price and Details link */}

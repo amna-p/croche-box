@@ -5,16 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Check,
   ChevronLeft,
   ChevronRight,
-  ShoppingBag,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ProductBackLink, { BackLink } from "@/components/ProductBackLink";
-import { useCart } from "@/context/CartContext";
 
 function shuffleItems(items) {
   const copy = [...items];
@@ -146,9 +143,7 @@ export default function ProductDetailView({
   otherProducts = [],
   categoryTitles = {},
 }) {
-  const { totalCartCount, setCartOpen, handleAddToCart } = useCart();
   const [activeImageIdx, setActiveImageIdx] = useState(0);
-  const [isAdded, setIsAdded] = useState(false);
   const [shuffledProducts, setShuffledProducts] = useState(() =>
     buildSuggestedProducts(product, otherProducts, 6)
   );
@@ -167,22 +162,9 @@ export default function ProductDetailView({
 
   const safeIdx = activeImageIdx < images.length ? activeImageIdx : 0;
 
-  const handleAdd = () => {
-    handleAddToCart({
-      ...product,
-      image: images[0],
-      quantity: 1,
-    });
-    setIsAdded(true);
-    setTimeout(() => setIsAdded(false), 1600);
-  };
-
   return (
     <div className="min-h-screen bg-[#FAF7EE] text-[#28231E] flex flex-col font-sans">
-      <Navbar
-        cartCount={totalCartCount}
-        onOpenCart={() => setCartOpen(true)}
-      />
+      <Navbar />
 
       <main className="flex-1 pt-28 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-8 md:px-12 max-w-6xl w-full mx-auto">
         {/* Back Breadcrumb */}
@@ -208,6 +190,12 @@ export default function ProductDetailView({
               {product.badge && (
                 <div className="absolute top-4 left-4 glass-pill px-3.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider text-[#4E473C]">
                   {product.badge}
+                </div>
+              )}
+
+              {product.code && (
+                <div className="absolute top-4 right-4 glass-pill px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-wider tabular-nums text-[#4E473C]">
+                  #{product.code}
                 </div>
               )}
 
@@ -274,11 +262,18 @@ export default function ProductDetailView({
           {/* Right: Full Product Details & Actions */}
           <div className="lg:col-span-6 bg-[#FAF6EC] rounded-[2rem] border border-[#ECE2CB] p-6 sm:p-10 space-y-6">
             <div className="space-y-3">
-              {categoryTitle && (
-                <span className="inline-block text-xs font-semibold uppercase tracking-widest text-[#7E876F]">
-                  {categoryTitle}
-                </span>
-              )}
+              <div className="flex flex-wrap items-center gap-2.5">
+                {categoryTitle && (
+                  <span className="inline-block text-xs font-semibold uppercase tracking-widest text-[#7E876F]">
+                    {categoryTitle}
+                  </span>
+                )}
+                {product.code && (
+                  <span className="inline-block text-xs font-semibold tracking-wider tabular-nums text-[#544D42] bg-[#F3EACB]/70 px-2.5 py-0.5 rounded-full">
+                    #{product.code}
+                  </span>
+                )}
+              </div>
               <h1 className="font-serif text-3xl sm:text-4xl text-[#28231E] font-medium leading-tight">
                 {product.name}
               </h1>
@@ -290,40 +285,19 @@ export default function ProductDetailView({
               </p>
             </div>
 
-            <div className="border-t border-[#ECE2CB] pt-5">
-              <p className="text-sm sm:text-base text-[#6B6457] leading-relaxed">
-                {product.description}
-              </p>
-            </div>
+            {product.description && (
+              <div className="border-t border-[#ECE2CB] pt-5">
+                <p className="text-sm sm:text-base text-[#6B6457] leading-relaxed">
+                  {product.description}
+                </p>
+              </div>
+            )}
 
-            <div className="pt-2 flex flex-col sm:flex-row gap-3">
-              <button
-                type="button"
-                onClick={handleAdd}
-                disabled={isAdded}
-                className={`flex-1 min-h-[48px] px-6 py-3.5 rounded-full text-xs font-semibold tracking-wide flex items-center justify-center gap-2 transition-all shadow-xs ${
-                  isAdded
-                    ? "bg-[#6D775E] text-[#FAF7EE]"
-                    : "bg-[#27231E] hover:bg-[#3D3832] text-[#FAF7EE]"
-                }`}
-              >
-                {isAdded ? (
-                  <>
-                    <Check className="w-4 h-4" />
-                    <span>Added to Your Bag</span>
-                  </>
-                ) : (
-                  <>
-                    <ShoppingBag className="w-4 h-4" />
-                    <span>Add to Bag</span>
-                  </>
-                )}
-              </button>
-
+            <div className="pt-2">
               <WhatsAppButton
                 product={product}
                 categoryTitle={categoryTitle}
-                className="flex-1"
+                className="w-full"
               />
             </div>
           </div>

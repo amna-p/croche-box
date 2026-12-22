@@ -2,6 +2,7 @@
   "items": [
     {
       "id": "ami-1",
+      "code": "6001",
       "name": "Cream Bunny with Red Scarf",
       "category": "amigurumi",
       "price": 100,
@@ -18,6 +19,7 @@
     },
     {
       "id": "ami-2",
+      "code": "6002",
       "name": "Midnight Cat Plushie",
       "category": "amigurumi",
       "price": 100,
@@ -33,6 +35,7 @@
     },
     {
       "id": "ami-3",
+      "code": "6003",
       "name": "Sweetheart Bunny Plushie",
       "category": "amigurumi",
       "price": 100,
@@ -47,6 +50,7 @@
     },
     {
       "id": "ami-4",
+      "code": "6004",
       "name": "Sunny Scarf Bunny Plushie",
       "category": "amigurumi",
       "price": 100,
@@ -62,6 +66,7 @@
     },
     {
       "id": "top-1",
+      "code": "7001",
       "name": "Ivory Mesh Bell-Sleeve Shrug",
       "category": "tops",
       "price": 100,
@@ -78,6 +83,7 @@
     },
     {
       "id": "top-2",
+      "code": "7002",
       "name": "Burgundy Spiderweb Mesh Top",
       "category": "tops",
       "price": 100,
@@ -97,6 +103,7 @@
     },
     {
       "id": "top-4",
+      "code": "7003",
       "name": "Crimson Cropped Mesh Pullover",
       "category": "tops",
       "price": 100,
@@ -114,6 +121,7 @@
     },
     {
       "id": "top-5",
+      "code": "7004",
       "name": "Espresso Flare-Sleeve Mesh Top",
       "category": "tops",
       "price": 100,
@@ -129,6 +137,7 @@
     },
     {
       "id": "top-6",
+      "code": "7005",
       "name": "Terracotta Asymmetric Mesh Poncho",
       "category": "tops",
       "price": 100,
@@ -143,6 +152,7 @@
     },
     {
       "id": "top-7",
+      "code": "7006",
       "name": "Ivory & Black Bow Mesh Sweater",
       "category": "tops",
       "price": 100,
@@ -158,6 +168,7 @@
     },
     {
       "id": "top-8",
+      "code": "7007",
       "name": "Onyx Cobweb One-Shoulder Top",
       "category": "tops",
       "price": 100,
@@ -173,6 +184,7 @@
     },
     {
       "id": "top-9",
+      "code": "7008",
       "name": "Dusty Lavender Diamond-Mesh Top",
       "category": "tops",
       "price": 100,
@@ -190,6 +202,7 @@
     },
     {
       "id": "hat-1",
+      "code": "5001",
       "name": "Oatmeal Ribbed Cuff Beanie",
       "category": "hats",
       "price": 100,
@@ -205,6 +218,7 @@
     },
     {
       "id": "hat-2",
+      "code": "5002",
       "name": "Charcoal & Cream Striped Cat Beanie",
       "category": "hats",
       "price": 100,
@@ -221,6 +235,7 @@
     },
     {
       "id": "hat-3",
+      "code": "5003",
       "name": "Butter Yellow Bear-Button Beanie",
       "category": "hats",
       "price": 100,
@@ -235,6 +250,7 @@
     },
     {
       "id": "hat-4",
+      "code": "5004",
       "name": "Sky Blue Daisy Bucket Hat",
       "category": "hats",
       "price": 100,
@@ -252,6 +268,7 @@
     },
     {
       "id": "hat-5",
+      "code": "5005",
       "name": "Rust Mesh Charm Headpiece",
       "category": "hats",
       "price": 100,
@@ -265,6 +282,7 @@
     },
     {
       "id": "hat-6",
+      "code": "5006",
       "name": "Espresso Pearl Tassel Skull Cap",
       "category": "hats",
       "price": 100,
@@ -280,6 +298,7 @@
     },
     {
       "id": "hat-7",
+      "code": "5007",
       "name": "Onyx Mesh Silver-Charm Skull Cap",
       "category": "hats",
       "price": 100,
@@ -293,6 +312,7 @@
     },
     {
       "id": "hat-8",
+      "code": "5008",
       "name": "Sand Scallop Mesh Skull Cap",
       "category": "hats",
       "price": 100,
@@ -309,6 +329,7 @@
     },
     {
       "id": "hat-9",
+      "code": "5009",
       "name": "Ivory Cowrie Shell Skull Cap",
       "category": "hats",
       "price": 100,
@@ -325,6 +346,7 @@
     },
     {
       "id": "hat-10",
+      "code": "5010",
       "name": "Cream & Blush Bow Beanie",
       "category": "hats",
       "price": 100,
@@ -341,6 +363,7 @@
     },
     {
       "id": "hat-11",
+      "code": "5011",
       "name": "Cream & Espresso Multi-Bow Beanie",
       "category": "hats",
       "price": 100,
@@ -354,6 +377,7 @@
     },
     {
       "id": "bouquet-1",
+      "code": "4001",
       "name": "Crimson & Ivory Lily Bouquet",
       "category": "bouquets",
       "price": 100,
@@ -371,6 +395,7 @@
     },
     {
       "id": "bouquet-2",
+      "code": "4002",
       "name": "Golden Sunflower Duo Bouquet",
       "category": "bouquets",
       "price": 100,
@@ -387,6 +412,7 @@
     },
     {
       "id": "bouquet-3",
+      "code": "4003",
       "name": "Blush Rose & Daisy Bouquet",
       "category": "bouquets",
       "price": 100,
@@ -404,6 +430,7 @@
     },
     {
       "id": "bouquet-4",
+      "code": "4004",
       "name": "Dusty Pink Tulip & Daisy Bouquet",
       "category": "bouquets",
       "price": 100,
@@ -419,6 +446,7 @@
     },
     {
       "id": "bouquet-5",
+      "code": "4005",
       "name": "Pastel Pink Tulip Duo Bouquet",
       "category": "bouquets",
       "price": 100,
@@ -434,6 +462,7 @@
     },
     {
       "id": "bouquet-6",
+      "code": "4006",
       "name": "Sunny Yellow Tulip Butterfly Bouquet",
       "category": "bouquets",
       "price": 100,
@@ -450,6 +479,7 @@
     },
     {
       "id": "bouquet-7",
+      "code": "4007",
       "name": "Single Sunflower Kraft Bouquet",
       "category": "bouquets",
       "price": 100,
@@ -464,6 +494,7 @@
     },
     {
       "id": "bouquet-8",
+      "code": "4008",
       "name": "Ivory & Cobalt Lily Bouquet",
       "category": "bouquets",
       "price": 100,
@@ -481,6 +512,7 @@
     },
     {
       "id": "bouquet-9",
+      "code": "4009",
       "name": "Cobalt Blue Lily Bouquet",
       "category": "bouquets",
       "price": 100,
@@ -496,6 +528,7 @@
     },
     {
       "id": "bouquet-11",
+      "code": "4010",
       "name": "Blush Rose Newsprint Bouquet",
       "category": "bouquets",
       "price": 100,
@@ -512,6 +545,7 @@
     },
     {
       "id": "bouquet-13",
+      "code": "4011",
       "name": "Sunflower Cellophane Bouquet",
       "category": "bouquets",
       "price": 100,
@@ -528,6 +562,7 @@
     },
     {
       "id": "bouquet-14",
+      "code": "4012",
       "name": "Classic Crimson Rose Bouquet",
       "category": "bouquets",
       "price": 100,
@@ -544,6 +579,7 @@
     },
     {
       "id": "bouquet-15",
+      "code": "4013",
       "name": "Cobalt & Ivory Bellflower Cone Bouquet",
       "category": "bouquets",
       "price": 100,
@@ -561,6 +597,7 @@
     },
     {
       "id": "hair-1",
+      "code": "3001",
       "name": "Crimson & Ivory Trim Bow Clip",
       "category": "hair-accessories",
       "price": 100,
@@ -577,6 +614,7 @@
     },
     {
       "id": "hair-2",
+      "code": "3002",
       "name": "Magenta Tulip Tie Headband",
       "category": "hair-accessories",
       "price": 100,
@@ -592,6 +630,7 @@
     },
     {
       "id": "hair-3",
+      "code": "3003",
       "name": "Sunflower Leaf Headband",
       "category": "hair-accessories",
       "price": 100,
@@ -608,6 +647,7 @@
     },
     {
       "id": "hair-4",
+      "code": "3004",
       "name": "Teal Lace Tie Headband",
       "category": "hair-accessories",
       "price": 100,
@@ -623,6 +663,7 @@
     },
     {
       "id": "hair-5",
+      "code": "3005",
       "name": "Daisy Meadow Headband",
       "category": "hair-accessories",
       "price": 100,
@@ -637,6 +678,7 @@
     },
     {
       "id": "hair-6",
+      "code": "3006",
       "name": "Blush Tulip Cream Headband",
       "category": "hair-accessories",
       "price": 100,
@@ -652,6 +694,7 @@
     },
     {
       "id": "hair-7",
+      "code": "3007",
       "name": "Burgundy Eyelet Tie Headband",
       "category": "hair-accessories",
       "price": 100,
@@ -667,6 +710,7 @@
     },
     {
       "id": "hair-8",
+      "code": "3008",
       "name": "Cornflower Daisy Bobby Pin",
       "category": "hair-accessories",
       "price": 100,
@@ -679,6 +723,7 @@
     },
     {
       "id": "hair-9",
+      "code": "3009",
       "name": "Garden Bloom Bobby Pin Set",
       "category": "hair-accessories",
       "price": 100,
@@ -694,6 +739,7 @@
     },
     {
       "id": "hair-11",
+      "code": "3010",
       "name": "Blush Rose Hair Pin",
       "category": "hair-accessories",
       "price": 100,
@@ -707,6 +753,7 @@
     },
     {
       "id": "hair-12",
+      "code": "3011",
       "name": "Ivory Mesh Hair Kerchief",
       "category": "hair-accessories",
       "price": 100,
@@ -722,6 +769,7 @@
     },
     {
       "id": "hair-13",
+      "code": "3012",
       "name": "Lily of the Valley Hair Clip",
       "category": "hair-accessories",
       "price": 100,
@@ -738,6 +786,7 @@
     },
     {
       "id": "hair-14",
+      "code": "3013",
       "name": "Cream Ribbed Bow Clip",
       "category": "hair-accessories",
       "price": 100,
@@ -750,6 +799,7 @@
     },
     {
       "id": "hair-15",
+      "code": "3014",
       "name": "Oat & Cocoa Bow Hair Tie Duo",
       "category": "hair-accessories",
       "price": 100,
@@ -765,6 +815,7 @@
     },
     {
       "id": "hair-16",
+      "code": "3015",
       "name": "Pastel & Earthy Scrunchie Set",
       "category": "hair-accessories",
       "price": 100,
@@ -780,6 +831,7 @@
     },
     {
       "id": "hair-17",
+      "code": "3016",
       "name": "Warm Neutrals Bow Clip Set",
       "category": "hair-accessories",
       "price": 100,
@@ -795,6 +847,7 @@
     },
     {
       "id": "hair-18",
+      "code": "3017",
       "name": "Magenta Rose Hair Tie",
       "category": "hair-accessories",
       "price": 100,
@@ -810,6 +863,7 @@
     },
     {
       "id": "hair-19",
+      "code": "3018",
       "name": "Floral Trio Hair Tie Set",
       "category": "hair-accessories",
       "price": 100,
@@ -822,6 +876,7 @@
     },
     {
       "id": "hair-20",
+      "code": "3019",
       "name": "Golden Sunflower Hair Tie",
       "category": "hair-accessories",
       "price": 100,
@@ -837,6 +892,7 @@
     },
     {
       "id": "hair-22",
+      "code": "3020",
       "name": "Sunflower Trim Mesh Bandana",
       "category": "hair-accessories",
       "price": 100,
@@ -850,6 +906,7 @@
     },
     {
       "id": "hair-23",
+      "code": "3021",
       "name": "Sunflower Granny Hair Kerchief",
       "category": "hair-accessories",
       "price": 100,
@@ -866,6 +923,7 @@
     },
     {
       "id": "hair-24",
+      "code": "3022",
       "name": "Cream & Burgundy Scallop Bandana",
       "category": "hair-accessories",
       "price": 100,
@@ -882,6 +940,7 @@
     },
     {
       "id": "hair-25",
+      "code": "3023",
       "name": "Sky Blue Daisy Trim Bandana",
       "category": "hair-accessories",
       "price": 100,
@@ -898,6 +957,7 @@
     },
     {
       "id": "hair-26",
+      "code": "3024",
       "name": "Sakura Blossom Mesh Bandana",
       "category": "hair-accessories",
       "price": 100,
@@ -913,6 +973,7 @@
     },
     {
       "id": "hair-27",
+      "code": "3025",
       "name": "Dusty Rose Scallop Bandana Trio",
       "category": "hair-accessories",
       "price": 100,
@@ -928,6 +989,7 @@
     },
     {
       "id": "bag-1",
+      "code": "2001",
       "name": "Charcoal & Ivory Bow Tote",
       "category": "bags",
       "price": 100,
@@ -943,6 +1005,7 @@
     },
     {
       "id": "bag-2",
+      "code": "2002",
       "name": "Crimson Heart Granny Square Tote",
       "category": "bags",
       "price": 100,
@@ -959,6 +1022,7 @@
     },
     {
       "id": "bag-3",
+      "code": "2003",
       "name": "Blush Ribbon Mini Handbag",
       "category": "bags",
       "price": 100,
@@ -974,6 +1038,7 @@
     },
     {
       "id": "bag-4",
+      "code": "2004",
       "name": "Ivory Daisy Mesh Hobo Bag",
       "category": "bags",
       "price": 100,
@@ -990,6 +1055,7 @@
     },
     {
       "id": "bag-5",
+      "code": "2005",
       "name": "Butter & Sky Bow Shoulder Bag",
       "category": "bags",
       "price": 100,
@@ -1006,6 +1072,7 @@
     },
     {
       "id": "bag-6",
+      "code": "2006",
       "name": "Sunflower Granny Crossbody Bag",
       "category": "bags",
       "price": 100,
@@ -1022,6 +1089,7 @@
     },
     {
       "id": "bag-7",
+      "code": "2007",
       "name": "Sunflower Tassel Market Tote",
       "category": "bags",
       "price": 100,
@@ -1039,6 +1107,7 @@
     },
     {
       "id": "bag-8",
+      "code": "2008",
       "name": "Sage Daisy Hobo Tote",
       "category": "bags",
       "price": 100,
@@ -1054,6 +1123,7 @@
     },
     {
       "id": "key-1",
+      "code": "1001",
       "name": "Crescent Moon Keychain",
       "category": "keychains",
       "price": 100,
@@ -1069,6 +1139,7 @@
     },
     {
       "id": "key-2",
+      "code": "1002",
       "name": "Evil Eye Keychain",
       "category": "keychains",
       "price": 100,
@@ -1083,6 +1154,7 @@
     },
     {
       "id": "key-3",
+      "code": "1003",
       "name": "Cream Puff Heart Keychain",
       "category": "keychains",
       "price": 100,
@@ -1097,6 +1169,7 @@
     },
     {
       "id": "key-4",
+      "code": "1004",
       "name": "Sunflower & Daisy Keychain",
       "category": "keychains",
       "price": 100,
@@ -1112,6 +1185,7 @@
     },
     {
       "id": "key-5",
+      "code": "1005",
       "name": "Blush Jellyfish Keychain",
       "category": "keychains",
       "price": 100,
@@ -1127,6 +1201,7 @@
     },
     {
       "id": "key-6",
+      "code": "1006",
       "name": "Party Ghost Keychain",
       "category": "keychains",
       "price": 100,
@@ -1143,6 +1218,7 @@
     },
     {
       "id": "key-7",
+      "code": "1007",
       "name": "Pearl & Knit Bow Keychain",
       "category": "keychains",
       "price": 100,
@@ -1159,6 +1235,7 @@
     },
     {
       "id": "key-8",
+      "code": "1008",
       "name": "Puff Daisy Keychain",
       "category": "keychains",
       "price": 100,
@@ -1173,6 +1250,7 @@
     },
     {
       "id": "key-9",
+      "code": "1009",
       "name": "Cherry Duo Keychain",
       "category": "keychains",
       "price": 100,
@@ -1188,6 +1266,7 @@
     },
     {
       "id": "key-10",
+      "code": "1010",
       "name": "Four-Leaf Clover Keychain",
       "category": "keychains",
       "price": 100,
@@ -1202,6 +1281,7 @@
     },
     {
       "id": "key-11",
+      "code": "1011",
       "name": "Denim Bow Keychain",
       "category": "keychains",
       "price": 100,
@@ -1217,6 +1297,7 @@
     },
     {
       "id": "key-12",
+      "code": "1012",
       "name": "Monstera Leaf Keychain",
       "category": "keychains",
       "price": 100,
@@ -1231,6 +1312,7 @@
     },
     {
       "id": "key-13",
+      "code": "1013",
       "name": "Scallop Seashell Keychain",
       "category": "keychains",
       "price": 100,
@@ -1246,6 +1328,7 @@
     },
     {
       "id": "bag-9",
+      "code": "2009",
       "name": "Butter Rose Crochet Handbag",
       "category": "bags",
       "price": 100,

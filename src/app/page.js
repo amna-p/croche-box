@@ -9,11 +9,9 @@ import CatalogSection from "@/components/CatalogSection";
 import CustomizerModal from "@/components/CustomizerModal";
 import ProductQuickView from "@/components/ProductQuickView";
 import Footer from "@/components/Footer";
-import { useCart } from "@/context/CartContext";
 import { restoreScroll } from "@/lib/product-navigation";
 
 export default function Home() {
-  const { setCartOpen, totalCartCount, handleAddToCart } = useCart();
   const [customizerOpen, setCustomizerOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
@@ -24,10 +22,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#FAF7EE] text-[#28231E] flex flex-col font-sans selection:bg-[#F4E8C2] selection:text-[#25201B]">
       {/* Floating Navbar */}
-      <Navbar
-        cartCount={totalCartCount}
-        onOpenCart={() => setCartOpen(true)}
-      />
+      <Navbar />
 
       <main className="flex-1">
         {/* Hero Section with large editorial typography & macro photography */}
@@ -39,7 +34,6 @@ export default function Home() {
         {/* Atelier Catalog Grid */}
         <CatalogSection
           onSelectProduct={(item) => setSelectedProduct(item)}
-          onAddToCart={handleAddToCart}
         />
 
         {/* Philosophy Section (Atelier Manifesto) - hidden
@@ -56,14 +50,12 @@ export default function Home() {
       <CustomizerModal
         isOpen={customizerOpen}
         onClose={() => setCustomizerOpen(false)}
-        onAddToCart={handleAddToCart}
       />
 
       {/* Product Quick View Modal */}
       <ProductQuickView
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
-        onAddToCart={handleAddToCart}
       />
     </div>
   );

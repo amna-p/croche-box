@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useId } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { ShoppingBag, Search, Menu, X, ArrowUpRight } from "lucide-react";
+import { Search, Menu, X, ArrowUpRight } from "lucide-react";
 import catalogData from "@/data/catalog.json";
 import categoriesData from "@/data/categories.json";
 import { productHref } from "@/lib/product-navigation";
@@ -40,32 +40,36 @@ function writeSearchHistory(ids) {
 }
 
 function filterProducts(query) {
-  const normalized = query.trim().toLowerCase();
+  const normalized = query.trim().toLowerCase().replace(/^#/, "");
   if (!normalized) {
     return [];
   }
 
-  const nameMatches = [];
+  const exactCodeMatches = [];
+  const nameOrCodeMatches = [];
   const otherMatches = [];
 
   for (const product of ALL_PRODUCTS) {
     const categoryTitle = CATEGORY_TITLES[product.category] || product.category;
+    const code = String(product.code || "").toLowerCase();
     const name = product.name.toLowerCase();
     const haystack = `${categoryTitle} ${product.description || ""} ${
       product.badge || ""
     }`.toLowerCase();
 
-    if (name.includes(normalized)) {
-      nameMatches.push(product);
+    if (code && code === normalized) {
+      exactCodeMatches.push(product);
+    } else if (name.includes(normalized) || (code && code.includes(normalized))) {
+      nameOrCodeMatches.push(product);
     } else if (haystack.includes(normalized)) {
       otherMatches.push(product);
     }
   }
 
-  return [...nameMatches, ...otherMatches];
+  return [...exactCodeMatches, ...nameOrCodeMatches, ...otherMatches];
 }
 
-export default function Navbar({ cartCount, onOpenCart }) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -246,7 +250,7 @@ export default function Navbar({ cartCount, onOpenCart }) {
             </Link>
           </div>
 
-          {/* Actions: Search, Cart, Mobile Toggle */}
+          {/* Actions: Search, Mobile Toggle */}
           <div className="flex items-center gap-2">
             <div ref={searchContainerRef} className="relative">
               <button
@@ -295,7 +299,7 @@ export default function Navbar({ cartCount, onOpenCart }) {
                           setActiveIndex(-1);
                         }}
                         onKeyDown={handleInputKeyDown}
-                        placeholder="Search bunnies, bags, bouquets..."
+                        placeholder="Search name, category, or code..."
                         aria-label="Search crochet pieces"
                         className="w-full bg-transparent text-sm text-[#2C2621] placeholder:text-[#9C9486] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
                       />
@@ -376,8 +380,9 @@ export default function Navbar({ cartCount, onOpenCart }) {
                                   <p className="font-serif text-[15px] leading-snug font-medium text-[#2C2621] truncate">
                                     {product.name}
                                   </p>
-                                  <p className="text-[11px] text-[#7A7265] truncate">
+                                  <p className="text-[11px] text-[#7A7265] truncate tabular-nums">
                                     {categoryLabel}
+                                    {product.code ? ` · #${product.code}` : ""}
                                     {product.badge ? ` · ${product.badge}` : ""}
                                   </p>
                                 </div>
@@ -418,20 +423,6 @@ export default function Navbar({ cartCount, onOpenCart }) {
                 </div>
               )}
             </div>
-
-            <button
-              onClick={() => {
-                closeSearch();
-                onOpenCart();
-              }}
-              aria-label="Shopping Bag"
-              className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF4E5] hover:bg-[#F3EACB] border border-[#E8DDCA] text-[#2C2621] text-xs font-medium transition-all"
-            >
-              <ShoppingBag className="w-3.5 h-3.5 text-[#5B634E]" />
-              <span className="tabular-nums font-semibold text-[#3A352F]">
-                {cartCount}
-              </span>
-            </button>
 
             {/* Mobile Hamburger */}
             <button
@@ -482,18 +473,6 @@ export default function Navbar({ cartCount, onOpenCart }) {
                 <span className="text-xs text-[#8A8376]">Our story</span>
               </Link>
             </nav>
-            <div className="pt-2">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenCart();
-                }}
-                className="w-full py-3 rounded-full bg-[#7B846E] text-[#FDFCF7] text-sm font-medium flex items-center justify-center gap-2"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Open Cart ({cartCount})</span>
-              </button>
-            </div>
           </div>
         </div>
       )}

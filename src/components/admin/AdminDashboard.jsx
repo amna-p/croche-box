@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useId, useRef } from "react";
 import Link from "next/link";
 import ImageCropModal from "@/components/admin/ImageCropModal";
+import { ensureProductCodes, getNextProductCode } from "@/lib/product-code";
 import {
   LogOut,
   Plus,
@@ -15,12 +16,12 @@ import {
   ExternalLink,
   Loader2,
   Sparkles,
-  Package,
   Grid,
   ShoppingBag,
   ChevronLeft,
   ChevronRight,
   Star,
+  Search,
 } from "lucide-react";
 
 const REPO = "amna-p/croche-box";
@@ -30,28 +31,20 @@ const TOKEN_STORAGE_KEY = "croche_admin_github_token";
 
 const TABS = [
   {
-    id: "categories",
-    label: "Categories",
-    singular: "Category",
-    path: "src/data/categories.json",
-    icon: Grid,
-    description: "Manage the 4-column category cards shown below the hero.",
-  },
-  {
-    id: "boxes",
-    label: "Crochet Boxes",
-    singular: "Crochet Box",
-    path: "src/data/boxes.json",
-    icon: Package,
-    description: "Manage the All-in-One Crochet Box Set cards.",
-  },
-  {
     id: "catalog",
     label: "Catalog Products",
     singular: "Product",
     path: "src/data/catalog.json",
     icon: ShoppingBag,
     description: "Manage Hand-Finished Pieces in the storefront catalog.",
+  },
+  {
+    id: "categories",
+    label: "Categories",
+    singular: "Category",
+    path: "src/data/categories.json",
+    icon: Grid,
+    description: "Manage the 4-column category cards shown below the hero.",
   },
 ];
 
@@ -185,36 +178,24 @@ function slugify(value) {
     .replace(/^-+|-+$/g, "");
 }
 
-function createEmptyItem(tabId, categoriesList) {
+function createEmptyItem(tabId, categoriesList, existingItems = []) {
   if (tabId === "categories") {
     return {
       id: "",
       title: "",
       subtitle: "",
-      image: "/images/pastel-flower.jpg",
+      image: "",
     };
   }
-  if (tabId === "boxes") {
-    return {
-      id: `box-${Date.now()}`,
-      name: "",
-      palette: "Butter Yellow",
-      bgClass: "bg-[#FBF4DE] border-[#ECE1C2]",
-      badgeClass: "bg-[#F3E7C0] text-[#7A6931]",
-      level: "",
-      price: "",
-      description: "",
-      tag: "",
-      accent: "#EBD893",
-    };
-  }
+  const defaultCategory = categoriesList[0]?.id || "bags";
   return {
     id: `p-${Date.now()}`,
+    code: getNextProductCode(defaultCategory, categoriesList, existingItems),
     name: "",
-    category: categoriesList[0]?.id || "bags",
+    category: defaultCategory,
     price: "",
-    image: "/images/woven-tote.jpg",
-    images: ["/images/woven-tote.jpg"],
+    image: "",
+    images: [],
     description: "",
     badge: "",
   };
@@ -226,7 +207,7 @@ export default function AdminDashboard() {
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
 
-  const [activeTab, setActiveTab] = useState("categories");
+  const [activeTab, setActiveTab] = useState("catalog");
   const [items, setItems] = useState([]);
   const [categoriesList, setCategoriesList] = useState([]);
   const [pendingFiles, setPendingFiles] = useState({});
@@ -241,6 +222,8 @@ export default function AdminDashboard() {
   const [editingIndex, setEditingIndex] = useState(null);
   const [draftItem, setDraftItem] = useState(null);
   const [extraImagePath, setExtraImagePath] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [editorError, setEditorError] = useState("");
   const [cropQueue, setCropQueue] = useState([]);
   const [cropTotal, setCropTotal] = useState(0);
 
@@ -319,14 +302,21 @@ export default function AdminDashboard() {
       .then(([data, loadedCategories]) => {
         if (cancelled) return;
         const parsed = JSON.parse(decodeBase64Utf8(data.content));
-        const nextItems = Array.isArray(parsed.items) ? parsed.items : [];
-        setItems(nextItems);
+        const rawItems = Array.isArray(parsed.items) ? parsed.items : [];
         if (currentTab.id === "categories") {
-          setCategoriesList(nextItems);
-        } else if (loadedCategories) {
-          setCategoriesList(loadedCategories);
+          setItems(rawItems);
+          setCategoriesList(rawItems);
+          setHasUnsavedChanges(false);
+        } else {
+          const cats = loadedCategories || [];
+          if (loadedCategories) setCategoriesList(loadedCategories);
+          const { items: codedItems, changed } = ensureProductCodes(
+            rawItems,
+            cats
+          );
+          setItems(codedItems);
+          setHasUnsavedChanges(changed);
         }
-        setHasUnsavedChanges(false);
         setPendingFiles((prev) => {
           Object.values(prev).forEach((entry) => {
             if (entry?.previewUrl) URL.revokeObjectURL(entry.previewUrl);
@@ -462,7 +452,8 @@ export default function AdminDashboard() {
   const openAddEditor = () => {
     setEditorMode("add");
     setEditingIndex(null);
-    setDraftItem(createEmptyItem(activeTab, categoriesList));
+    setEditorError("");
+    setDraftItem(createEmptyItem(activeTab, categoriesList, items));
   };
 
   const openEditEditor = (index) => {
@@ -478,6 +469,7 @@ export default function AdminDashboard() {
     setEditorMode("edit");
     setEditingIndex(index);
     setExtraImagePath("");
+    setEditorError("");
     setDraftItem({
       ...source,
       ...(normalizedImages ? { images: normalizedImages } : {}),
@@ -487,11 +479,20 @@ export default function AdminDashboard() {
   const closeEditor = () => {
     setEditorMode(null);
     setEditingIndex(null);
+    setEditorError("");
     setDraftItem(null);
   };
 
   const handleDraftChange = (field, value) => {
-    setDraftItem((prev) => ({ ...prev, [field]: value }));
+    setDraftItem((prev) => {
+      const next = { ...prev, [field]: value };
+      if (activeTab === "catalog" && field === "category") {
+        if (editorMode === "add" || !prev.code) {
+          next.code = getNextProductCode(value, categoriesList, items);
+        }
+      }
+      return next;
+    });
   };
 
   const handleSaveDraft = (e) => {
@@ -499,20 +500,38 @@ export default function AdminDashboard() {
     if (!draftItem) return;
 
     let itemToSave = { ...draftItem };
-    if (activeTab === "categories" && !itemToSave.id) {
-      itemToSave.id = slugify(itemToSave.title) || `category-${Date.now()}`;
+    if (activeTab === "categories") {
+      if (!itemToSave.id) {
+        itemToSave.id = slugify(itemToSave.title) || `category-${Date.now()}`;
+      }
+      if (!itemToSave.image) {
+        setEditorError("Please upload a category image before saving.");
+        return;
+      }
     }
     if (activeTab === "catalog") {
-      itemToSave.price = parseFloat(itemToSave.price) || 0;
       const imgs =
         Array.isArray(itemToSave.images) && itemToSave.images.length > 0
           ? itemToSave.images
           : itemToSave.image
             ? [itemToSave.image]
-            : ["/images/woven-tote.jpg"];
+            : [];
+      if (imgs.length === 0) {
+        setEditorError("Please upload at least one product image before saving.");
+        return;
+      }
+      if (!itemToSave.code) {
+        itemToSave.code = getNextProductCode(
+          itemToSave.category,
+          categoriesList,
+          items
+        );
+      }
+      itemToSave.price = parseFloat(itemToSave.price) || 0;
       itemToSave.images = imgs;
       itemToSave.image = imgs[0];
     }
+    setEditorError("");
 
     if (editorMode === "add") {
       setItems((prev) => [...prev, itemToSave]);
@@ -569,6 +588,7 @@ export default function AdminDashboard() {
       } else {
         handleDraftChange("image", publicPath);
       }
+      setEditorError("");
 
       setStatusMessage({
         type: "success",
@@ -787,8 +807,8 @@ export default function AdminDashboard() {
                 Croche Box Admin
               </h1>
               <p className="text-sm text-[#6B6457]">
-                Sign in with GitHub to edit your categories, crochet boxes, and
-                catalog products.
+                Sign in with GitHub to edit your catalog products and
+                categories.
               </p>
             </div>
 
@@ -897,6 +917,7 @@ export default function AdminDashboard() {
                     aria-controls={`panel-${tab.id}`}
                     onClick={() => {
                       setLoadingData(true);
+                      setSearchQuery("");
                       setActiveTab(tab.id);
                     }}
                     className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-medium inline-flex items-center gap-2 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7E876F] ${
@@ -1015,6 +1036,15 @@ export default function AdminDashboard() {
                 </div>
 
                 <form onSubmit={handleSaveDraft} className="space-y-5">
+                  {editorError && (
+                    <div
+                      role="alert"
+                      className="rounded-2xl bg-[#FDF2F0] border border-[#E8C5BE] px-4 py-2.5 text-xs font-medium text-[#8A3528] flex items-center gap-2"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0" />
+                      <span>{editorError}</span>
+                    </div>
+                  )}
                 <div className="flex flex-col lg:flex-row gap-6">
                   {/* Image Preview + Upload for Categories & Catalog */}
                   {activeTab === "categories" && (
@@ -1031,6 +1061,7 @@ export default function AdminDashboard() {
                       </div>
 
                       <div className="space-y-2">
+                        {/* Image path selector (hidden — upload button only)
                         <label
                           htmlFor={`${formId}-draft-img`}
                           className="block text-xs font-medium text-[#544D42]"
@@ -1048,6 +1079,7 @@ export default function AdminDashboard() {
                           }
                           className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
                         />
+                        */}
 
                         <label className="min-h-[44px] w-full px-3 py-2 rounded-xl bg-[#F3EACB] hover:bg-[#ECE0B8] border border-[#E4D7B4] text-xs font-medium text-[#28231E] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors">
                           {uploadingDraft ? (
@@ -1219,6 +1251,7 @@ export default function AdminDashboard() {
                         />
                       </label>
 
+                      {/* Existing image path selector (hidden — upload button only)
                       <div className="flex gap-1.5">
                         <input
                           type="text"
@@ -1249,6 +1282,7 @@ export default function AdminDashboard() {
                           Add
                         </button>
                       </div>
+                      */}
                     </div>
                   )}
 
@@ -1295,103 +1329,23 @@ export default function AdminDashboard() {
                       </>
                     )}
 
-                    {activeTab === "boxes" && (
-                      <>
-                        <div className="space-y-1.5">
-                          <label
-                            htmlFor={`${formId}-draft-box-name`}
-                            className="block text-xs font-medium text-[#544D42]"
-                          >
-                            Box name
-                          </label>
-                          <input
-                            id={`${formId}-draft-box-name`}
-                            type="text"
-                            required
-                            value={draftItem.name || ""}
-                            onChange={(e) =>
-                              handleDraftChange("name", e.target.value)
-                            }
-                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
-                          />
-                        </div>
-                        <div className="space-y-1.5">
-                          <label
-                            htmlFor={`${formId}-draft-box-price`}
-                            className="block text-xs font-medium text-[#544D42]"
-                          >
-                            Price
-                          </label>
-                          <input
-                            id={`${formId}-draft-box-price`}
-                            type="text"
-                            required
-                            value={draftItem.price || ""}
-                            onChange={(e) =>
-                              handleDraftChange("price", e.target.value)
-                            }
-                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
-                          />
-                        </div>
-                        <div className="space-y-1.5">
-                          <label
-                            htmlFor={`${formId}-draft-box-palette`}
-                            className="block text-xs font-medium text-[#544D42]"
-                          >
-                            Palette
-                          </label>
-                          <input
-                            id={`${formId}-draft-box-palette`}
-                            type="text"
-                            required
-                            value={draftItem.palette || ""}
-                            onChange={(e) =>
-                              handleDraftChange("palette", e.target.value)
-                            }
-                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
-                          />
-                        </div>
-                        <div className="space-y-1.5">
-                          <label
-                            htmlFor={`${formId}-draft-box-level`}
-                            className="block text-xs font-medium text-[#544D42]"
-                          >
-                            Skill level / details
-                          </label>
-                          <input
-                            id={`${formId}-draft-box-level`}
-                            type="text"
-                            required
-                            value={draftItem.level || ""}
-                            onChange={(e) =>
-                              handleDraftChange("level", e.target.value)
-                            }
-                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
-                          />
-                        </div>
-                        <div className="space-y-1.5 sm:col-span-2">
-                          <label
-                            htmlFor={`${formId}-draft-box-desc`}
-                            className="block text-xs font-medium text-[#544D42]"
-                          >
-                            Description
-                          </label>
-                          <textarea
-                            id={`${formId}-draft-box-desc`}
-                            rows={2}
-                            required
-                            value={draftItem.description || ""}
-                            onChange={(e) =>
-                              handleDraftChange("description", e.target.value)
-                            }
-                            className="w-full px-3 py-2 rounded-xl bg-[#FAF7EE] border border-[#DFD3BA] text-sm text-[#28231E] focus-visible:outline-2 focus-visible:outline-[#7E876F]"
-                          />
-                        </div>
-                      </>
-                    )}
-
                     {activeTab === "catalog" && (
                       <>
+                        <div className="space-y-1.5 sm:col-span-2">
+                          <label
+                            htmlFor={`${formId}-draft-prod-code`}
+                            className="block text-xs font-medium text-[#544D42]"
+                          >
+                            Product code
+                          </label>
+                          <input
+                            id={`${formId}-draft-prod-code`}
+                            type="text"
+                            readOnly
+                            value={draftItem.code || ""}
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#F3EACB]/50 border border-[#DFD3BA] text-sm font-semibold tabular-nums text-[#4E473C] cursor-default"
+                          />
+                        </div>
                         <div className="space-y-1.5">
                           <label
                             htmlFor={`${formId}-draft-prod-name`}
@@ -1415,7 +1369,7 @@ export default function AdminDashboard() {
                             htmlFor={`${formId}-draft-prod-price`}
                             className="block text-xs font-medium text-[#544D42]"
                           >
-                            Price (USD)
+                            Price (INR)
                           </label>
                           <input
                             id={`${formId}-draft-prod-price`}
@@ -1474,12 +1428,11 @@ export default function AdminDashboard() {
                             htmlFor={`${formId}-draft-prod-desc`}
                             className="block text-xs font-medium text-[#544D42]"
                           >
-                            Description
+                            Description (optional)
                           </label>
                           <textarea
                             id={`${formId}-draft-prod-desc`}
                             rows={2}
-                            required
                             value={draftItem.description || ""}
                             onChange={(e) =>
                               handleDraftChange("description", e.target.value)
@@ -1536,6 +1489,64 @@ export default function AdminDashboard() {
             }}
           />
 
+          {/* Search Bar */}
+          {!loadingData && items.length > 0 && (() => {
+            const normalized = searchQuery.trim().toLowerCase().replace(/^#/, "");
+            const matchCount = normalized
+              ? items.filter((item) => {
+                  const categoryTitle =
+                    activeTab === "catalog"
+                      ? categoriesList.find((c) => c.id === item.category)
+                          ?.title || item.category || ""
+                      : "";
+                  const haystack =
+                    activeTab === "catalog"
+                      ? `${item.code || ""} ${item.name || ""} ${categoryTitle} ${item.badge || ""}`
+                      : `${item.title || ""} ${item.subtitle || ""} ${item.id || ""}`;
+                  return haystack.toLowerCase().includes(normalized);
+                }).length
+              : items.length;
+
+            return (
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                <div className="relative flex-1 max-w-md">
+                  <Search className="w-4 h-4 text-[#7A7265] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={
+                      activeTab === "catalog"
+                        ? "Search by code, product name, or category..."
+                        : "Search categories..."
+                    }
+                    aria-label={
+                      activeTab === "catalog"
+                        ? "Search catalog products"
+                        : "Search categories"
+                    }
+                    className="w-full min-h-[44px] pl-10 pr-10 py-2 rounded-full bg-[#FAF6EC] border border-[#DFD3BA] text-sm text-[#28231E] placeholder:text-[#9C9486] focus-visible:outline-2 focus-visible:outline-[#7E876F] [&::-webkit-search-cancel-button]:hidden"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery("")}
+                      aria-label="Clear search"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-[#7A7265] hover:text-[#28231E] hover:bg-[#EADFC5] transition-colors"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+                {normalized && (
+                  <span className="text-xs text-[#6B6457] tabular-nums px-1">
+                    {matchCount} {matchCount === 1 ? "result" : "results"}
+                  </span>
+                )}
+              </div>
+            );
+          })()}
+
           {/* Read-only Items List */}
           {loadingData ? (
             <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-[#6B6457]">
@@ -1547,9 +1558,43 @@ export default function AdminDashboard() {
               No {currentTab.label.toLowerCase()} yet. Click{" "}
               <strong>Add {currentTab.singular}</strong> to create one.
             </div>
-          ) : (
+          ) : (() => {
+            const normalized = searchQuery.trim().toLowerCase().replace(/^#/, "");
+            const entries = items
+              .map((item, idx) => ({ item, idx }))
+              .filter(({ item }) => {
+                if (!normalized) return true;
+                const categoryTitle =
+                  activeTab === "catalog"
+                    ? categoriesList.find((c) => c.id === item.category)
+                        ?.title || item.category || ""
+                    : "";
+                const haystack =
+                  activeTab === "catalog"
+                    ? `${item.code || ""} ${item.name || ""} ${categoryTitle} ${item.badge || ""}`
+                    : `${item.title || ""} ${item.subtitle || ""} ${item.id || ""}`;
+                return haystack.toLowerCase().includes(normalized);
+              });
+
+            if (normalized && activeTab === "catalog") {
+              entries.sort((a, b) => {
+                const aExact = String(a.item.code || "").toLowerCase() === normalized ? 0 : 1;
+                const bExact = String(b.item.code || "").toLowerCase() === normalized ? 0 : 1;
+                return aExact - bExact;
+              });
+            }
+
+            if (entries.length === 0) {
+              return (
+                <div className="bg-[#FAF6EC] rounded-3xl border border-[#ECE2CB] p-10 text-center text-sm text-[#6B6457]">
+                  No {currentTab.label.toLowerCase()} match &ldquo;{searchQuery.trim()}&rdquo;.
+                </div>
+              );
+            }
+
+            return (
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {items.map((item, idx) => {
+              {entries.map(({ item, idx }) => {
                 const displayName = item.title || item.name || `Item ${idx + 1}`;
                 const categoryTitle =
                   activeTab === "catalog"
@@ -1562,18 +1607,16 @@ export default function AdminDashboard() {
                     key={item.id || idx}
                     className="bg-[#FAF6EC] rounded-2xl border border-[#ECE2CB] p-4 flex items-center gap-4 hover:border-[#D5C7A9] transition-colors"
                   >
-                    {activeTab !== "boxes" && (
-                      <div className="w-16 h-16 shrink-0 rounded-xl overflow-hidden bg-[#EAE1CB] border border-[#DFD3BA]">
-                        {item.image ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={resolvePreviewSrc(item.image)}
-                            alt={displayName}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : null}
-                      </div>
-                    )}
+                    <div className="w-16 h-16 shrink-0 rounded-xl overflow-hidden bg-[#EAE1CB] border border-[#DFD3BA]">
+                      {item.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={resolvePreviewSrc(item.image)}
+                          alt={displayName}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : null}
+                    </div>
 
                     <div className="flex-1 min-w-0 space-y-1">
                       <h3 className="font-serif text-lg text-[#28231E] font-medium leading-snug">
@@ -1586,16 +1629,15 @@ export default function AdminDashboard() {
                         </p>
                       )}
 
-                      {activeTab === "boxes" && (
-                        <p className="text-xs text-[#736B5E] truncate">
-                          {item.palette} · {item.price} · {item.level}
-                        </p>
-                      )}
-
                       {activeTab === "catalog" && (
                         <div className="flex flex-wrap items-center gap-2">
+                          {item.code && (
+                            <span className="text-[10px] tracking-wider font-semibold tabular-nums px-2 py-0.5 rounded-full bg-[#EEF1E8] text-[#555E47]">
+                              #{item.code}
+                            </span>
+                          )}
                           <p className="text-xs text-[#736B5E]">
-                            {categoryTitle} · ${Number(item.price || 0).toFixed(2)}
+                            {categoryTitle} · ₹{Number(item.price || 0).toFixed(2)}
                           </p>
                           {item.badge && (
                             <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-[#F3EACB] text-[#6E6437]">
@@ -1628,7 +1670,8 @@ export default function AdminDashboard() {
                 );
               })}
             </ul>
-          )}
+            );
+          })()}
         </section>
       </main>
     </div>

@@ -4,10 +4,9 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Plus, Check, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { useCart } from "@/context/CartContext";
 import catalogData from "@/data/catalog.json";
 import categoriesData from "@/data/categories.json";
 import {
@@ -24,7 +23,6 @@ const CATEGORY_TITLES = Object.fromEntries(
 );
 
 export default function CatalogPageView() {
-  const { totalCartCount, setCartOpen, handleAddToCart } = useCart();
   const searchParams = useSearchParams();
   const router = useRouter();
   const paramCategory = searchParams.get("category");
@@ -35,7 +33,6 @@ export default function CatalogPageView() {
   const query = searchParams.toString();
   const catalogHref = query ? `/catalog?${query}` : "/catalog";
 
-  const [addedId, setAddedId] = useState(null);
   const [cardImageIdx, setCardImageIdx] = useState({});
 
   useEffect(() => {
@@ -61,20 +58,9 @@ export default function CatalogPageView() {
     .slice()
     .sort((a, b) => (PRODUCT_RANK.get(b.id) ?? -1) - (PRODUCT_RANK.get(a.id) ?? -1));
 
-  const handleQuickAdd = (product, e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    handleAddToCart(product);
-    setAddedId(product.id);
-    setTimeout(() => setAddedId(null), 1800);
-  };
-
   return (
     <div className="min-h-screen bg-[#FAF7EE] text-[#28231E] flex flex-col font-sans">
-      <Navbar
-        cartCount={totalCartCount}
-        onOpenCart={() => setCartOpen(true)}
-      />
+      <Navbar />
 
       <main className="flex-1 pt-28 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-8 md:px-12 max-w-7xl w-full mx-auto">
         <div className="mb-6">
@@ -168,6 +154,12 @@ export default function CatalogPageView() {
                         </div>
                       )}
 
+                      {product.code && (
+                        <div className="absolute top-3 right-3 glass-pill px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider tabular-nums text-[#474136]">
+                          #{product.code}
+                        </div>
+                      )}
+
                       {images.length > 1 && (
                         <div
                           className="absolute bottom-3 left-3 flex items-center gap-1.5 glass-pill px-2.5 py-1.5 rounded-full"
@@ -198,23 +190,6 @@ export default function CatalogPageView() {
                           ))}
                         </div>
                       )}
-
-                      <button
-                        type="button"
-                        onClick={(e) => handleQuickAdd(product, e)}
-                        aria-label={`Add ${product.name} to cart`}
-                        className={`absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all ${
-                          addedId === product.id
-                            ? "bg-[#717A64] text-[#FAF7EE] scale-105"
-                            : "bg-[#FAF7EE]/90 hover:bg-[#FAF7EE] text-[#2C2621] hover:scale-110 shadow-xs"
-                        }`}
-                      >
-                        {addedId === product.id ? (
-                          <Check className="w-4 h-4 stroke-[2.5]" />
-                        ) : (
-                          <Plus className="w-4 h-4 stroke-[2]" />
-                        )}
-                      </button>
                     </div>
 
                     <span className="text-[11px] uppercase tracking-wider text-[#8A8275] font-medium">
@@ -223,9 +198,11 @@ export default function CatalogPageView() {
                     <h2 className="font-serif text-lg text-[#28231E] font-medium group-hover:text-[#656C57] transition-colors mt-0.5">
                       {product.name}
                     </h2>
-                    <p className="text-xs text-[#736C60] line-clamp-2 mt-1 leading-relaxed">
-                      {product.description}
-                    </p>
+                    {product.description && (
+                      <p className="text-xs text-[#736C60] line-clamp-2 mt-1 leading-relaxed">
+                        {product.description}
+                      </p>
+                    )}
                   </div>
 
                   <div className="flex items-center justify-between pt-4 mt-3 border-t border-[#ECE2CB]">

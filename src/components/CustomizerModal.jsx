@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { X, Check, Sparkles, Box, ShieldCheck } from "lucide-react";
 
-export default function CustomizerModal({ isOpen, onClose, onAddToCart }) {
+export default function CustomizerModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   const [yarnColor, setYarnColor] = useState("butter");
@@ -46,18 +46,6 @@ export default function CustomizerModal({ isOpen, onClose, onAddToCart }) {
   const totalPrice = basePrice + fiberExtra + hookExtra + extrasCost;
 
   const handleConfirm = () => {
-    const customItem = {
-      id: `custom-box-${Date.now()}`,
-      name: `Custom Crochet Box (${colors.find((c) => c.id === yarnColor)?.name})`,
-      category: "boxes",
-      price: totalPrice,
-      image: "/images/crochet-box.jpg",
-      shade: colors.find((c) => c.id === yarnColor)?.name,
-      description: `${fibers.find((f) => f.id === fiber)?.name} + ${
-        hooks.find((h) => h.id === hook)?.name
-      } + ${patterns.find((p) => p.id === pattern)?.name}`,
-    };
-    onAddToCart(customItem);
     onClose();
   };
 
@@ -264,7 +252,7 @@ export default function CustomizerModal({ isOpen, onClose, onAddToCart }) {
             onClick={handleConfirm}
             className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#27231E] hover:bg-[#3E3933] text-[#FAF7EE] text-xs font-medium tracking-wide transition-all shadow-xs"
           >
-            Add Configured Box to Cart
+            Done Configuring
           </button>
         </div>
       </div>

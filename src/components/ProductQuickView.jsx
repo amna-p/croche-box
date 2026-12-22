@@ -5,8 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   X,
-  Check,
-  ShoppingBag,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -21,13 +19,10 @@ import {
 export default function ProductQuickView({
   product,
   onClose,
-  onAddToCart,
   returnPath = HOME_CATALOG_PATH,
 }) {
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [prevProductId, setPrevProductId] = useState(product?.id);
-  const [quantity] = useState(1);
-  const [isAdded, setIsAdded] = useState(false);
 
   if (product?.id !== prevProductId) {
     setPrevProductId(product?.id);
@@ -42,19 +37,6 @@ export default function ProductQuickView({
       : [product.image || "/images/product-hero.jpg"];
 
   const safeIdx = activeImageIdx < images.length ? activeImageIdx : 0;
-
-  const handleAdd = () => {
-    onAddToCart({
-      ...product,
-      image: images[0],
-      quantity,
-    });
-    setIsAdded(true);
-    setTimeout(() => {
-      setIsAdded(false);
-      onClose();
-    }, 900);
-  };
 
   return (
     <div
@@ -172,32 +154,7 @@ export default function ProductQuickView({
 
             {/* Action Buttons */}
             <div className="space-y-3">
-              <div className="flex flex-col sm:flex-row gap-2.5">
-                <button
-                  type="button"
-                  onClick={handleAdd}
-                  disabled={isAdded}
-                  className={`flex-1 min-h-[48px] px-5 py-3 rounded-full text-xs font-medium tracking-wide flex items-center justify-center gap-2 transition-all shadow-xs ${
-                    isAdded
-                      ? "bg-[#6D775E] text-[#FAF7EE]"
-                      : "bg-[#27231E] hover:bg-[#3D3832] text-[#FAF7EE]"
-                  }`}
-                >
-                  {isAdded ? (
-                    <>
-                      <Check className="w-4 h-4" />
-                      <span>Added to Your Bag</span>
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingBag className="w-3.5 h-3.5" />
-                      <span>Add to Bag</span>
-                    </>
-                  )}
-                </button>
-
-                <WhatsAppButton product={product} className="flex-1" />
-              </div>
+              <WhatsAppButton product={product} className="w-full" />
 
               <Link
                 href={productHref(product.id, returnPath)}
