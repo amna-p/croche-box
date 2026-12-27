@@ -895,7 +895,7 @@
       "code": "3020",
       "name": "Sunflower Trim Mesh Bandana",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 349,
       "image": "/images/products/hair-accessories/sunflower-trim-mesh-bandana-1.webp",
       "images": [
         "/images/products/hair-accessories/sunflower-trim-mesh-bandana-1.webp",
@@ -909,7 +909,7 @@
       "code": "3021",
       "name": "Sunflower Granny Hair Kerchief",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 290,
       "image": "/images/products/hair-accessories/sunflower-granny-kerchief-1.webp",
       "images": [
         "/images/products/hair-accessories/sunflower-granny-kerchief-1.webp",
@@ -926,7 +926,7 @@
       "code": "3022",
       "name": "Cream & Burgundy Scallop Bandana",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 360,
       "image": "/images/products/hair-accessories/cream-burgundy-scallop-bandana-1.webp",
       "images": [
         "/images/products/hair-accessories/cream-burgundy-scallop-bandana-1.webp",
@@ -943,7 +943,7 @@
       "code": "3023",
       "name": "Sky Blue Daisy Trim Bandana",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 310,
       "image": "/images/products/hair-accessories/sky-blue-daisy-bandana-1.webp",
       "images": [
         "/images/products/hair-accessories/sky-blue-daisy-bandana-1.webp",
@@ -956,27 +956,11 @@
       "badge": "Artisan Pick"
     },
     {
-      "id": "hair-26",
-      "code": "3024",
-      "name": "Sakura Blossom Mesh Bandana",
-      "category": "hair-accessories",
-      "price": 100,
-      "image": "/images/products/hair-accessories/sakura-blossom-mesh-bandana-1.webp",
-      "images": [
-        "/images/products/hair-accessories/sakura-blossom-mesh-bandana-1.webp",
-        "/images/products/hair-accessories/sakura-blossom-mesh-bandana-2.webp",
-        "/images/products/hair-accessories/sakura-blossom-mesh-bandana-3.webp",
-        "/images/products/hair-accessories/sakura-blossom-mesh-bandana-4.webp"
-      ],
-      "description": "Ivory mesh bandana dotted with blush cherry blossoms and dangling blooms.",
-      "badge": "Most Loved"
-    },
-    {
       "id": "hair-27",
       "code": "3025",
       "name": "Dusty Rose Scallop Bandana Trio",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 279,
       "image": "/images/products/hair-accessories/dusty-rose-scallop-bandana-trio-1.webp",
       "images": [
         "/images/products/hair-accessories/dusty-rose-scallop-bandana-trio-1.webp",
@@ -992,7 +976,7 @@
       "code": "2001",
       "name": "Charcoal & Ivory Bow Tote",
       "category": "bags",
-      "price": 100,
+      "price": 399,
       "image": "/images/products/bags/charcoal-ivory-bow-tote-1.webp",
       "images": [
         "/images/products/bags/charcoal-ivory-bow-tote-1.webp",
@@ -1008,7 +992,7 @@
       "code": "2002",
       "name": "Crimson Heart Granny Square Tote",
       "category": "bags",
-      "price": 100,
+      "price": 879,
       "image": "/images/products/bags/crimson-heart-granny-tote-1.webp",
       "images": [
         "/images/products/bags/crimson-heart-granny-tote-1.webp",
@@ -1025,7 +1009,7 @@
       "code": "2003",
       "name": "Blush Ribbon Mini Handbag",
       "category": "bags",
-      "price": 100,
+      "price": 3999,
       "image": "/images/products/bags/blush-ribbon-mini-handbag-1.webp",
       "images": [
         "/images/products/bags/blush-ribbon-mini-handbag-1.webp",
@@ -1041,7 +1025,7 @@
       "code": "2004",
       "name": "Ivory Daisy Mesh Hobo Bag",
       "category": "bags",
-      "price": 100,
+      "price": 2100,
       "image": "/images/products/bags/ivory-daisy-mesh-hobo-1.webp",
       "images": [
         "/images/products/bags/ivory-daisy-mesh-hobo-1.webp",
@@ -1058,7 +1042,7 @@
       "code": "2005",
       "name": "Butter & Sky Bow Shoulder Bag",
       "category": "bags",
-      "price": 100,
+      "price": 1499,
       "image": "/images/products/bags/butter-sky-bow-shoulder-bag-1.webp",
       "images": [
         "/images/products/bags/butter-sky-bow-shoulder-bag-1.webp",
@@ -1075,7 +1059,7 @@
       "code": "2006",
       "name": "Sunflower Granny Crossbody Bag",
       "category": "bags",
-      "price": 100,
+      "price": 499,
       "image": "/images/products/bags/sunflower-granny-crossbody-1.webp",
       "images": [
         "/images/products/bags/sunflower-granny-crossbody-1.webp",
@@ -1092,7 +1076,7 @@
       "code": "2007",
       "name": "Sunflower Tassel Market Tote",
       "category": "bags",
-      "price": 100,
+      "price": 899,
       "image": "/images/products/bags/sunflower-tassel-market-tote-1.webp",
       "images": [
         "/images/products/bags/sunflower-tassel-market-tote-1.webp",
@@ -1110,7 +1094,7 @@
       "code": "2008",
       "name": "Sage Daisy Hobo Tote",
       "category": "bags",
-      "price": 100,
+      "price": 799,
       "image": "/images/products/bags/sage-daisy-hobo-tote-1.webp",
       "images": [
         "/images/products/bags/sage-daisy-hobo-tote-1.webp",
