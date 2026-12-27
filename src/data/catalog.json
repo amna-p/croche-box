@@ -582,7 +582,7 @@
       "code": "4013",
       "name": "Cobalt & Ivory Bellflower Cone Bouquet",
       "category": "bouquets",
-      "price": 100,
+      "price": 3399,
       "image": "/images/products/bouquets/cobalt-ivory-bellflower-bouquet-1.webp",
       "images": [
         "/images/products/bouquets/cobalt-ivory-bellflower-bouquet-1.webp",
@@ -596,28 +596,11 @@
       "description": "Crochet cone bouquet overflowing with cobalt-blue and ivory bellflowers."
     },
     {
-      "id": "hair-1",
-      "code": "3001",
-      "name": "Crimson & Ivory Trim Bow Clip",
-      "category": "hair-accessories",
-      "price": 100,
-      "image": "/images/products/hair-accessories/crimson-ivory-bow-clip-1.webp",
-      "images": [
-        "/images/products/hair-accessories/crimson-ivory-bow-clip-1.webp",
-        "/images/products/hair-accessories/crimson-ivory-bow-clip-2.webp",
-        "/images/products/hair-accessories/crimson-ivory-bow-clip-3.webp",
-        "/images/products/hair-accessories/crimson-ivory-bow-clip-4.webp",
-        "/images/products/hair-accessories/crimson-ivory-bow-clip-5.webp"
-      ],
-      "description": "Hand-crocheted crimson bow clip finished with a crisp ivory border.",
-      "badge": "Best Seller"
-    },
-    {
       "id": "hair-2",
       "code": "3002",
       "name": "Magenta Tulip Tie Headband",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 269,
       "image": "/images/products/hair-accessories/magenta-tulip-headband-1.webp",
       "images": [
         "/images/products/hair-accessories/magenta-tulip-headband-1.webp",
@@ -633,7 +616,7 @@
       "code": "3003",
       "name": "Sunflower Leaf Headband",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 349,
       "image": "/images/products/hair-accessories/sunflower-leaf-headband-1.webp",
       "images": [
         "/images/products/hair-accessories/sunflower-leaf-headband-1.webp",
@@ -646,42 +629,11 @@
       "badge": "Most Loved"
     },
     {
-      "id": "hair-4",
-      "code": "3004",
-      "name": "Teal Lace Tie Headband",
-      "category": "hair-accessories",
-      "price": 100,
-      "image": "/images/products/hair-accessories/teal-lace-tie-headband-1.webp",
-      "images": [
-        "/images/products/hair-accessories/teal-lace-tie-headband-1.webp",
-        "/images/products/hair-accessories/teal-lace-tie-headband-2.webp",
-        "/images/products/hair-accessories/teal-lace-tie-headband-3.webp",
-        "/images/products/hair-accessories/teal-lace-tie-headband-4.webp",
-        "/images/products/hair-accessories/teal-lace-tie-headband-5.webp"
-      ],
-      "description": "Airy openwork teal crochet tie headband for effortless everyday wear."
-    },
-    {
-      "id": "hair-5",
-      "code": "3005",
-      "name": "Daisy Meadow Headband",
-      "category": "hair-accessories",
-      "price": 100,
-      "image": "/images/products/hair-accessories/daisy-meadow-headband-1.webp",
-      "images": [
-        "/images/products/hair-accessories/daisy-meadow-headband-1.webp",
-        "/images/products/hair-accessories/daisy-meadow-headband-2.webp",
-        "/images/products/hair-accessories/daisy-meadow-headband-3.webp"
-      ],
-      "description": "Olive-wrapped headband crowned with five puff-petal white daisies.",
-      "badge": "Most Loved"
-    },
-    {
       "id": "hair-6",
       "code": "3006",
       "name": "Blush Tulip Cream Headband",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 269,
       "image": "/images/products/hair-accessories/blush-tulip-cream-headband-1.webp",
       "images": [
         "/images/products/hair-accessories/blush-tulip-cream-headband-1.webp",
@@ -697,7 +649,7 @@
       "code": "3007",
       "name": "Burgundy Eyelet Tie Headband",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 249,
       "image": "/images/products/hair-accessories/burgundy-eyelet-headband-1.webp",
       "images": [
         "/images/products/hair-accessories/burgundy-eyelet-headband-1.webp",
@@ -713,7 +665,7 @@
       "code": "3008",
       "name": "Cornflower Daisy Bobby Pin",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 19,
       "image": "/images/products/hair-accessories/cornflower-daisy-bobby-pin-1.webp",
       "images": [
         "/images/products/hair-accessories/cornflower-daisy-bobby-pin-1.webp",
@@ -726,7 +678,7 @@
       "code": "3009",
       "name": "Garden Bloom Bobby Pin Set",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 79,
       "image": "/images/products/hair-accessories/garden-bloom-bobby-pin-set-1.webp",
       "images": [
         "/images/products/hair-accessories/garden-bloom-bobby-pin-set-1.webp",
@@ -742,7 +694,7 @@
       "code": "3010",
       "name": "Blush Rose Hair Pin",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 49,
       "image": "/images/products/hair-accessories/blush-rose-hair-pin-1.webp",
       "images": [
         "/images/products/hair-accessories/blush-rose-hair-pin-1.webp",
@@ -752,27 +704,11 @@
       "description": "Sculpted blush-pink crochet rose on a sturdy U-shaped hair pin."
     },
     {
-      "id": "hair-12",
-      "code": "3011",
-      "name": "Ivory Mesh Hair Kerchief",
-      "category": "hair-accessories",
-      "price": 100,
-      "image": "/images/products/hair-accessories/ivory-mesh-kerchief-1.webp",
-      "images": [
-        "/images/products/hair-accessories/ivory-mesh-kerchief-1.webp",
-        "/images/products/hair-accessories/ivory-mesh-kerchief-2.webp",
-        "/images/products/hair-accessories/ivory-mesh-kerchief-3.webp",
-        "/images/products/hair-accessories/ivory-mesh-kerchief-4.webp",
-        "/images/products/hair-accessories/ivory-mesh-kerchief-5.webp"
-      ],
-      "description": "Breathable ivory diamond-mesh crochet bandana with picot edging."
-    },
-    {
       "id": "hair-13",
       "code": "3012",
-      "name": "Lily of the Valley Hair Clip",
+      "name": "Lily of the Valley Hair Clip ",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 79,
       "image": "/images/products/hair-accessories/lily-of-the-valley-clip-1.webp",
       "images": [
         "/images/products/hair-accessories/lily-of-the-valley-clip-1.webp",
@@ -789,7 +725,7 @@
       "code": "3013",
       "name": "Cream Ribbed Bow Clip",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 230,
       "image": "/images/products/hair-accessories/cream-ribbed-bow-clip-1.webp",
       "images": [
         "/images/products/hair-accessories/cream-ribbed-bow-clip-1.webp",
@@ -802,7 +738,7 @@
       "code": "3014",
       "name": "Oat & Cocoa Bow Hair Tie Duo",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 210,
       "image": "/images/products/hair-accessories/oat-cocoa-bow-tie-duo-1.webp",
       "images": [
         "/images/products/hair-accessories/oat-cocoa-bow-tie-duo-1.webp",
@@ -814,27 +750,11 @@
       "description": "Pair of soft oat-cream and cocoa-brown ribbed bow hair elastics."
     },
     {
-      "id": "hair-16",
-      "code": "3015",
-      "name": "Pastel & Earthy Scrunchie Set",
-      "category": "hair-accessories",
-      "price": 100,
-      "image": "/images/products/hair-accessories/pastel-earthy-scrunchie-set-1.webp",
-      "images": [
-        "/images/products/hair-accessories/pastel-earthy-scrunchie-set-1.webp",
-        "/images/products/hair-accessories/pastel-earthy-scrunchie-set-2.webp",
-        "/images/products/hair-accessories/pastel-earthy-scrunchie-set-3.webp",
-        "/images/products/hair-accessories/pastel-earthy-scrunchie-set-4.webp"
-      ],
-      "description": "Plush ruffled crochet scrunchies in botanical pastel and earth tones.",
-      "badge": "Most Loved"
-    },
-    {
       "id": "hair-17",
       "code": "3016",
       "name": "Warm Neutrals Bow Clip Set",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 280,
       "image": "/images/products/hair-accessories/warm-neutrals-bow-set-1.webp",
       "images": [
         "/images/products/hair-accessories/warm-neutrals-bow-set-1.webp",
@@ -850,7 +770,7 @@
       "code": "3017",
       "name": "Magenta Rose Hair Tie",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 79,
       "image": "/images/products/hair-accessories/magenta-rose-hair-tie-1.webp",
       "images": [
         "/images/products/hair-accessories/magenta-rose-hair-tie-1.webp",
@@ -866,7 +786,7 @@
       "code": "3018",
       "name": "Floral Trio Hair Tie Set",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 179,
       "image": "/images/products/hair-accessories/floral-trio-hair-tie-set-1.webp",
       "images": [
         "/images/products/hair-accessories/floral-trio-hair-tie-set-1.webp",
@@ -879,7 +799,7 @@
       "code": "3019",
       "name": "Golden Sunflower Hair Tie",
       "category": "hair-accessories",
-      "price": 100,
+      "price": 49,
       "image": "/images/products/hair-accessories/golden-sunflower-hair-tie-1.webp",
       "images": [
         "/images/products/hair-accessories/golden-sunflower-hair-tie-1.webp",
