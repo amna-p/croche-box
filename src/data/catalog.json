@@ -1122,27 +1122,11 @@
       "description": "Muted sage-green diamond granny-square hobo bag with white-and-gold daisy blooms."
     },
     {
-      "id": "key-1",
-      "code": "1001",
-      "name": "Crescent Moon Keychain",
-      "category": "keychains",
-      "price": 100,
-      "image": "/images/products/keychains/crescent-moon-keychain-1.webp",
-      "images": [
-        "/images/products/keychains/crescent-moon-keychain-1.webp",
-        "/images/products/keychains/crescent-moon-keychain-2.webp",
-        "/images/products/keychains/crescent-moon-keychain-3.webp",
-        "/images/products/keychains/crescent-moon-keychain-4.webp"
-      ],
-      "description": "Hand-crocheted crescent moon charm with delicate embroidered stars.",
-      "badge": "Best Seller"
-    },
-    {
       "id": "key-2",
       "code": "1002",
       "name": "Evil Eye Keychain",
       "category": "keychains",
-      "price": 100,
+      "price": 69,
       "image": "/images/products/keychains/evil-eye-keychain-1.webp",
       "images": [
         "/images/products/keychains/evil-eye-keychain-1.webp",
@@ -1153,26 +1137,11 @@
       "description": "Protective navy, turquoise, and ivory crochet evil eye charm."
     },
     {
-      "id": "key-3",
-      "code": "1003",
-      "name": "Cream Puff Heart Keychain",
-      "category": "keychains",
-      "price": 100,
-      "image": "/images/products/keychains/cream-heart-keychain-1.webp",
-      "images": [
-        "/images/products/keychains/cream-heart-keychain-1.webp",
-        "/images/products/keychains/cream-heart-keychain-2.webp",
-        "/images/products/keychains/cream-heart-keychain-3.webp",
-        "/images/products/keychains/cream-heart-keychain-4.webp"
-      ],
-      "description": "Soft, plush cream crochet heart charm on a polished keyring."
-    },
-    {
       "id": "key-4",
       "code": "1004",
       "name": "Sunflower & Daisy Keychain",
       "category": "keychains",
-      "price": 100,
+      "price": 92,
       "image": "/images/products/keychains/sunflower-daisy-keychain-1.webp",
       "images": [
         "/images/products/keychains/sunflower-daisy-keychain-1.webp",
@@ -1188,7 +1157,7 @@
       "code": "1005",
       "name": "Blush Jellyfish Keychain",
       "category": "keychains",
-      "price": 100,
+      "price": 179,
       "image": "/images/products/keychains/blush-jellyfish-keychain-1.webp",
       "images": [
         "/images/products/keychains/blush-jellyfish-keychain-1.webp",
@@ -1204,7 +1173,7 @@
       "code": "1006",
       "name": "Party Ghost Keychain",
       "category": "keychains",
-      "price": 100,
+      "price": 49,
       "image": "/images/products/keychains/party-ghost-keychain-1.webp",
       "images": [
         "/images/products/keychains/party-ghost-keychain-1.webp",
@@ -1221,7 +1190,7 @@
       "code": "1007",
       "name": "Pearl & Knit Bow Keychain",
       "category": "keychains",
-      "price": 100,
+      "price": 210,
       "image": "/images/products/keychains/pearl-bow-keychain-1.webp",
       "images": [
         "/images/products/keychains/pearl-bow-keychain-1.webp",
@@ -1238,7 +1207,7 @@
       "code": "1008",
       "name": "Puff Daisy Keychain",
       "category": "keychains",
-      "price": 100,
+      "price": 210,
       "image": "/images/products/keychains/puff-daisy-keychain-1.webp",
       "images": [
         "/images/products/keychains/puff-daisy-keychain-1.webp",
@@ -1253,7 +1222,7 @@
       "code": "1009",
       "name": "Cherry Duo Keychain",
       "category": "keychains",
-      "price": 100,
+      "price": 70,
       "image": "/images/products/keychains/cherry-duo-keychain-1.webp",
       "images": [
         "/images/products/keychains/cherry-duo-keychain-1.webp",
@@ -1269,7 +1238,7 @@
       "code": "1010",
       "name": "Four-Leaf Clover Keychain",
       "category": "keychains",
-      "price": 100,
+      "price": 49,
       "image": "/images/products/keychains/four-leaf-clover-keychain-1.webp",
       "images": [
         "/images/products/keychains/four-leaf-clover-keychain-1.webp",
@@ -1284,7 +1253,7 @@
       "code": "1011",
       "name": "Denim Bow Keychain",
       "category": "keychains",
-      "price": 100,
+      "price": 149,
       "image": "/images/products/keychains/denim-bow-keychain-1.webp",
       "images": [
         "/images/products/keychains/denim-bow-keychain-1.webp",
@@ -1300,7 +1269,7 @@
       "code": "1012",
       "name": "Monstera Leaf Keychain",
       "category": "keychains",
-      "price": 100,
+      "price": 59,
       "image": "/images/products/keychains/monstera-leaf-keychain-1.webp",
       "images": [
         "/images/products/keychains/monstera-leaf-keychain-1.webp",
@@ -1315,7 +1284,7 @@
       "code": "1013",
       "name": "Scallop Seashell Keychain",
       "category": "keychains",
-      "price": 100,
+      "price": 59,
       "image": "/images/products/keychains/seashell-keychain-1.webp",
       "images": [
         "/images/products/keychains/seashell-keychain-1.webp",
@@ -1331,7 +1300,7 @@
       "code": "2009",
       "name": "Butter Rose Crochet Handbag",
       "category": "bags",
-      "price": 2100,
+      "price": 1799,
       "image": "/images/products/bags/butter-rose-crochet-handbag-1.webp",
       "images": [
         "/images/products/bags/butter-rose-crochet-handbag-1.webp",
