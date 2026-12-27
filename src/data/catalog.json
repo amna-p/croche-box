@@ -17,28 +17,11 @@
       "badge": "Artisan Pick"
     },
     {
-      "id": "top-1",
-      "code": "7001",
-      "name": "Ivory Mesh Bell-Sleeve Shrug",
-      "category": "tops",
-      "price": 100,
-      "image": "/images/products/tops/ivory-mesh-bell-shrug-1.webp",
-      "images": [
-        "/images/products/tops/ivory-mesh-bell-shrug-1.webp",
-        "/images/products/tops/ivory-mesh-bell-shrug-2.webp",
-        "/images/products/tops/ivory-mesh-bell-shrug-3.webp",
-        "/images/products/tops/ivory-mesh-bell-shrug-4.webp",
-        "/images/products/tops/ivory-mesh-bell-shrug-5.webp"
-      ],
-      "description": "Airy ivory crochet bolero shrug with relaxed bell sleeves.",
-      "badge": "Most Loved"
-    },
-    {
       "id": "top-2",
       "code": "7002",
       "name": "Burgundy Spiderweb Mesh Top",
       "category": "tops",
-      "price": 100,
+      "price": 1299,
       "image": "/images/products/tops/burgundy-spiderweb-mesh-top-1.webp",
       "images": [
         "/images/products/tops/burgundy-spiderweb-mesh-top-1.webp",
@@ -58,7 +41,7 @@
       "code": "7003",
       "name": "Crimson Cropped Mesh Pullover",
       "category": "tops",
-      "price": 100,
+      "price": 1389,
       "image": "/images/products/tops/crimson-cropped-mesh-pullover-1.webp",
       "images": [
         "/images/products/tops/crimson-cropped-mesh-pullover-1.webp",
@@ -76,7 +59,7 @@
       "code": "7004",
       "name": "Espresso Flare-Sleeve Mesh Top",
       "category": "tops",
-      "price": 100,
+      "price": 1199,
       "image": "/images/products/tops/espresso-flare-sleeve-mesh-top-1.webp",
       "images": [
         "/images/products/tops/espresso-flare-sleeve-mesh-top-1.webp",
@@ -92,7 +75,7 @@
       "code": "7005",
       "name": "Terracotta Asymmetric Mesh Poncho",
       "category": "tops",
-      "price": 100,
+      "price": 899,
       "image": "/images/products/tops/terracotta-asymmetric-poncho-4.webp",
       "images": [
         "/images/products/tops/terracotta-asymmetric-poncho-4.webp",
@@ -107,7 +90,7 @@
       "code": "7006",
       "name": "Ivory & Black Bow Mesh Sweater",
       "category": "tops",
-      "price": 100,
+      "price": 999,
       "image": "/images/products/tops/ivory-black-bow-mesh-sweater-1.webp",
       "images": [
         "/images/products/tops/ivory-black-bow-mesh-sweater-1.webp",
@@ -123,14 +106,13 @@
       "code": "7007",
       "name": "Onyx Cobweb One-Shoulder Top",
       "category": "tops",
-      "price": 100,
+      "price": 289,
       "image": "/images/products/tops/onyx-cobweb-one-shoulder-top-1.webp",
       "images": [
         "/images/products/tops/onyx-cobweb-one-shoulder-top-1.webp",
         "/images/products/tops/onyx-cobweb-one-shoulder-top-2.webp",
         "/images/products/tops/onyx-cobweb-one-shoulder-top-3.webp",
-        "/images/products/tops/onyx-cobweb-one-shoulder-top-4.webp",
-        "/images/products/tops/onyx-cobweb-one-shoulder-top-5.webp"
+        "/images/products/tops/onyx-cobweb-one-shoulder-top-4.webp"
       ],
       "description": "Asymmetric black cobweb crochet halter top with tie strap."
     },
@@ -139,7 +121,7 @@
       "code": "7008",
       "name": "Dusty Lavender Diamond-Mesh Top",
       "category": "tops",
-      "price": 100,
+      "price": 1399,
       "image": "/images/products/tops/lavender-diamond-mesh-top-1.webp",
       "images": [
         "/images/products/tops/lavender-diamond-mesh-top-1.webp",
