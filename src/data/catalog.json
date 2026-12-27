@@ -139,7 +139,7 @@
       "code": "5001",
       "name": "Oatmeal Ribbed Cuff Beanie",
       "category": "hats",
-      "price": 100,
+      "price": 499,
       "image": "/images/products/hats/oatmeal-ribbed-beanie-1.webp",
       "images": [
         "/images/products/hats/oatmeal-ribbed-beanie-1.webp",
@@ -155,7 +155,7 @@
       "code": "5002",
       "name": "Charcoal & Cream Striped Cat Beanie",
       "category": "hats",
-      "price": 100,
+      "price": 399,
       "image": "/images/products/hats/charcoal-cream-cat-beanie-1.webp",
       "images": [
         "/images/products/hats/charcoal-cream-cat-beanie-1.webp",
@@ -172,7 +172,7 @@
       "code": "5003",
       "name": "Butter Yellow Bear-Button Beanie",
       "category": "hats",
-      "price": 100,
+      "price": 249,
       "image": "/images/products/hats/butter-yellow-bear-beanie-1.webp",
       "images": [
         "/images/products/hats/butter-yellow-bear-beanie-1.webp",
@@ -187,7 +187,7 @@
       "code": "5004",
       "name": "Sky Blue Daisy Bucket Hat",
       "category": "hats",
-      "price": 100,
+      "price": 369,
       "image": "/images/products/hats/sky-blue-daisy-bucket-hat-1.webp",
       "images": [
         "/images/products/hats/sky-blue-daisy-bucket-hat-1.webp",
@@ -205,7 +205,7 @@
       "code": "5005",
       "name": "Rust Mesh Charm Headpiece",
       "category": "hats",
-      "price": 100,
+      "price": 299,
       "image": "/images/products/hats/rust-mesh-charm-skull-cap-1.webp",
       "images": [
         "/images/products/hats/rust-mesh-charm-skull-cap-1.webp",
@@ -219,7 +219,7 @@
       "code": "5006",
       "name": "Espresso Pearl Tassel Skull Cap",
       "category": "hats",
-      "price": 100,
+      "price": 449,
       "image": "/images/products/hats/espresso-pearl-skull-cap-1.webp",
       "images": [
         "/images/products/hats/espresso-pearl-skull-cap-1.webp",
@@ -235,7 +235,7 @@
       "code": "5007",
       "name": "Onyx Mesh Silver-Charm Skull Cap",
       "category": "hats",
-      "price": 100,
+      "price": 399,
       "image": "/images/products/hats/onyx-mesh-charm-skull-cap-1.webp",
       "images": [
         "/images/products/hats/onyx-mesh-charm-skull-cap-1.webp",
@@ -249,7 +249,7 @@
       "code": "5008",
       "name": "Sand Scallop Mesh Skull Cap",
       "category": "hats",
-      "price": 100,
+      "price": 389,
       "image": "/images/products/hats/sand-scallop-skull-cap-1.webp",
       "images": [
         "/images/products/hats/sand-scallop-skull-cap-1.webp",
@@ -266,7 +266,7 @@
       "code": "5009",
       "name": "Ivory Cowrie Shell Skull Cap",
       "category": "hats",
-      "price": 100,
+      "price": 410,
       "image": "/images/products/hats/ivory-cowrie-shell-skull-cap-1.webp",
       "images": [
         "/images/products/hats/ivory-cowrie-shell-skull-cap-1.webp",
@@ -283,7 +283,7 @@
       "code": "5010",
       "name": "Cream & Blush Bow Beanie",
       "category": "hats",
-      "price": 100,
+      "price": 479,
       "image": "/images/products/hats/cream-blush-bow-beanie-1.webp",
       "images": [
         "/images/products/hats/cream-blush-bow-beanie-1.webp",
@@ -294,20 +294,6 @@
         "/images/products/hats/cream-blush-bow-beanie-6.webp"
       ],
       "description": "Warm cream ribbed cuff beanie accented with a dainty blush-pink bow."
-    },
-    {
-      "id": "hat-11",
-      "code": "5011",
-      "name": "Cream & Espresso Multi-Bow Beanie",
-      "category": "hats",
-      "price": 100,
-      "image": "/images/products/hats/cream-espresso-bow-beanie-1.webp",
-      "images": [
-        "/images/products/hats/cream-espresso-bow-beanie-1.webp",
-        "/images/products/hats/cream-espresso-bow-beanie-2.webp",
-        "/images/products/hats/cream-espresso-bow-beanie-3.webp"
-      ],
-      "description": "Cream ribbed crochet beanie dotted with five espresso-brown bows."
     },
     {
       "id": "bouquet-1",
