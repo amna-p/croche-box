@@ -1,59 +1,11 @@
 {
   "items": [
     {
-      "id": "ami-1",
-      "code": "6001",
-      "name": "Cream Bunny with Red Scarf",
-      "category": "amigurumi",
-      "price": 450,
-      "image": "/images/products/amigurumi/cream-bunny-red-scarf-1.webp",
-      "images": [
-        "/images/products/amigurumi/cream-bunny-red-scarf-1.webp",
-        "/images/products/amigurumi/cream-bunny-red-scarf-2.webp",
-        "/images/products/amigurumi/cream-bunny-red-scarf-3.webp",
-        "/images/products/amigurumi/cream-bunny-red-scarf-4.webp",
-        "/images/products/amigurumi/cream-bunny-red-scarf-5.webp"
-      ],
-      "description": "Hand-crocheted cream plush bunny wearing a bright crimson knit scarf.",
-      "badge": "Best Seller"
-    },
-    {
-      "id": "ami-2",
-      "code": "6002",
-      "name": "Midnight Cat Plushie",
-      "category": "amigurumi",
-      "price": 100,
-      "image": "/images/products/amigurumi/midnight-cat-plushie-1.webp",
-      "images": [
-        "/images/products/amigurumi/midnight-cat-plushie-1.webp",
-        "/images/products/amigurumi/midnight-cat-plushie-2.webp",
-        "/images/products/amigurumi/midnight-cat-plushie-3.webp",
-        "/images/products/amigurumi/midnight-cat-plushie-4.webp"
-      ],
-      "description": "Playful black crochet cat plushie with golden ears and a berry-red scarf.",
-      "badge": "Most Loved"
-    },
-    {
-      "id": "ami-3",
-      "code": "6003",
-      "name": "Sweetheart Bunny Plushie",
-      "category": "amigurumi",
-      "price": 100,
-      "image": "/images/products/amigurumi/sweetheart-bunny-plushie-1.webp",
-      "images": [
-        "/images/products/amigurumi/sweetheart-bunny-plushie-1.webp",
-        "/images/products/amigurumi/sweetheart-bunny-plushie-2.webp",
-        "/images/products/amigurumi/sweetheart-bunny-plushie-3.webp",
-        "/images/products/amigurumi/sweetheart-bunny-plushie-4.webp"
-      ],
-      "description": "Fluffy white crochet bunny featuring rosy cheeks and a crimson heart collar."
-    },
-    {
       "id": "ami-4",
       "code": "6004",
       "name": "Sunny Scarf Bunny Plushie",
       "category": "amigurumi",
-      "price": 100,
+      "price": 699,
       "image": "/images/products/amigurumi/sunny-scarf-bunny-plushie-1.webp",
       "images": [
         "/images/products/amigurumi/sunny-scarf-bunny-plushie-1.webp",
